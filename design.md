@@ -1,28 +1,16 @@
-# Design — Waypost Enterprise ITSM Workspace
+# Design — Waypost Enterprise ITSM Product Website & Portal
 
-A locked design system for Waypost across its hosted Dynamics 365 workspace, Power Pages self-service portal, PCF productivity side pane, and Outlook add-in.
+A locked Hallmark design system (`modern-minimal` · **Cobalt Enterprise**) shared across the public Waypost product website (`web/`), Power Pages self-service portal (`power-pages/waypost-portal/`), and Outlook add-in (`outlook-addin/`).
 
-## Visual Philosophy
-Waypost is designed as an operational enterprise Service Management workspace — never a marketing landing page. Users land immediately inside a full-viewport application shell with:
-1. A compact `48px` deep maritime-slate global header bar (`⌘K` global search, `+ New Ticket`, environment indicator, alerts bell, agent identity).
-2. A persistent collapsible `232px` left operational navigation rail grouped by ITSM domain (*Service Operations*, *Configuration & Assets*, *Channels & Platform*, *Administration*).
-3. A multi-tab workspace bar supporting concurrent open records (`WP-001042`, `CHG-00109`) alongside Operations Home.
-4. Enterprise record forms featuring chevron Business Process Flow stage bars, 2-column editable Dataverse field grids, related-list tabs, and a docked right Agent Assist / Productivity side rail.
+## Macrostructure & Page Rhythm
+- **Navigation (`N1b`):** Sticky flush hairline bar — geometric Waypost mark + 5 enterprise destinations + GitHub + primary Cobalt CTA + responsive mobile drawer.
+- **Hero (`H2 Split Diptych`, 7/5):** Commanding roman Space Grotesk display headline left, verified engineering proof counts (`28 Dataverse tables · 15 Power Automate flows · 6 Security roles · $0 seat floor`), and a 4-layer Microsoft-native architectural blueprint right.
+- **Executive Pillars:** Asymmetric 12-column grid (`7/5` + `5/7`) — zero generic 3-equal-icon-tile grids.
+- **6-Suite Interactive Capability Explorer:** Clean left selector + right capability panel covering Service Desk, Change/Problem/Approvals, CMDB/Assets/Microsoft Discovery, Power Pages Portal, Long-Running Automation/SLAs, and Opt-In AI/Power BI/Gateways.
+- **Dark Maritime-Slate Showcase Band (`light -> dark -> light`):** Zero-agent Microsoft Discovery (Intune, Defender for Endpoint, Entra ID, Azure Resource Graph) + Legacy ITSM Migration auto-mapper and copyable CLI.
+- **Transparent Licensing Spec Sheet + Direct `.zip` Downloads + Expandable 28-Table / 15-Flow Technical Reference + Architecture FAQ + `Ft2` Single-Line Footer.**
 
-## Locked OKLCH Palette
-All colours are declared exclusively in [`tokens.css`](tokens.css):
-- **App Shell Chrome:** `--color-chrome: oklch(22.0% 0.032 250)` with `--color-chrome-signal: oklch(72.0% 0.125 210)`
-- **Canvas & Surfaces:** `--color-canvas: oklch(96.4% 0.006 248)` and `--color-paper: oklch(99.2% 0.002 250)` with `1px` `--color-rule` hairlines
-- **Primary Action:** `--color-accent: oklch(45.5% 0.135 236)` with `--color-accent-ink: oklch(98.5% 0.003 248)`
-- **Status Pairs:** High-contrast semantic pairs (`--color-ok`, `--color-warn`, `--color-danger`, `--color-info`) always paired with text labels or icons.
-
-## Typography
-- **Display / KPIs:** Space Grotesk (600/700, roman)
-- **Body / Enterprise UI:** IBM Plex Sans (400/500/600, `13px–14px` operational density)
-- **Machine Readouts / IDs / Timers:** JetBrains Mono (400/500/600, `tabular-nums`)
-
-## Interaction & Accessibility Discipline
-- Constant `1px` input borders across every state with instant `:focus-visible` outlines.
-- Single-line clickable affordances (`white-space: nowrap`), `44px` coarse-pointer touch targets, and responsive off-canvas navigation below `64rem`.
-- Silent success on inline edits; Undo toast for reversible ticket resolution.
-- Strict `prefers-reduced-motion: reduce` support.
+## Locked OKLCH Tokens & Typography
+Canonical tokens live in [`tokens.css`](tokens.css):
+- Paper: `oklch(98.8% 0.003 250)` · Ink: `oklch(19.0% 0.024 254)` · Accent: `oklch(46.5% 0.165 250)` · Dark Band: `oklch(18.5% 0.026 252)`
+- Display: Space Grotesk (500/600/700, roman) · Body: IBM Plex Sans (400/500/600) · Mono: JetBrains Mono (400/500/600, `tabular-nums`)

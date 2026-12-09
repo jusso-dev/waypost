@@ -6,8 +6,8 @@
 [![Hosted Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0ea5e9)](https://jusso-dev.github.io/waypost/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 
-> **Live Hosted Sandbox & Docs:** [https://jusso-dev.github.io/waypost/](https://jusso-dev.github.io/waypost/)
-> Try the interactive Dynamics 365 Agent Workspace, Power Pages Self-Service Portal, Automation Streams Studio, CMDB Service Impact Graph, and Power BI Analytics right in your browser — or deploy the real Dataverse solution directly into your own tenant.
+> **Enterprise Product Website & Release Downloads:** [https://jusso-dev.github.io/waypost/](https://jusso-dev.github.io/waypost/)
+> Explore the 4-layer Microsoft-native architecture, inspect all 28 Dataverse tables and 15 Power Automate flows, review Intune & Defender CMDB discovery and legacy ITSM migration tooling, and download ready-to-import solution archives.
 
 ---
 

@@ -1,107 +1,83 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Enterprise Slate-Cobalt · nav: App-Shell + N13 ⌘K · design-system: design.md · designed-as-app */
+/* Hallmark · genre: modern-minimal · macrostructure: Feature Stack + Split Diptych · theme: Cobalt Enterprise · nav: N1b · footer: Ft2 · contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57) · design-system: design.md */
 
 :root {
-  /* Enterprise App Shell Chrome (deep maritime navy-slate — top bar & left rail) */
-  --color-chrome:         oklch(22.0% 0.032 250);
-  --color-chrome-2:       oklch(26.5% 0.034 250);
-  --color-chrome-hover:   oklch(30.5% 0.036 250);
-  --color-chrome-active:  oklch(34.0% 0.048 244);
-  --color-chrome-border:  oklch(31.0% 0.028 250);
-  --color-chrome-ink:     oklch(95.0% 0.006 248);
-  --color-chrome-muted:   oklch(72.0% 0.015 248);
-  --color-chrome-signal:  oklch(72.0% 0.125 210);
+  /* Light Cool-Engineered Enterprise Canvas (hue 248–254, never pure #fff/#000) */
+  --color-paper:          oklch(98.8% 0.003 250);
+  --color-paper-2:        oklch(96.4% 0.006 250);
+  --color-paper-3:        oklch(93.6% 0.009 250);
+  --color-rule:           oklch(88.2% 0.011 250);
+  --color-rule-2:         oklch(77.5% 0.015 250);
+  --color-muted:          oklch(46.0% 0.016 252);
+  --color-ink-2:          oklch(31.5% 0.020 254);
+  --color-ink:            oklch(19.0% 0.024 254);
 
-  /* Workspace Canvas & Elevated Enterprise Surfaces (cool off-white, never raw #fff/#000) */
-  --color-canvas:         oklch(96.4% 0.006 248);
-  --color-paper:          oklch(99.2% 0.002 250);
-  --color-paper-2:        oklch(97.2% 0.005 248);
-  --color-paper-3:        oklch(94.2% 0.009 248);
-  --color-rule:           oklch(88.5% 0.011 248);
-  --color-rule-2:         oklch(78.0% 0.015 248);
-  --color-muted:          oklch(47.0% 0.016 250);
-  --color-ink-2:          oklch(33.0% 0.020 252);
-  --color-ink:            oklch(20.0% 0.024 252);
+  /* Authoritative Enterprise Signal Accent (deep cobalt-blue, <5% viewport budget) */
+  --color-accent:         oklch(46.5% 0.165 250);
+  --color-accent-hover:   oklch(40.0% 0.172 250);
+  --color-accent-soft:    oklch(94.8% 0.024 250);
+  --color-accent-border:  oklch(77.0% 0.075 250);
+  --color-accent-ink:     oklch(98.8% 0.003 250);
+  --color-focus:          oklch(48.0% 0.190 250);
 
-  /* Authoritative Enterprise Action Accent (steel-teal cobalt, restrained footprint) */
-  --color-accent:         oklch(45.5% 0.135 236);
-  --color-accent-hover:   oklch(39.5% 0.140 236);
-  --color-accent-soft:    oklch(94.5% 0.024 236);
-  --color-accent-border:  oklch(76.0% 0.075 236);
-  --color-accent-ink:     oklch(98.5% 0.003 248);
-  --color-focus:          oklch(47.0% 0.160 236);
+  /* Authoritative Dark Maritime-Slate Band (light -> dark -> light enterprise rhythm) */
+  --color-dark:           oklch(18.5% 0.026 252);
+  --color-dark-2:         oklch(23.2% 0.028 252);
+  --color-dark-rule:      oklch(31.5% 0.024 252);
+  --color-dark-ink:       oklch(95.5% 0.006 248);
+  --color-dark-muted:     oklch(74.0% 0.014 248);
+  --color-dark-signal:    oklch(73.5% 0.135 215);
 
-  /* Code / Payload Dark Surface */
-  --color-graphite:       oklch(19.5% 0.020 254);
-  --color-graphite-2:     oklch(24.0% 0.022 254);
-  --color-graphite-rule:  oklch(32.0% 0.020 254);
-  --color-graphite-ink:   oklch(94.5% 0.006 248);
-  --color-graphite-muted: oklch(72.0% 0.012 248);
-  --color-graphite-signal: oklch(75.0% 0.125 210);
-
-  /* Semantic Status Pairs (WCAG AA/AAA verified text + tinted surface + border) */
-  --color-ok:             oklch(40.0% 0.135 152);
-  --color-ok-soft:        oklch(94.8% 0.028 152);
+  /* Semantic Status Accents */
+  --color-ok:             oklch(42.0% 0.140 152);
+  --color-ok-soft:        oklch(95.0% 0.028 152);
   --color-ok-border:      oklch(78.0% 0.075 152);
-  --color-warn:           oklch(46.0% 0.140 66);
-  --color-warn-soft:      oklch(95.5% 0.032 76);
-  --color-warn-border:    oklch(80.0% 0.085 72);
-  --color-danger:         oklch(47.0% 0.185 24);
-  --color-danger-soft:    oklch(95.2% 0.026 24);
-  --color-danger-border:  oklch(79.0% 0.090 24);
-  --color-info:           oklch(44.0% 0.125 256);
-  --color-info-soft:      oklch(94.8% 0.022 256);
-  --color-info-border:    oklch(78.0% 0.068 256);
 
-  /* Overlay & Elevation */
-  --color-scrim:          oklch(16.0% 0.024 252 / 0.48);
-  --shadow-sm:            0 1px 2px oklch(18.0% 0.024 252 / 0.06);
-  --shadow-modal:         0 24px 54px -18px oklch(16.0% 0.024 252 / 0.36);
+  /* Shadows & Overlays */
+  --color-scrim:          oklch(16.0% 0.024 252 / 0.45);
+  --shadow-subtle:        0 1px 3px oklch(18.0% 0.024 254 / 0.06), 0 8px 24px -16px oklch(18.0% 0.024 254 / 0.12);
+  --shadow-elevated:      0 18px 44px -22px oklch(16.0% 0.024 254 / 0.22);
 
-  /* Typography — Enterprise 2+1 discipline */
+  /* Typography — 2+1 Enterprise Discipline */
   --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
   --font-body:    "IBM Plex Sans", ui-sans-serif, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
-  /* Compact Enterprise Type Scale */
-  --text-xs:      0.75rem;    /* 12px */
-  --text-sm:      0.8125rem;  /* 13px — high-signal enterprise table & form density */
-  --text-base:    0.875rem;   /* 14px */
-  --text-md:      1rem;       /* 16px */
-  --text-lg:      1.25rem;    /* 20px */
-  --text-xl:      1.5rem;     /* 24px */
-  --text-2xl:     1.875rem;   /* 30px */
+  /* Fluid Type Scale (major third, 16px body floor, display <= 3.75rem) */
+  --text-xs:      0.75rem;
+  --text-sm:      0.875rem;
+  --text-base:    1rem;
+  --text-md:      1.125rem;
+  --text-lg:      1.375rem;
+  --text-xl:      1.75rem;
+  --text-2xl:     clamp(1.75rem, 2.4vw + 0.85rem, 2.5rem);
+  --text-display: clamp(2.25rem, 3.8vw + 0.9rem, 3.65rem);
 
-  /* 4-point Spacing Scale */
+  /* 4-Point Named Spacing Scale */
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs:  0.75rem;
   --space-sm:  1rem;
-  --space-md:  1.25rem;
-  --space-lg:  1.75rem;
-  --space-xl:  2.5rem;
+  --space-md:  1.5rem;
+  --space-lg:  2.25rem;
+  --space-xl:  3.5rem;
+  --space-2xl: 5rem;
+  --space-3xl: 6.5rem;
 
-  /* Crisp Enterprise Radii */
+  /* Tight Technical Radii */
   --radius-sm:   4px;
   --radius-md:   6px;
-  --radius-lg:   8px;
+  --radius-lg:   10px;
   --radius-pill: 999px;
 
   /* Motion Canon */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
-  --dur-micro:   110ms;
-  --dur-short:   180ms;
+  --dur-micro:   120ms;
+  --dur-short:   200ms;
 
-  /* Shell Geometry & Z-Index Scale */
-  --chrome-h:    48px;
-  --rail-w:      232px;
-  --rail-w-mini: 56px;
-  --tabbar-h:    38px;
-  --control-h:   36px;
-  --z-base:      1;
-  --z-sticky:    20;
-  --z-drawer:    50;
-  --z-toast:     70;
-  --z-modal:     90;
+  /* Z-index & Hit Target Floor */
+  --control-h: 44px;
+  --z-sticky:  30;
+  --z-drawer:  50;
 }

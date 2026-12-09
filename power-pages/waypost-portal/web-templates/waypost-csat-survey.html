@@ -1,0 +1,22 @@
+{% extends 'waypost-layout' %}
+{% block main %}
+<h1>Rate Your Support Experience</h1>
+<form id="wp-csat-form" class="wp-form" data-webapi="/_api/wp_surveyresponses">
+  <input type="hidden" name="ticketNumber" value="{{ request.params['ticket'] | escape }}" />
+  <label>
+    Satisfaction Rating (1 = Poor, 5 = Excellent)
+    <select name="wp_rating" required>
+      <option value="5">5 — Excellent</option>
+      <option value="4">4 — Good</option>
+      <option value="3">3 — Satisfactory</option>
+      <option value="2">2 — Needs Improvement</option>
+      <option value="1">1 — Poor</option>
+    </select>
+  </label>
+  <label>
+    Comments
+    <textarea name="wp_feedback" rows="4" placeholder="Tell us what went well or what we can improve..."></textarea>
+  </label>
+  <button type="submit" class="wp-btn">Submit Feedback</button>
+</form>
+{% endblock %}

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Service" OriginalName="Service">wp_service</Name>
+  <EntityInfo>
+    <entity Name="wp_service">
+      <LocalizedNames>
+        <LocalizedName description="Service" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Services" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Business, Technical, and Managed Service catalogue item with health status, criticality, and lifecycle governance." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>160</MaxLength>
+        <displaynames>
+          <displayname description="Service Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_code">
+        <Type>nvarchar</Type>
+        <Name>wp_code</Name>
+        <LogicalName>wp_code</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>40</MaxLength>
+        <displaynames>
+          <displayname description="Service Code" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_servicetype">
+        <Type>picklist</Type>
+        <Name>wp_servicetype</Name>
+        <LogicalName>wp_servicetype</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_servicetype</OptionSetName>
+        <displaynames>
+          <displayname description="Service Type" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_healthstatus">
+        <Type>picklist</Type>
+        <Name>wp_healthstatus</Name>
+        <LogicalName>wp_healthstatus</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_servicehealth</OptionSetName>
+        <displaynames>
+          <displayname description="Health Status" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_criticality">
+        <Type>int</Type>
+        <Name>wp_criticality</Name>
+        <LogicalName>wp_criticality</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Criticality Tier (1-4)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_parentserviceid">
+        <Type>lookup</Type>
+        <Name>wp_parentserviceid</Name>
+        <LogicalName>wp_parentserviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Parent Business Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_availabilitypct">
+        <Type>decimal</Type>
+        <Name>wp_availabilitypct</Name>
+        <LogicalName>wp_availabilitypct</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="30-Day Availability (%)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_criticaldate">
+        <Type>datetime</Type>
+        <Name>wp_criticaldate</Name>
+        <LogicalName>wp_criticaldate</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Next Critical / Renewal Date" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_portalvisible">
+        <Type>bit</Type>
+        <Name>wp_portalvisible</Name>
+        <LogicalName>wp_portalvisible</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Publish on Service Health Page" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_service-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Service Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_service_wp_name">
+                  <labels><label description="Service Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_code">
+                  <labels><label description="Service Code" languagecode="1033" /></labels>
+                  <control id="wp_code" datafieldname="wp_code" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_servicetype">
+                  <labels><label description="Service Type" languagecode="1033" /></labels>
+                  <control id="wp_servicetype" datafieldname="wp_servicetype" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_healthstatus">
+                  <labels><label description="Health Status" languagecode="1033" /></labels>
+                  <control id="wp_healthstatus" datafieldname="wp_healthstatus" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_criticality">
+                  <labels><label description="Criticality Tier (1-4)" languagecode="1033" /></labels>
+                  <control id="wp_criticality" datafieldname="wp_criticality" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_parentserviceid">
+                  <labels><label description="Parent Business Service" languagecode="1033" /></labels>
+                  <control id="wp_parentserviceid" datafieldname="wp_parentserviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_availabilitypct">
+                  <labels><label description="30-Day Availability (%)" languagecode="1033" /></labels>
+                  <control id="wp_availabilitypct" datafieldname="wp_availabilitypct" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_criticaldate">
+                  <labels><label description="Next Critical / Renewal Date" languagecode="1033" /></labels>
+                  <control id="wp_criticaldate" datafieldname="wp_criticaldate" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_service_wp_portalvisible">
+                  <labels><label description="Publish on Service Health Page" languagecode="1033" /></labels>
+                  <control id="wp_portalvisible" datafieldname="wp_portalvisible" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_service-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Services" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_serviceid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_code" width="150" />
+            <cell name="wp_servicetype" width="150" />
+            <cell name="wp_healthstatus" width="150" />
+            <cell name="wp_criticality" width="150" />
+            <cell name="wp_parentserviceid" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_service">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

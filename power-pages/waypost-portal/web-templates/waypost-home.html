@@ -1,0 +1,92 @@
+{% extends 'waypost-layout' %}
+{% block main %}
+
+{% fetchxml active_announcements %}
+<fetch top="5">
+  <entity name="wp_announcement">
+    <attribute name="wp_title" />
+    <attribute name="wp_message" />
+    <attribute name="wp_severity" />
+    <filter type="and">
+      <condition attribute="statecode" operator="eq" value="0" />
+    </filter>
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+{% fetchxml known_errors %}
+<fetch top="5">
+  <entity name="wp_problem">
+    <attribute name="wp_problemnumber" />
+    <attribute name="wp_title" />
+    <attribute name="wp_workaround" />
+    <filter type="and">
+      <condition attribute="wp_isknownerror" operator="eq" value="1" />
+      <condition attribute="wp_publishonportal" operator="eq" value="1" />
+    </filter>
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+{% fetchxml services %}
+<fetch top="12">
+  <entity name="wp_service">
+    <attribute name="wp_name" />
+    <attribute name="wp_healthstatus" />
+    <attribute name="wp_availabilitypct" />
+    <filter type="and">
+      <condition attribute="wp_portalvisible" operator="eq" value="1" />
+    </filter>
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+<section class="wp-hero">
+  <h1>How can we help you today?</h1>
+  <p>Search verified knowledge articles, check live service health, or submit a request.</p>
+  <form class="wp-search" action="/knowledge" method="get">
+    <input type="search" name="q" placeholder="Search errors, guides, requests, or services..." aria-label="Search portal" />
+    <button type="submit" class="wp-btn">Search</button>
+  </form>
+</section>
+
+{% if active_announcements.results.entities.size > 0 %}
+<section class="wp-banners" aria-label="Active Service Announcements">
+  {% for ann in active_announcements.results.entities %}
+  <div class="wp-banner">
+    <strong>{{ ann.wp_title }}</strong>
+    <span>{{ ann.wp_message }}</span>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if known_errors.results.entities.size > 0 %}
+<section class="wp-section">
+  <h2>Active Known Issues &amp; Workarounds</h2>
+  <div class="wp-grid">
+    {% for ke in known_errors.results.entities %}
+    <article class="wp-card">
+      <span class="wp-tag">{{ ke.wp_problemnumber }}</span>
+      <h3>{{ ke.wp_title }}</h3>
+      <p>{{ ke.wp_workaround }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wp-section">
+  <h2>Service Health Snapshot</h2>
+  <div class="wp-grid">
+    {% for svc in services.results.entities %}
+    <div class="wp-card">
+      <strong>{{ svc.wp_name }}</strong>
+      <span class="wp-pill">{{ svc.wp_healthstatus.label | default: "Operational" }}</span>
+      <small>30-day availability: {{ svc.wp_availabilitypct | default: 99.98 }}%</small>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

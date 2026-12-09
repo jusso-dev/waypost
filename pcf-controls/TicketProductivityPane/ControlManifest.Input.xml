@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="Waypost.Controls" constructor="TicketProductivityPane" version="1.0.0" display-name-key="Waypost Ticket Productivity Pane" description-key="Eight-pane side workspace for Dynamics 365 tickets: Ticket Brief, Stopwatch, Conversation, Contacts, Research Center, Answers, Services/CIs, and Events." control-type="standard">
+    <property name="ticketNumber" display-name-key="Ticket Number" description-key="Bound wp_ticketnumber column" of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="aiSummary" display-name-key="Ticket Brief" description-key="Bound wp_aisummary column" of-type="Multiple" usage="bound" required="false" />
+    <property name="answersJson" display-name-key="Conditional Answers JSON" description-key="Bound wp_answersjson column" of-type="Multiple" usage="bound" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

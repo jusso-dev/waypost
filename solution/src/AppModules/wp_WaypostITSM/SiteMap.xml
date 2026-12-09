@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap>
+  <SiteMapUniqueName>wp_WaypostITSM</SiteMapUniqueName>
+  <EnableCollapsibleGroups>true</EnableCollapsibleGroups>
+  <ShowHome>true</ShowHome>
+  <ShowPinned>true</ShowPinned>
+  <ShowRecents>true</ShowRecents>
+  <SiteMap>
+    <Area Id="area_servicedesk" Title="Service Desk" ShowGroups="true">
+      <Group Id="grp_work" Title="Daily Operations">
+        <SubArea Id="sub_tickets" Entity="wp_ticket" Title="Tickets &amp; Incidents" />
+        <SubArea Id="sub_workitems" Entity="wp_workitem" Title="Fulfilment Work Items" />
+        <SubArea Id="sub_approvals" Entity="wp_approvalstep" Title="Master Approvals" />
+        <SubArea Id="sub_events" Entity="wp_eventalert" Title="Event Alerts" />
+      </Group>
+      <Group Id="grp_prob_chg" Title="Problems &amp; Changes">
+        <SubArea Id="sub_problems" Entity="wp_problem" Title="Problems &amp; Known Errors" />
+        <SubArea Id="sub_changes" Entity="wp_changerequest" Title="Change Requests" />
+        <SubArea Id="sub_workplans" Entity="wp_workplan" Title="Deployment Work Plans" />
+        <SubArea Id="sub_impacts" Entity="wp_impactassessment" Title="Impact Assessments" />
+      </Group>
+      <Group Id="grp_knowledge" Title="Knowledge &amp; Portal">
+        <SubArea Id="sub_kb" Entity="wp_knowledgearticle" Title="Knowledge Articles (KCS)" />
+        <SubArea Id="sub_offerings" Entity="wp_requestoffering" Title="Request Catalogue" />
+        <SubArea Id="sub_announcements" Entity="wp_announcement" Title="Announcements &amp; Notices" />
+        <SubArea Id="sub_surveys" Entity="wp_surveyresponse" Title="CSAT Surveys" />
+      </Group>
+    </Area>
+    <Area Id="area_cmdb" Title="Services &amp; CMDB" ShowGroups="true">
+      <Group Id="grp_catalogue" Title="Services &amp; Configuration">
+        <SubArea Id="sub_services" Entity="wp_service" Title="Service Catalogue" />
+        <SubArea Id="sub_cis" Entity="wp_configurationitem" Title="Configuration Items" />
+        <SubArea Id="sub_cirels" Entity="wp_cirelationship" Title="Service Mapping &amp; Dependencies" />
+        <SubArea Id="sub_ciaudit" Entity="wp_ciauditlog" Title="CI Change Audit Log" />
+      </Group>
+      <Group Id="grp_customers" Title="Customers &amp; Entitlements">
+        <SubArea Id="sub_accounts" Entity="account" Title="Customer Accounts" />
+        <SubArea Id="sub_contacts" Entity="contact" Title="Contacts" />
+        <SubArea Id="sub_agreements" Entity="wp_agreement" Title="Agreements &amp; Entitlements" />
+        <SubArea Id="sub_time" Entity="wp_timeentry" Title="Time Capture &amp; Billing" />
+      </Group>
+    </Area>
+    <Area Id="area_admin" Title="Automation &amp; Setup" ShowGroups="true">
+      <Group Id="grp_automation" Title="Workflows &amp; Gateways">
+        <SubArea Id="sub_streams" Entity="wp_automationstream" Title="Automation Streams" />
+        <SubArea Id="sub_runs" Entity="wp_automationrun" Title="Active Stream Runs" />
+        <SubArea Id="sub_recurring" Entity="wp_recurringschedule" Title="Recurring Procedures" />
+        <SubArea Id="sub_extsync" Entity="wp_externalsync" Title="External Issue Sync" />
+      </Group>
+      <Group Id="grp_governance" Title="SLAs &amp; Policies">
+        <SubArea Id="sub_slas" Entity="wp_slapolicy" Title="SLA Policies" />
+        <SubArea Id="sub_hours" Entity="wp_businesshours" Title="Business Hours &amp; Holidays" />
+        <SubArea Id="sub_approvalpolicies" Entity="wp_approvalpolicy" Title="Approval Policies" />
+      </Group>
+    </Area>
+  </SiteMap>
+</AppModuleSiteMap>

@@ -1,0 +1,73 @@
+- adx_entityname: wp_ticket
+  adx_entitypermission_webrole:
+    - Authenticated Users
+  adx_scope: 756150001 # Contact scope (wp_callerid = logged-in contact)
+  adx_contactrelationship: wp_ticket_wp_callerid_contact
+  adx_read: true
+  adx_create: true
+  adx_write: true
+  adx_delete: false
+  adx_append: true
+  adx_appendto: true
+- adx_entityname: wp_approvalstep
+  adx_entitypermission_webrole:
+    - Authenticated Users
+    - External Approvers
+  adx_scope: 756150001 # Contact scope (wp_externalapproverid = logged-in contact)
+  adx_contactrelationship: wp_approvalstep_wp_externalapproverid_contact
+  adx_read: true
+  adx_create: false
+  adx_write: true
+  adx_delete: false
+- adx_entityname: wp_knowledgearticle
+  adx_entitypermission_webrole:
+    - Authenticated Users
+    - Anonymous Users
+  adx_scope: 756150000 # Global read; Liquid filters by wp_audience and wp_kbstatus = Published
+  adx_read: true
+  adx_create: false
+  adx_write: true # Restricted to helpfulness vote counters via column-level security
+  adx_delete: false
+- adx_entityname: wp_service
+  adx_entitypermission_webrole:
+    - Authenticated Users
+    - Anonymous Users
+  adx_scope: 756150000
+  adx_read: true
+  adx_create: false
+  adx_write: false
+  adx_delete: false
+- adx_entityname: wp_problem
+  adx_entitypermission_webrole:
+    - Authenticated Users
+  adx_scope: 756150000
+  adx_read: true
+  adx_create: false
+  adx_write: false
+  adx_delete: false
+- adx_entityname: wp_requestoffering
+  adx_entitypermission_webrole:
+    - Authenticated Users
+  adx_scope: 756150000
+  adx_read: true
+  adx_create: false
+  adx_write: false
+  adx_delete: false
+- adx_entityname: wp_announcement
+  adx_entitypermission_webrole:
+    - Authenticated Users
+    - Anonymous Users
+  adx_scope: 756150000
+  adx_read: true
+  adx_create: false
+  adx_write: false
+  adx_delete: false
+- adx_entityname: wp_surveyresponse
+  adx_entitypermission_webrole:
+    - Authenticated Users
+  adx_scope: 756150001
+  adx_contactrelationship: wp_surveyresponse_wp_respondentid_contact
+  adx_read: true
+  adx_create: true
+  adx_write: false
+  adx_delete: false

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Agreement" OriginalName="Agreement">wp_agreement</Name>
+  <EntityInfo>
+    <entity Name="wp_agreement">
+      <LocalizedNames>
+        <LocalizedName description="Agreement" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Agreements" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Customer service agreement, subscription plan, and hours entitlement ledger." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>160</MaxLength>
+        <displaynames>
+          <displayname description="Agreement Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_customerid">
+        <Type>lookup</Type>
+        <Name>wp_customerid</Name>
+        <LogicalName>wp_customerid</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>account</LookupTarget>
+        <displaynames>
+          <displayname description="Customer Account" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_slapolicyid">
+        <Type>lookup</Type>
+        <Name>wp_slapolicyid</Name>
+        <LogicalName>wp_slapolicyid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_slapolicy</LookupTarget>
+        <displaynames>
+          <displayname description="Default SLA Policy" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_businesshoursid">
+        <Type>lookup</Type>
+        <Name>wp_businesshoursid</Name>
+        <LogicalName>wp_businesshoursid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_businesshours</LookupTarget>
+        <displaynames>
+          <displayname description="Business Hours Calendar" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_entitledhours">
+        <Type>decimal</Type>
+        <Name>wp_entitledhours</Name>
+        <LogicalName>wp_entitledhours</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Entitled Hours (Period)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_consumedhours">
+        <Type>decimal</Type>
+        <Name>wp_consumedhours</Name>
+        <LogicalName>wp_consumedhours</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Consumed Hours (Period)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_startdate">
+        <Type>datetime</Type>
+        <Name>wp_startdate</Name>
+        <LogicalName>wp_startdate</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Start Date" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_enddate">
+        <Type>datetime</Type>
+        <Name>wp_enddate</Name>
+        <LogicalName>wp_enddate</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="End Date" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_agreement-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Agreement Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_agreement_wp_name">
+                  <labels><label description="Agreement Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_customerid">
+                  <labels><label description="Customer Account" languagecode="1033" /></labels>
+                  <control id="wp_customerid" datafieldname="wp_customerid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_slapolicyid">
+                  <labels><label description="Default SLA Policy" languagecode="1033" /></labels>
+                  <control id="wp_slapolicyid" datafieldname="wp_slapolicyid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_businesshoursid">
+                  <labels><label description="Business Hours Calendar" languagecode="1033" /></labels>
+                  <control id="wp_businesshoursid" datafieldname="wp_businesshoursid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_entitledhours">
+                  <labels><label description="Entitled Hours (Period)" languagecode="1033" /></labels>
+                  <control id="wp_entitledhours" datafieldname="wp_entitledhours" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_consumedhours">
+                  <labels><label description="Consumed Hours (Period)" languagecode="1033" /></labels>
+                  <control id="wp_consumedhours" datafieldname="wp_consumedhours" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_startdate">
+                  <labels><label description="Start Date" languagecode="1033" /></labels>
+                  <control id="wp_startdate" datafieldname="wp_startdate" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_agreement_wp_enddate">
+                  <labels><label description="End Date" languagecode="1033" /></labels>
+                  <control id="wp_enddate" datafieldname="wp_enddate" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_agreement-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Agreements" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_agreementid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_customerid" width="150" />
+            <cell name="wp_slapolicyid" width="150" />
+            <cell name="wp_businesshoursid" width="150" />
+            <cell name="wp_entitledhours" width="150" />
+            <cell name="wp_consumedhours" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_agreement">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

@@ -1,0 +1,65 @@
+{% extends 'waypost-layout' %}
+{% block main %}
+
+{% fetchxml offerings %}
+<fetch>
+  <entity name="wp_requestoffering">
+    <attribute name="wp_requestofferingid" />
+    <attribute name="wp_name" />
+    <attribute name="wp_summary" />
+    <attribute name="wp_category" />
+    <attribute name="wp_questionschemajson" />
+    <filter type="and">
+      <condition attribute="wp_portalvisible" operator="eq" value="1" />
+    </filter>
+    <order attribute="wp_sortorder" />
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+<h1>Submit an Incident or Service Request</h1>
+<p>As you describe your issue, Waypost automatically surfaces matching Knowledge Articles and Known Errors to help resolve it faster.</p>
+
+<form id="wp-ticket-form" class="wp-form" data-webapi="/_api/wp_tickets">
+  <label>
+    Type
+    <select name="wp_tickettype" id="wp-ticket-type">
+      <option value="10000">Incident (Something is broken)</option>
+      <option value="10001">Service Request (Need access, hardware, or onboarding)</option>
+    </select>
+  </label>
+
+  <label id="wp-offering-group" hidden>
+    Request Catalogue Item
+    <select name="wp_offeringid" id="wp-offering-select">
+      <option value="">-- Choose a Request Offering --</option>
+      {% for off in offerings.results.entities %}
+      <option value="{{ off.wp_requestofferingid }}" data-schema='{{ off.wp_questionschemajson | escape }}'>
+        {{ off.wp_category }} — {{ off.wp_name }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Summary
+    <input type="text" name="wp_title" id="wp-title-input" required placeholder="Briefly describe what you need..." />
+  </label>
+
+  <aside id="wp-deflection-box" class="wp-deflection" hidden>
+    <h3>Suggested Knowledge Articles</h3>
+    <ul id="wp-deflection-list"></ul>
+  </aside>
+
+  <div id="wp-conditional-questions"></div>
+
+  <label>
+    Details
+    <textarea name="wp_description" rows="5" required placeholder="Include error messages, affected devices, or required dates..."></textarea>
+  </label>
+
+  <button type="submit" class="wp-btn">Submit Ticket</button>
+  <p id="wp-submit-status" role="status"></p>
+</form>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waypost Outlook Intake</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; background: #0f172a; color: #f8fafc; }
+    label { display: block; margin-top: 12px; font-size: 13px; }
+    input, select, textarea { width: 100%; margin-top: 4px; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
+    button { margin-top: 16px; width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #38bdf8; color: #082f49; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Create Waypost Ticket</h2>
+  <form id="addin-form">
+    <label>Flow Intake Endpoint URL
+      <input id="endpoint" type="url" placeholder="https://prod-xx.australiaeast.logic.azure.com/..." required />
+    </label>
+    <label>Type
+      <select id="ticketType">
+        <option value="incident">Incident</option>
+        <option value="request">Service Request</option>
+      </select>
+    </label>
+    <label>Priority
+      <select id="priority">
+        <option value="P3">P3 - Medium</option>
+        <option value="P2">P2 - High</option>
+        <option value="P1">P1 - Critical</option>
+        <option value="P4">P4 - Low</option>
+      </select>
+    </label>
+    <label>Subject
+      <input id="title" type="text" required />
+    </label>
+    <label>Details
+      <textarea id="description" rows="6" required></textarea>
+    </label>
+    <button type="submit">Log in Dataverse</button>
+    <p id="status"></p>
+  </form>
+  <script>
+    Office.onReady(() => {
+      const item = Office.context.mailbox && Office.context.mailbox.item;
+      if (item) {
+        document.getElementById('title').value = item.subject || '';
+        item.body.getAsync(Office.CoercionType.Text, (res) => {
+          if (res.status === Office.AsyncResultStatus.Succeeded) {
+            document.getElementById('description').value = res.value.slice(0, 4000);
+          }
+        });
+      }
+    });
+
+    document.getElementById('addin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('status');
+      status.textContent = 'Submitting to Power Automate...';
+      try {
+        const res = await fetch(document.getElementById('endpoint').value, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: document.getElementById('title').value,
+            description: document.getElementById('description').value,
+            ticketType: document.getElementById('ticketType').value,
+            priority: document.getElementById('priority').value,
+            callerEmail: (Office.context.mailbox && Office.context.mailbox.userProfile.emailAddress) || 'user@example.org',
+          }),
+        });
+        const data = await res.json();
+        status.textContent = `Logged ${data.ticketNumber || 'Ticket'} successfully.`;
+      } catch (err) {
+        status.textContent = `Error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

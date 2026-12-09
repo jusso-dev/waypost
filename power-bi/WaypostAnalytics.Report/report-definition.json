@@ -1,0 +1,31 @@
+{
+  "name": "Waypost ITSM Executive & Operations Analytics",
+  "dataSource": "Direct to Microsoft Dataverse TDS Endpoint (no separate data warehouse)",
+  "pages": [
+    {
+      "name": "Service Desk Workload",
+      "visuals": [
+        "KPI Cards: Open Tickets, SLA Compliance %, MTTR (Hours), Average CSAT",
+        "Stacked Bar: Open Tickets by Priority & Service",
+        "Line Chart: 30-Day Ticket Intake vs Resolution Velocity",
+        "Matrix: Agent & Queue Backlog with Nearing-Breach Count"
+      ]
+    },
+    {
+      "name": "Change & Problem Governance",
+      "visuals": [
+        "KPI Cards: Change Success Rate %, Emergency Change Ratio, Active Known Errors",
+        "Column Chart: Monthly Change Outcomes (Success vs Rollback)",
+        "Table: Top Root Causes & Linked Incident Volume"
+      ]
+    },
+    {
+      "name": "Service Availability & Entitlements",
+      "visuals": [
+        "Gauge: Average Service Availability % vs 99.9% Target",
+        "Clustered Bar: Customer Agreement Consumed vs Entitled Hours",
+        "Table: Billable Time Pending Approval"
+      ]
+    }
+  ]
+}

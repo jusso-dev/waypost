@@ -1,0 +1,24 @@
+- adx_name: Authentication/OpenIdConnect/EntraID/Authority
+  adx_value: https://login.microsoftonline.com/<tenant-id>/v2.0
+- adx_name: Authentication/Registration/LocalLoginEnabled
+  adx_value: "false"
+- adx_name: Authentication/Registration/OpenRegistrationEnabled
+  adx_value: "false"
+- adx_name: Webapi/wp_ticket/enabled
+  adx_value: "true"
+- adx_name: Webapi/wp_ticket/fields
+  adx_value: wp_ticketnumber,wp_title,wp_description,wp_tickettype,wp_ticketstatus,wp_priority,wp_serviceid,wp_offeringid,wp_answersjson,wp_deflectedbykb
+- adx_name: Webapi/wp_approvalstep/enabled
+  adx_value: "true"
+- adx_name: Webapi/wp_approvalstep/fields
+  adx_value: wp_name,wp_decision,wp_comments,wp_decidedon
+- adx_name: Webapi/wp_knowledgearticle/enabled
+  adx_value: "true"
+- adx_name: Webapi/wp_knowledgearticle/fields
+  adx_value: wp_articlenumber,wp_title,wp_summary,wp_body,wp_category,wp_helpfulvotes,wp_unhelpfulvotes,wp_deflectioncount
+- adx_name: Webapi/wp_surveyresponse/enabled
+  adx_value: "true"
+- adx_name: Webapi/wp_surveyresponse/fields
+  adx_value: wp_ticketid,wp_rating,wp_feedback
+- adx_name: HTTP/Content-Security-Policy
+  adx_value: "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:"

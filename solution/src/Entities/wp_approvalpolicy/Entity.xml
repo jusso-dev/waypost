@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Approval Policy" OriginalName="Approval Policy">wp_approvalpolicy</Name>
+  <EntityInfo>
+    <entity Name="wp_approvalpolicy">
+      <LocalizedNames>
+        <LocalizedName description="Approval Policy" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Approval Policies" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Reusable multi-step approval template supporting serial, parallel, and pre-conditional routing." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>150</MaxLength>
+        <displaynames>
+          <displayname description="Policy Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_approvalmode">
+        <Type>picklist</Type>
+        <Name>wp_approvalmode</Name>
+        <LogicalName>wp_approvalmode</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_approvalmode</OptionSetName>
+        <displaynames>
+          <displayname description="Execution Mode" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_completionrule">
+        <Type>picklist</Type>
+        <Name>wp_completionrule</Name>
+        <LogicalName>wp_completionrule</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_approvalrule</OptionSetName>
+        <displaynames>
+          <displayname description="Completion Rule" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_stepsdefinitionjson">
+        <Type>ntext</Type>
+        <Name>wp_stepsdefinitionjson</Name>
+        <LogicalName>wp_stepsdefinitionjson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>16000</MaxLength>
+        <displaynames>
+          <displayname description="Stages Definition JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_allowexternalportal">
+        <Type>bit</Type>
+        <Name>wp_allowexternalportal</Name>
+        <LogicalName>wp_allowexternalportal</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Allow External Contact Portal Approval" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_approvalpolicy-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Approval Policy Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_approvalpolicy_wp_name">
+                  <labels><label description="Policy Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_approvalpolicy_wp_approvalmode">
+                  <labels><label description="Execution Mode" languagecode="1033" /></labels>
+                  <control id="wp_approvalmode" datafieldname="wp_approvalmode" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_approvalpolicy_wp_completionrule">
+                  <labels><label description="Completion Rule" languagecode="1033" /></labels>
+                  <control id="wp_completionrule" datafieldname="wp_completionrule" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_approvalpolicy_wp_stepsdefinitionjson">
+                  <labels><label description="Stages Definition JSON" languagecode="1033" /></labels>
+                  <control id="wp_stepsdefinitionjson" datafieldname="wp_stepsdefinitionjson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_approvalpolicy_wp_allowexternalportal">
+                  <labels><label description="Allow External Contact Portal Approval" languagecode="1033" /></labels>
+                  <control id="wp_allowexternalportal" datafieldname="wp_allowexternalportal" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_approvalpolicy-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Approval Policies" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_approvalpolicyid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_approvalmode" width="150" />
+            <cell name="wp_completionrule" width="150" />
+            <cell name="wp_stepsdefinitionjson" width="150" />
+            <cell name="wp_allowexternalportal" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_approvalpolicy">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

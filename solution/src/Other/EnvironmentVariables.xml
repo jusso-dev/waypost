@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<environmentvariabledefinitions>
+  <environmentvariabledefinition schemaname="wp_SupportMailbox">
+    <displayname default="Waypost Support Intake Mailbox" />
+    <description default="Shared Exchange Online mailbox monitored by the Email-to-Ticket Power Automate flow." />
+    <type>100000000</type>
+    <defaultvalue>servicedesk@example.org</defaultvalue>
+  </environmentvariabledefinition>
+  <environmentvariabledefinition schemaname="wp_PortalBaseUrl">
+    <displayname default="Waypost Power Pages Portal URL" />
+    <description default="Base HTTPS URL of the Waypost Power Pages self-service portal used in ticket, approval, and survey links." />
+    <type>100000000</type>
+    <defaultvalue>https://portal.example.org</defaultvalue>
+  </environmentvariabledefinition>
+  <environmentvariabledefinition schemaname="wp_WebhookSigningSecret">
+    <displayname default="Inbound Event Gateway Signing Secret" />
+    <description default="HMAC-SHA256 shared secret (preferably bound to Azure Key Vault) verifying inbound monitoring and issue-sync webhooks." />
+    <type>100000005</type>
+    <defaultvalue></defaultvalue>
+  </environmentvariabledefinition>
+  <environmentvariabledefinition schemaname="wp_AiFeaturesEnabled">
+    <displayname default="Enable AI Triage, Brief &amp; KCS Drafts" />
+    <description default="Toggle autonomous AI classification, Ticket Brief summarisation, sentiment detection, and KCS article drafting." />
+    <type>100000002</type>
+    <defaultvalue>no</defaultvalue>
+  </environmentvariabledefinition>
+  <environmentvariabledefinition schemaname="wp_AiEndpointUrl">
+    <displayname default="AI Model Endpoint URL" />
+    <description default="Regional Azure OpenAI or AI Builder endpoint URL (keep inside your tenant geo for strict data residency)." />
+    <type>100000000</type>
+    <defaultvalue></defaultvalue>
+  </environmentvariabledefinition>
+  <environmentvariabledefinition schemaname="wp_ExternalTrackerWebhookUrl">
+    <displayname default="External Engineering Tracker Sync Endpoint" />
+    <description default="Outbound REST/Webhook URL for bi-directional work item synchronisation with external engineering boards." />
+    <type>100000000</type>
+    <defaultvalue></defaultvalue>
+  </environmentvariabledefinition>
+  <environmentvariabledefinition schemaname="wp_RunbookWebhookUrl">
+    <displayname default="Automation Runbook Dispatch Endpoint" />
+    <description default="Azure Automation or HTTPS webhook endpoint invoked by Automation Stream script steps." />
+    <type>100000000</type>
+    <defaultvalue></defaultvalue>
+  </environmentvariabledefinition>
+</environmentvariabledefinitions>

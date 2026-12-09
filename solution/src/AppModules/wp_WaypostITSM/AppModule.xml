@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>wp_WaypostITSM</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>00000000-0000-0000-0000-000000000000</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="wp_ticket" />
+    <AppModuleComponent type="1" schemaName="wp_requestoffering" />
+    <AppModuleComponent type="1" schemaName="wp_workitem" />
+    <AppModuleComponent type="1" schemaName="wp_problem" />
+    <AppModuleComponent type="1" schemaName="wp_changerequest" />
+    <AppModuleComponent type="1" schemaName="wp_workplan" />
+    <AppModuleComponent type="1" schemaName="wp_impactassessment" />
+    <AppModuleComponent type="1" schemaName="wp_approvalpolicy" />
+    <AppModuleComponent type="1" schemaName="wp_approvalstep" />
+    <AppModuleComponent type="1" schemaName="wp_recurringschedule" />
+    <AppModuleComponent type="1" schemaName="wp_knowledgearticle" />
+    <AppModuleComponent type="1" schemaName="wp_service" />
+    <AppModuleComponent type="1" schemaName="wp_configurationitem" />
+    <AppModuleComponent type="1" schemaName="wp_cirelationship" />
+    <AppModuleComponent type="1" schemaName="wp_ciauditlog" />
+    <AppModuleComponent type="1" schemaName="wp_agreement" />
+    <AppModuleComponent type="1" schemaName="wp_slapolicy" />
+    <AppModuleComponent type="1" schemaName="wp_businesshours" />
+    <AppModuleComponent type="1" schemaName="wp_timeentry" />
+    <AppModuleComponent type="1" schemaName="wp_automationstream" />
+    <AppModuleComponent type="1" schemaName="wp_automationrun" />
+    <AppModuleComponent type="1" schemaName="wp_eventalert" />
+    <AppModuleComponent type="1" schemaName="wp_announcement" />
+    <AppModuleComponent type="1" schemaName="wp_externalsync" />
+    <AppModuleComponent type="1" schemaName="wp_surveyresponse" />
+    <AppModuleComponent type="62" schemaName="wp_WaypostITSM" />
+  </AppModuleComponents>
+  <LocalizedNames>
+    <LocalizedName description="Waypost ITSM" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Open-source Dynamics 365 &amp; Dataverse IT Service Management workspace." languagecode="1033" />
+  </Descriptions>
+</AppModule>

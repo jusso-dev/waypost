@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Work Item" OriginalName="Work Item">wp_workitem</Name>
+  <EntityInfo>
+    <entity Name="wp_workitem">
+      <LocalizedNames>
+        <LocalizedName description="Work Item" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Work Items" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Fulfilment task assigned to IT, HR, Finance, or Facilities teams under a single parent Ticket or Change." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>180</MaxLength>
+        <displaynames>
+          <displayname description="Work Item Title" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_instructions">
+        <Type>ntext</Type>
+        <Name>wp_instructions</Name>
+        <LogicalName>wp_instructions</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>4000</MaxLength>
+        <displaynames>
+          <displayname description="Instructions" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketid">
+        <Type>lookup</Type>
+        <Name>wp_ticketid</Name>
+        <LogicalName>wp_ticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Parent Ticket" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_changerequestid">
+        <Type>lookup</Type>
+        <Name>wp_changerequestid</Name>
+        <LogicalName>wp_changerequestid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_changerequest</LookupTarget>
+        <displaynames>
+          <displayname description="Parent Change" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_department">
+        <Type>nvarchar</Type>
+        <Name>wp_department</Name>
+        <LogicalName>wp_department</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Fulfilment Department" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sequence">
+        <Type>int</Type>
+        <Name>wp_sequence</Name>
+        <LogicalName>wp_sequence</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Sequence Order" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_duedate">
+        <Type>datetime</Type>
+        <Name>wp_duedate</Name>
+        <LogicalName>wp_duedate</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Due Date" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_completed">
+        <Type>bit</Type>
+        <Name>wp_completed</Name>
+        <LogicalName>wp_completed</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Completed" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_workitem-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Work Item Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_workitem_wp_name">
+                  <labels><label description="Work Item Title" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_instructions">
+                  <labels><label description="Instructions" languagecode="1033" /></labels>
+                  <control id="wp_instructions" datafieldname="wp_instructions" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_ticketid">
+                  <labels><label description="Parent Ticket" languagecode="1033" /></labels>
+                  <control id="wp_ticketid" datafieldname="wp_ticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_changerequestid">
+                  <labels><label description="Parent Change" languagecode="1033" /></labels>
+                  <control id="wp_changerequestid" datafieldname="wp_changerequestid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_department">
+                  <labels><label description="Fulfilment Department" languagecode="1033" /></labels>
+                  <control id="wp_department" datafieldname="wp_department" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_sequence">
+                  <labels><label description="Sequence Order" languagecode="1033" /></labels>
+                  <control id="wp_sequence" datafieldname="wp_sequence" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_duedate">
+                  <labels><label description="Due Date" languagecode="1033" /></labels>
+                  <control id="wp_duedate" datafieldname="wp_duedate" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_workitem_wp_completed">
+                  <labels><label description="Completed" languagecode="1033" /></labels>
+                  <control id="wp_completed" datafieldname="wp_completed" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_workitem-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Work Items" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_workitemid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_instructions" width="150" />
+            <cell name="wp_ticketid" width="150" />
+            <cell name="wp_changerequestid" width="150" />
+            <cell name="wp_department" width="150" />
+            <cell name="wp_sequence" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_workitem">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

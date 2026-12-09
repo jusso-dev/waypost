@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Configuration Item" OriginalName="Configuration Item">wp_configurationitem</Name>
+  <EntityInfo>
+    <entity Name="wp_configurationitem">
+      <LocalizedNames>
+        <LocalizedName description="Configuration Item" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Configuration Items" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="CMDB record representing infrastructure, cloud resources, endpoints, applications, or identities discovered via Graph/webhooks." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>180</MaxLength>
+        <displaynames>
+          <displayname description="CI Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_assettag">
+        <Type>nvarchar</Type>
+        <Name>wp_assettag</Name>
+        <LogicalName>wp_assettag</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>80</MaxLength>
+        <displaynames>
+          <displayname description="Asset / Resource Tag" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ciclass">
+        <Type>picklist</Type>
+        <Name>wp_ciclass</Name>
+        <LogicalName>wp_ciclass</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_ciclass</OptionSetName>
+        <displaynames>
+          <displayname description="CI Class" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Supported Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_customerid">
+        <Type>lookup</Type>
+        <Name>wp_customerid</Name>
+        <LogicalName>wp_customerid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>account</LookupTarget>
+        <displaynames>
+          <displayname description="Customer Account" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_environment">
+        <Type>nvarchar</Type>
+        <Name>wp_environment</Name>
+        <LogicalName>wp_environment</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>60</MaxLength>
+        <displaynames>
+          <displayname description="Environment" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_region">
+        <Type>nvarchar</Type>
+        <Name>wp_region</Name>
+        <LogicalName>wp_region</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>80</MaxLength>
+        <displaynames>
+          <displayname description="Hosting Region" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_externalid">
+        <Type>nvarchar</Type>
+        <Name>wp_externalid</Name>
+        <LogicalName>wp_externalid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>160</MaxLength>
+        <displaynames>
+          <displayname description="Discovery Source ID" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_attributesjson">
+        <Type>ntext</Type>
+        <Name>wp_attributesjson</Name>
+        <LogicalName>wp_attributesjson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>16000</MaxLength>
+        <displaynames>
+          <displayname description="Extended Attributes JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_lastdiscoveredon">
+        <Type>datetime</Type>
+        <Name>wp_lastdiscoveredon</Name>
+        <LogicalName>wp_lastdiscoveredon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Last Discovered On" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_configurationitem-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Configuration Item Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_configurationitem_wp_name">
+                  <labels><label description="CI Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_assettag">
+                  <labels><label description="Asset / Resource Tag" languagecode="1033" /></labels>
+                  <control id="wp_assettag" datafieldname="wp_assettag" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_ciclass">
+                  <labels><label description="CI Class" languagecode="1033" /></labels>
+                  <control id="wp_ciclass" datafieldname="wp_ciclass" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_serviceid">
+                  <labels><label description="Supported Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_customerid">
+                  <labels><label description="Customer Account" languagecode="1033" /></labels>
+                  <control id="wp_customerid" datafieldname="wp_customerid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_environment">
+                  <labels><label description="Environment" languagecode="1033" /></labels>
+                  <control id="wp_environment" datafieldname="wp_environment" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_region">
+                  <labels><label description="Hosting Region" languagecode="1033" /></labels>
+                  <control id="wp_region" datafieldname="wp_region" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_externalid">
+                  <labels><label description="Discovery Source ID" languagecode="1033" /></labels>
+                  <control id="wp_externalid" datafieldname="wp_externalid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_attributesjson">
+                  <labels><label description="Extended Attributes JSON" languagecode="1033" /></labels>
+                  <control id="wp_attributesjson" datafieldname="wp_attributesjson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_configurationitem_wp_lastdiscoveredon">
+                  <labels><label description="Last Discovered On" languagecode="1033" /></labels>
+                  <control id="wp_lastdiscoveredon" datafieldname="wp_lastdiscoveredon" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_configurationitem-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Configuration Items" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_configurationitemid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_assettag" width="150" />
+            <cell name="wp_ciclass" width="150" />
+            <cell name="wp_serviceid" width="150" />
+            <cell name="wp_customerid" width="150" />
+            <cell name="wp_environment" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_configurationitem">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

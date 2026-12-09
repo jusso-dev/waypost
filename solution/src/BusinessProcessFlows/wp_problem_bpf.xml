@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workflow Name="wp_problem_lifecycle_bpf" Category="4" PrimaryEntity="wp_problem">
+  <LocalizedNames>
+    <LocalizedName description="Problem &amp; Known Error Lifecycle" languagecode="1033" />
+  </LocalizedNames>
+  <Stages>
+    <Stage order="1" name="Detect &amp; Link Incidents">
+      <Step datafieldname="wp_serviceid" required="true" />
+      <Step datafieldname="wp_symptoms" required="true" />
+    </Stage>
+    <Stage order="2" name="Root Cause &amp; Workaround">
+      <Step datafieldname="wp_rootcause" required="true" />
+      <Step datafieldname="wp_workaround" required="true" />
+    </Stage>
+    <Stage order="3" name="Publish Known Error">
+      <Step datafieldname="wp_isknownerror" required="true" />
+      <Step datafieldname="wp_publishonportal" required="true" />
+    </Stage>
+    <Stage order="4" name="Permanent Fix Change">
+      <Step datafieldname="wp_changerequestid" required="true" />
+    </Stage>
+  </Stages>
+</Workflow>

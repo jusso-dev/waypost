@@ -1,0 +1,15 @@
+- adx_webroleid: 9b1c2002-0001-4000-8000-000000000001
+  adx_name: Authenticated Users
+  adx_authenticatedusersrole: true
+  adx_anonymoususersrole: false
+  adx_description: Signed-in employees or customer contacts via Microsoft Entra ID or Entra External ID.
+- adx_webroleid: 9b1c2002-0002-4000-8000-000000000002
+  adx_name: External Approvers
+  adx_authenticatedusersrole: false
+  adx_anonymoususersrole: false
+  adx_description: Customer managers permitted to approve Changes and Service Requests via the Power Pages Approvals page.
+- adx_webroleid: 9b1c2002-0003-4000-8000-000000000003
+  adx_name: Anonymous Users
+  adx_authenticatedusersrole: false
+  adx_anonymoususersrole: true
+  adx_description: Public visitors restricted strictly to published Public Knowledge Articles and Public Service Health.

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="External Work Item Sync" OriginalName="External Work Item Sync">wp_externalsync</Name>
+  <EntityInfo>
+    <entity Name="wp_externalsync">
+      <LocalizedNames>
+        <LocalizedName description="External Work Item Sync" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="External Work Item Syncs" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Bi-directional REST/Webhook link between Waypost Tickets or Changes and external engineering trackers." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>120</MaxLength>
+        <displaynames>
+          <displayname description="External Key" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketid">
+        <Type>lookup</Type>
+        <Name>wp_ticketid</Name>
+        <LogicalName>wp_ticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Ticket" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_changerequestid">
+        <Type>lookup</Type>
+        <Name>wp_changerequestid</Name>
+        <LogicalName>wp_changerequestid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_changerequest</LookupTarget>
+        <displaynames>
+          <displayname description="Change Request" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_externalurl">
+        <Type>nvarchar</Type>
+        <Name>wp_externalurl</Name>
+        <LogicalName>wp_externalurl</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>500</MaxLength>
+        <displaynames>
+          <displayname description="External Work Item URL" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_externalstatus">
+        <Type>nvarchar</Type>
+        <Name>wp_externalstatus</Name>
+        <LogicalName>wp_externalstatus</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>80</MaxLength>
+        <displaynames>
+          <displayname description="External Status" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_lastsyncedon">
+        <Type>datetime</Type>
+        <Name>wp_lastsyncedon</Name>
+        <LogicalName>wp_lastsyncedon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Last Synced On" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_externalsync-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="External Work Item Sync Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_externalsync_wp_name">
+                  <labels><label description="External Key" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_externalsync_wp_ticketid">
+                  <labels><label description="Ticket" languagecode="1033" /></labels>
+                  <control id="wp_ticketid" datafieldname="wp_ticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_externalsync_wp_changerequestid">
+                  <labels><label description="Change Request" languagecode="1033" /></labels>
+                  <control id="wp_changerequestid" datafieldname="wp_changerequestid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_externalsync_wp_externalurl">
+                  <labels><label description="External Work Item URL" languagecode="1033" /></labels>
+                  <control id="wp_externalurl" datafieldname="wp_externalurl" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_externalsync_wp_externalstatus">
+                  <labels><label description="External Status" languagecode="1033" /></labels>
+                  <control id="wp_externalstatus" datafieldname="wp_externalstatus" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_externalsync_wp_lastsyncedon">
+                  <labels><label description="Last Synced On" languagecode="1033" /></labels>
+                  <control id="wp_lastsyncedon" datafieldname="wp_lastsyncedon" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_externalsync-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active External Work Item Syncs" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_externalsyncid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_ticketid" width="150" />
+            <cell name="wp_changerequestid" width="150" />
+            <cell name="wp_externalurl" width="150" />
+            <cell name="wp_externalstatus" width="150" />
+            <cell name="wp_lastsyncedon" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_externalsync">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Time Entry" OriginalName="Time Entry">wp_timeentry</Name>
+  <EntityInfo>
+    <entity Name="wp_timeentry">
+      <LocalizedNames>
+        <LocalizedName description="Time Entry" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Time Entries" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Stopwatch or activity time log with billable flags, approval gate, and automatic entitlement consumption." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>200</MaxLength>
+        <displaynames>
+          <displayname description="Work Summary" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketid">
+        <Type>lookup</Type>
+        <Name>wp_ticketid</Name>
+        <LogicalName>wp_ticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Ticket" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_agreementid">
+        <Type>lookup</Type>
+        <Name>wp_agreementid</Name>
+        <LogicalName>wp_agreementid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_agreement</LookupTarget>
+        <displaynames>
+          <displayname description="Agreement" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_worktype">
+        <Type>picklist</Type>
+        <Name>wp_worktype</Name>
+        <LogicalName>wp_worktype</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_worktype</OptionSetName>
+        <displaynames>
+          <displayname description="Work Type" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_durationmins">
+        <Type>int</Type>
+        <Name>wp_durationmins</Name>
+        <LogicalName>wp_durationmins</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Duration (Minutes)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_isbillable">
+        <Type>bit</Type>
+        <Name>wp_isbillable</Name>
+        <LogicalName>wp_isbillable</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Billable" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_approvaldecision">
+        <Type>picklist</Type>
+        <Name>wp_approvaldecision</Name>
+        <LogicalName>wp_approvaldecision</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_approvaldecision</OptionSetName>
+        <displaynames>
+          <displayname description="Billing Approval Status" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_consumedfromagreement">
+        <Type>bit</Type>
+        <Name>wp_consumedfromagreement</Name>
+        <LogicalName>wp_consumedfromagreement</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Deducted from Entitlement" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_timeentry-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Time Entry Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_timeentry_wp_name">
+                  <labels><label description="Work Summary" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_ticketid">
+                  <labels><label description="Ticket" languagecode="1033" /></labels>
+                  <control id="wp_ticketid" datafieldname="wp_ticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_agreementid">
+                  <labels><label description="Agreement" languagecode="1033" /></labels>
+                  <control id="wp_agreementid" datafieldname="wp_agreementid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_worktype">
+                  <labels><label description="Work Type" languagecode="1033" /></labels>
+                  <control id="wp_worktype" datafieldname="wp_worktype" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_durationmins">
+                  <labels><label description="Duration (Minutes)" languagecode="1033" /></labels>
+                  <control id="wp_durationmins" datafieldname="wp_durationmins" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_isbillable">
+                  <labels><label description="Billable" languagecode="1033" /></labels>
+                  <control id="wp_isbillable" datafieldname="wp_isbillable" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_approvaldecision">
+                  <labels><label description="Billing Approval Status" languagecode="1033" /></labels>
+                  <control id="wp_approvaldecision" datafieldname="wp_approvaldecision" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_timeentry_wp_consumedfromagreement">
+                  <labels><label description="Deducted from Entitlement" languagecode="1033" /></labels>
+                  <control id="wp_consumedfromagreement" datafieldname="wp_consumedfromagreement" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_timeentry-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Time Entries" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_timeentryid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_ticketid" width="150" />
+            <cell name="wp_agreementid" width="150" />
+            <cell name="wp_worktype" width="150" />
+            <cell name="wp_durationmins" width="150" />
+            <cell name="wp_isbillable" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_timeentry">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

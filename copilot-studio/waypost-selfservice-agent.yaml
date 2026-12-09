@@ -1,0 +1,40 @@
+schemaVersion: "1.0"
+agent:
+  name: Waypost Self-Service Assistant
+  channels:
+    - Microsoft Teams
+    - Microsoft 365 Copilot
+    - Power Pages Web Chat
+  dataResidencyNote: >
+    Deploy inside the same Power Platform environment geo as Dataverse. Ground knowledge queries strictly
+    against published wp_knowledgearticle records matching the signed-in user's audience role.
+  knowledgeSources:
+    - type: DataverseTable
+      table: wp_knowledgearticle
+      filter: "wp_kbstatus eq 11602 and wp_audience ne 11500"
+    - type: DataverseTable
+      table: wp_problem
+      filter: "wp_isknownerror eq true and wp_publishonportal eq true"
+    - type: DataverseTable
+      table: wp_service
+      filter: "wp_portalvisible eq true"
+  topics:
+    - name: DeflectWithKnowledge
+      triggerPhrases:
+        - "My VPN won't connect"
+        - "How do I reset MFA"
+        - "Is there an outage"
+      behavior:
+        - Query active wp_problem Known Errors and published wp_knowledgearticle rows.
+        - Present step-by-step resolution and ask if the issue is resolved.
+        - If resolved, increment wp_deflectioncount on the article; otherwise transition to CreateTicketWithConfirmation.
+    - name: CreateTicketWithConfirmation
+      triggerPhrases:
+        - "Log a ticket"
+        - "Submit an IT request"
+        - "Report an incident"
+      behavior:
+        - Collect title, service, impact, urgency, and details in natural language.
+        - Display an Adaptive Card summary requiring explicit user confirmation before submission.
+        - On confirmation, invoke Power Automate flow wp-outlook-addin-intake or Dataverse connector to create wp_ticket.
+        - Return ticket number, SLA target, and Power Pages tracking link.

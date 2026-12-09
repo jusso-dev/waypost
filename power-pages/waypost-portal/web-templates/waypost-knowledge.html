@@ -1,0 +1,47 @@
+{% extends 'waypost-layout' %}
+{% block main %}
+
+{% assign query = request.params['q'] | escape %}
+{% fetchxml articles %}
+<fetch top="50">
+  <entity name="wp_knowledgearticle">
+    <attribute name="wp_knowledgearticleid" />
+    <attribute name="wp_articlenumber" />
+    <attribute name="wp_title" />
+    <attribute name="wp_summary" />
+    <attribute name="wp_category" />
+    <attribute name="wp_helpfulvotes" />
+    <filter type="and">
+      <condition attribute="wp_kbstatus" operator="eq" value="11602" />
+      {% if user == nil %}
+      <condition attribute="wp_audience" operator="eq" value="11502" />
+      {% else %}
+      <condition attribute="wp_audience" operator="in">
+        <value>11501</value>
+        <value>11502</value>
+      </condition>
+      {% endif %}
+    </filter>
+    <order attribute="wp_sortorder" />
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+<h1>Knowledge Base</h1>
+<form class="wp-search" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Filter knowledge articles..." />
+  <button type="submit" class="wp-btn">Filter</button>
+</form>
+
+<div class="wp-grid">
+  {% for kb in articles.results.entities %}
+  <article class="wp-card">
+    <span class="wp-tag">{{ kb.wp_articlenumber }} · {{ kb.wp_category }}</span>
+    <h3>{{ kb.wp_title }}</h3>
+    <p>{{ kb.wp_summary }}</p>
+    <small>Helpful votes: {{ kb.wp_helpfulvotes | default: 0 }}</small>
+  </article>
+  {% endfor %}
+</div>
+
+{% endblock %}

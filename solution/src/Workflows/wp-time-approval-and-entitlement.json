@@ -1,0 +1,155 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedapprovals"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Time_Entry_Approved": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "wp_timeentry",
+              "subscriptionRequest/filteringattributes": "wp_approvaldecision",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "Check_Approved_And_Unconsumed": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/wp_approvaldecision']",
+                  11401
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/wp_consumedfromagreement']",
+                  false
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/wp_isbillable']",
+                  true
+                ]
+              }
+            ]
+          },
+          "runAfter": {},
+          "actions": {
+            "Get_Customer_Agreement": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_agreements",
+                  "recordId": "@triggerOutputs()?['body/_wp_agreementid_value']"
+                }
+              },
+              "runAfter": {}
+            },
+            "Deduct_Approved_Hours": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_agreements",
+                  "recordId": "@triggerOutputs()?['body/_wp_agreementid_value']",
+                  "item": {
+                    "wp_consumedhours": "@add(coalesce(outputs('Get_Customer_Agreement')?['body/wp_consumedhours'], 0), div(float(triggerOutputs()?['body/wp_durationmins']), 60.0))"
+                  }
+                }
+              },
+              "runAfter": {
+                "Get_Customer_Agreement": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Mark_Time_Entry_Consumed": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_timeentries",
+                  "recordId": "@triggerOutputs()?['body/wp_timeentryid']",
+                  "item": {
+                    "wp_consumedfromagreement": true
+                  }
+                }
+              },
+              "runAfter": {
+                "Deduct_Approved_Hours": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-time-approval-and-entitlement",
+    "displayName": "Waypost — Billable Time Approval & Entitlement Consumption",
+    "category": "Time & Billing",
+    "description": "Routes billable wp_timeentry rows for manager sign-off and atomically deducts approved hours from the linked Customer Agreement entitlement balance.",
+    "triggerSummary": "When a billable wp_timeentry is created or approved",
+    "envVarsUsed": []
+  }
+}

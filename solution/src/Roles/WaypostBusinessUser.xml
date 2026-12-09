@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Role name="Waypost Business User">
+  <Description>Basic self-service role scoped strictly to records owned by the user or their Business Unit.</Description>
+  <IsCustomizable>1</IsCustomizable>
+  <RolePrivileges>
+    <RolePrivilege name="prvCreatewp_ticket" level="Basic" />
+    <RolePrivilege name="prvReadwp_ticket" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_ticket" level="Basic" />
+    <RolePrivilege name="prvCreatewp_requestoffering" level="Basic" />
+    <RolePrivilege name="prvReadwp_requestoffering" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_requestoffering" level="Basic" />
+    <RolePrivilege name="prvCreatewp_workitem" level="Basic" />
+    <RolePrivilege name="prvReadwp_workitem" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_workitem" level="Basic" />
+    <RolePrivilege name="prvCreatewp_problem" level="Basic" />
+    <RolePrivilege name="prvReadwp_problem" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_problem" level="Basic" />
+    <RolePrivilege name="prvCreatewp_changerequest" level="Basic" />
+    <RolePrivilege name="prvReadwp_changerequest" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_changerequest" level="Basic" />
+    <RolePrivilege name="prvCreatewp_workplan" level="Basic" />
+    <RolePrivilege name="prvReadwp_workplan" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_workplan" level="Basic" />
+    <RolePrivilege name="prvCreatewp_impactassessment" level="Basic" />
+    <RolePrivilege name="prvReadwp_impactassessment" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_impactassessment" level="Basic" />
+    <RolePrivilege name="prvCreatewp_approvalpolicy" level="Basic" />
+    <RolePrivilege name="prvReadwp_approvalpolicy" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_approvalpolicy" level="Basic" />
+    <RolePrivilege name="prvCreatewp_approvalstep" level="Basic" />
+    <RolePrivilege name="prvReadwp_approvalstep" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_approvalstep" level="Basic" />
+    <RolePrivilege name="prvCreatewp_recurringschedule" level="Basic" />
+    <RolePrivilege name="prvReadwp_recurringschedule" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_recurringschedule" level="Basic" />
+    <RolePrivilege name="prvCreatewp_knowledgearticle" level="Basic" />
+    <RolePrivilege name="prvReadwp_knowledgearticle" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_knowledgearticle" level="Basic" />
+    <RolePrivilege name="prvCreatewp_service" level="Basic" />
+    <RolePrivilege name="prvReadwp_service" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_service" level="Basic" />
+    <RolePrivilege name="prvCreatewp_configurationitem" level="Basic" />
+    <RolePrivilege name="prvReadwp_configurationitem" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_configurationitem" level="Basic" />
+    <RolePrivilege name="prvCreatewp_cirelationship" level="Basic" />
+    <RolePrivilege name="prvReadwp_cirelationship" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_cirelationship" level="Basic" />
+    <RolePrivilege name="prvCreatewp_ciauditlog" level="Basic" />
+    <RolePrivilege name="prvReadwp_ciauditlog" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_ciauditlog" level="Basic" />
+    <RolePrivilege name="prvCreatewp_agreement" level="Basic" />
+    <RolePrivilege name="prvReadwp_agreement" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_agreement" level="Basic" />
+    <RolePrivilege name="prvCreatewp_slapolicy" level="Basic" />
+    <RolePrivilege name="prvReadwp_slapolicy" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_slapolicy" level="Basic" />
+    <RolePrivilege name="prvCreatewp_businesshours" level="Basic" />
+    <RolePrivilege name="prvReadwp_businesshours" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_businesshours" level="Basic" />
+    <RolePrivilege name="prvCreatewp_timeentry" level="Basic" />
+    <RolePrivilege name="prvReadwp_timeentry" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_timeentry" level="Basic" />
+    <RolePrivilege name="prvCreatewp_automationstream" level="Basic" />
+    <RolePrivilege name="prvReadwp_automationstream" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_automationstream" level="Basic" />
+    <RolePrivilege name="prvCreatewp_automationrun" level="Basic" />
+    <RolePrivilege name="prvReadwp_automationrun" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_automationrun" level="Basic" />
+    <RolePrivilege name="prvCreatewp_eventalert" level="Basic" />
+    <RolePrivilege name="prvReadwp_eventalert" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_eventalert" level="Basic" />
+    <RolePrivilege name="prvCreatewp_announcement" level="Basic" />
+    <RolePrivilege name="prvReadwp_announcement" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_announcement" level="Basic" />
+    <RolePrivilege name="prvCreatewp_externalsync" level="Basic" />
+    <RolePrivilege name="prvReadwp_externalsync" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_externalsync" level="Basic" />
+    <RolePrivilege name="prvCreatewp_surveyresponse" level="Basic" />
+    <RolePrivilege name="prvReadwp_surveyresponse" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_surveyresponse" level="Basic" />
+  </RolePrivileges>
+</Role>

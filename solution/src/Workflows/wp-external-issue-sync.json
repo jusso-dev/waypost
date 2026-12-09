@@ -1,0 +1,80 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_External_Sync_Updated": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "wp_externalsync",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "Dispatch_Outbound_Sync_Webhook": {
+          "type": "Http",
+          "inputs": {
+            "method": "POST",
+            "uri": "@parameters('wp_ExternalTrackerWebhookUrl')",
+            "headers": {
+              "Content-Type": "application/json",
+              "X-Waypost-Event": "workitem.sync"
+            },
+            "body": {
+              "externalKey": "@triggerOutputs()?['body/wp_name']",
+              "externalStatus": "@triggerOutputs()?['body/wp_externalstatus']",
+              "ticketId": "@triggerOutputs()?['body/_wp_ticketid_value']",
+              "changeRequestId": "@triggerOutputs()?['body/_wp_changerequestid_value']",
+              "syncedAt": "@utcNow()"
+            }
+          },
+          "runAfter": {}
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-external-issue-sync",
+    "displayName": "Waypost — Bi-Directional Engineering Issue Sync (REST/Webhook)",
+    "category": "Engineering Gateways",
+    "description": "Pushes linked Ticket or Change updates to any REST/Webhook-compatible issue tracker and accepts inbound status/comment updates back into Dataverse.",
+    "triggerSummary": "When a wp_externalsync record is created or updated",
+    "envVarsUsed": [
+      "wp_ExternalTrackerWebhookUrl",
+      "wp_WebhookSigningSecret"
+    ]
+  }
+}

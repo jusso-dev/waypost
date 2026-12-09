@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Automation Run" OriginalName="Automation Run">wp_automationrun</Name>
+  <EntityInfo>
+    <entity Name="wp_automationrun">
+      <LocalizedNames>
+        <LocalizedName description="Automation Run" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Automation Runs" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Active stateful execution instance of an Automation Stream linked to a Ticket or Change Request." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>180</MaxLength>
+        <displaynames>
+          <displayname description="Run Label" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_streamid">
+        <Type>lookup</Type>
+        <Name>wp_streamid</Name>
+        <LogicalName>wp_streamid</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_automationstream</LookupTarget>
+        <displaynames>
+          <displayname description="Automation Stream" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketid">
+        <Type>lookup</Type>
+        <Name>wp_ticketid</Name>
+        <LogicalName>wp_ticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Ticket" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_currentstepindex">
+        <Type>int</Type>
+        <Name>wp_currentstepindex</Name>
+        <LogicalName>wp_currentstepindex</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Current Step Index" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_statejson">
+        <Type>ntext</Type>
+        <Name>wp_statejson</Name>
+        <LogicalName>wp_statejson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>30000</MaxLength>
+        <displaynames>
+          <displayname description="Run State &amp; Step Outputs JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_resumeafter">
+        <Type>datetime</Type>
+        <Name>wp_resumeafter</Name>
+        <LogicalName>wp_resumeafter</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Resume After (Timer / Delay)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_runstatus">
+        <Type>nvarchar</Type>
+        <Name>wp_runstatus</Name>
+        <LogicalName>wp_runstatus</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>40</MaxLength>
+        <displaynames>
+          <displayname description="Run Status" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_automationrun-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Automation Run Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_automationrun_wp_name">
+                  <labels><label description="Run Label" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_automationrun_wp_streamid">
+                  <labels><label description="Automation Stream" languagecode="1033" /></labels>
+                  <control id="wp_streamid" datafieldname="wp_streamid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_automationrun_wp_ticketid">
+                  <labels><label description="Ticket" languagecode="1033" /></labels>
+                  <control id="wp_ticketid" datafieldname="wp_ticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_automationrun_wp_currentstepindex">
+                  <labels><label description="Current Step Index" languagecode="1033" /></labels>
+                  <control id="wp_currentstepindex" datafieldname="wp_currentstepindex" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_automationrun_wp_statejson">
+                  <labels><label description="Run State &amp; Step Outputs JSON" languagecode="1033" /></labels>
+                  <control id="wp_statejson" datafieldname="wp_statejson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_automationrun_wp_resumeafter">
+                  <labels><label description="Resume After (Timer / Delay)" languagecode="1033" /></labels>
+                  <control id="wp_resumeafter" datafieldname="wp_resumeafter" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_automationrun_wp_runstatus">
+                  <labels><label description="Run Status" languagecode="1033" /></labels>
+                  <control id="wp_runstatus" datafieldname="wp_runstatus" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_automationrun-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Automation Runs" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_automationrunid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_streamid" width="150" />
+            <cell name="wp_ticketid" width="150" />
+            <cell name="wp_currentstepindex" width="150" />
+            <cell name="wp_statejson" width="150" />
+            <cell name="wp_resumeafter" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_automationrun">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

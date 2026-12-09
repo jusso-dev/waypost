@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workflow Name="wp_change_lifecycle_bpf" Category="4" PrimaryEntity="wp_changerequest">
+  <LocalizedNames>
+    <LocalizedName description="Change Management Lifecycle" languagecode="1033" />
+  </LocalizedNames>
+  <Stages>
+    <Stage order="1" name="Draft &amp; Categorise">
+      <Step datafieldname="wp_changetype" required="true" />
+      <Step datafieldname="wp_serviceid" required="true" />
+      <Step datafieldname="wp_description" required="true" />
+    </Stage>
+    <Stage order="2" name="Impact &amp; Risk Assessment">
+      <Step datafieldname="wp_riskscore" required="true" />
+      <Step datafieldname="wp_backoutplan" required="true" />
+    </Stage>
+    <Stage order="3" name="CAB Authorization">
+      <Step datafieldname="wp_approvalpolicyid" required="true" />
+    </Stage>
+    <Stage order="4" name="Schedule &amp; Communicate">
+      <Step datafieldname="wp_plannedstart" required="true" />
+      <Step datafieldname="wp_plannedend" required="true" />
+      <Step datafieldname="wp_publishchangenotice" required="true" />
+    </Stage>
+    <Stage order="5" name="Implement &amp; Work Plan">
+      <Step datafieldname="wp_changestage" required="true" />
+    </Stage>
+    <Stage order="6" name="Post-Implementation Review">
+      <Step datafieldname="wp_outcomesuccess" required="true" />
+    </Stage>
+  </Stages>
+</Workflow>

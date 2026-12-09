@@ -1,0 +1,199 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedoffice365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_new_email_arrives_in_a_shared_mailbox": {
+          "type": "OpenApiConnectionNotification",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_office365",
+              "operationId": "OnNewEmailV3",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+            },
+            "parameters": {
+              "mailboxAddress": "@parameters('wp_SupportMailbox')",
+              "includeAttachments": true
+            }
+          }
+        }
+      },
+      "actions": {
+        "Extract_Ticket_Tag": {
+          "type": "Compose",
+          "inputs": "@if(contains(triggerOutputs()?['body/subject'], '[WP-'), take(split(split(triggerOutputs()?['body/subject'], '[WP-')[1], ']')[0], 6), '')",
+          "runAfter": {}
+        },
+        "Lookup_Caller_Contact": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "contacts",
+              "$filter": "emailaddress1 eq '@{triggerOutputs()?['body/from']}'",
+              "$top": 1
+            }
+          },
+          "runAfter": {
+            "Extract_Ticket_Tag": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Check_Existing_Ticket": {
+          "type": "If",
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('Extract_Ticket_Tag')",
+                ""
+              ]
+            }
+          },
+          "runAfter": {
+            "Lookup_Caller_Contact": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Find_Ticket_By_Number": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_tickets",
+                  "$filter": "wp_ticketnumber eq 'WP-@{outputs('Extract_Ticket_Tag')}'",
+                  "$top": 1
+                }
+              },
+              "runAfter": {}
+            },
+            "Append_Email_Activity": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "annotations",
+                  "item": {
+                    "subject": "@triggerOutputs()?['body/subject']",
+                    "notetext": "@triggerOutputs()?['body/bodyPreview']",
+                    "objectid_wp_ticket@odata.bind": "/wp_tickets(@{first(outputs('Find_Ticket_By_Number')?['body/value'])?['wp_ticketid']})"
+                  }
+                }
+              },
+              "runAfter": {
+                "Find_Ticket_By_Number": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Create_New_Ticket": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "CreateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "wp_tickets",
+                    "item": {
+                      "wp_title": "@triggerOutputs()?['body/subject']",
+                      "wp_description": "@triggerOutputs()?['body/bodyPreview']",
+                      "wp_tickettype": 10000,
+                      "wp_ticketstatus": 10500,
+                      "wp_priority": 10102,
+                      "wp_channel": 10401
+                    }
+                  }
+                },
+                "runAfter": {}
+              },
+              "Send_Auto_Acknowledgement": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_office365",
+                    "operationId": "SendEmailV2",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                  },
+                  "parameters": {
+                    "emailMessage": {
+                      "To": "@triggerOutputs()?['body/from']",
+                      "Subject": "[@{outputs('Create_New_Ticket')?['body/wp_ticketnumber']}] Received: @{triggerOutputs()?['body/subject']}",
+                      "Body": "<p>Your request has been logged as <strong>@{outputs('Create_New_Ticket')?['body/wp_ticketnumber']}</strong>.</p><p>Track updates in the portal: @{parameters('wp_PortalBaseUrl')}/tickets</p>"
+                    }
+                  }
+                },
+                "runAfter": {
+                  "Create_New_Ticket": [
+                    "Succeeded"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-email-to-ticket",
+    "displayName": "Waypost — Email & Outlook Intake to Ticket",
+    "category": "Intake & Channels",
+    "description": "Monitors the shared support mailbox, parses [WP-XXXXXX] subject tags to append replies to existing tickets, or creates a new Incident/Request with caller lookup, attachments, and acknowledgement.",
+    "triggerSummary": "When a new email arrives in a shared mailbox (Office 365 Outlook)",
+    "envVarsUsed": [
+      "wp_SupportMailbox",
+      "wp_PortalBaseUrl"
+    ]
+  }
+}

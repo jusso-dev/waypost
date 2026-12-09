@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Announcement" OriginalName="Announcement">wp_announcement</Name>
+  <EntityInfo>
+    <entity Name="wp_announcement">
+      <LocalizedNames>
+        <LocalizedName description="Announcement" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Announcements" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Service notices, planned maintenance alerts, and known outage banners surfaced on Power Pages and Teams." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_title</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_title">
+        <Type>nvarchar</Type>
+        <Name>wp_title</Name>
+        <LogicalName>wp_title</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>180</MaxLength>
+        <displaynames>
+          <displayname description="Headline" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_message">
+        <Type>ntext</Type>
+        <Name>wp_message</Name>
+        <LogicalName>wp_message</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>4000</MaxLength>
+        <displaynames>
+          <displayname description="Message Body" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_severity">
+        <Type>picklist</Type>
+        <Name>wp_severity</Name>
+        <LogicalName>wp_severity</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_severity</OptionSetName>
+        <displaynames>
+          <displayname description="Banner Severity" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Related Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_changerequestid">
+        <Type>lookup</Type>
+        <Name>wp_changerequestid</Name>
+        <LogicalName>wp_changerequestid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_changerequest</LookupTarget>
+        <displaynames>
+          <displayname description="Related Change Notice" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_startsAt">
+        <Type>datetime</Type>
+        <Name>wp_startsAt</Name>
+        <LogicalName>wp_startsAt</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Publish Start" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_endsAt">
+        <Type>datetime</Type>
+        <Name>wp_endsAt</Name>
+        <LogicalName>wp_endsAt</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Publish End" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_announcement-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Announcement Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_announcement_wp_title">
+                  <labels><label description="Headline" languagecode="1033" /></labels>
+                  <control id="wp_title" datafieldname="wp_title" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_announcement_wp_message">
+                  <labels><label description="Message Body" languagecode="1033" /></labels>
+                  <control id="wp_message" datafieldname="wp_message" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_announcement_wp_severity">
+                  <labels><label description="Banner Severity" languagecode="1033" /></labels>
+                  <control id="wp_severity" datafieldname="wp_severity" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_announcement_wp_serviceid">
+                  <labels><label description="Related Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_announcement_wp_changerequestid">
+                  <labels><label description="Related Change Notice" languagecode="1033" /></labels>
+                  <control id="wp_changerequestid" datafieldname="wp_changerequestid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_announcement_wp_startsAt">
+                  <labels><label description="Publish Start" languagecode="1033" /></labels>
+                  <control id="wp_startsAt" datafieldname="wp_startsAt" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_announcement_wp_endsAt">
+                  <labels><label description="Publish End" languagecode="1033" /></labels>
+                  <control id="wp_endsAt" datafieldname="wp_endsAt" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_announcement-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Announcements" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_title" select="1">
+            <row name="result" id="wp_announcementid">
+            <cell name="wp_title" width="150" />
+            <cell name="wp_message" width="150" />
+            <cell name="wp_severity" width="150" />
+            <cell name="wp_serviceid" width="150" />
+            <cell name="wp_changerequestid" width="150" />
+            <cell name="wp_startsAt" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_announcement">
+              <attribute name="wp_title" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

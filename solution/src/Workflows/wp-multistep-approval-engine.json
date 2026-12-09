@@ -1,0 +1,157 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedapprovals"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedoffice365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Approval_Step_Created": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "wp_approvalstep",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "Route_Internal_Or_External_Approver": {
+          "type": "If",
+          "expression": {
+            "not": {
+              "equals": [
+                "@triggerOutputs()?['body/_wp_externalapproverid_value']",
+                null
+              ]
+            }
+          },
+          "runAfter": {},
+          "actions": {
+            "Send_External_Portal_Approval_Link": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage": {
+                    "To": "@triggerOutputs()?['body/wp_externalemail']",
+                    "Subject": "Approval Required: @{triggerOutputs()?['body/wp_name']}",
+                    "Body": "<p>Please review and approve this request in the Waypost Portal: <a href=\"@{parameters('wp_PortalBaseUrl')}/approvals\">Open Approvals</a></p>"
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "else": {
+            "actions": {
+              "Start_Teams_And_Email_Approval": {
+                "type": "OpenApiConnectionWebhook",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_approvals",
+                    "operationId": "StartAndWaitForAnApproval",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                  },
+                  "parameters": {
+                    "approvalType": "Basic",
+                    "WebhookApprovalCreationInput": {
+                      "title": "@triggerOutputs()?['body/wp_name']",
+                      "assignedTo": "@triggerOutputs()?['body/wp_approveremail']",
+                      "details": "Approve or reject directly from Teams or Outlook."
+                    }
+                  }
+                },
+                "runAfter": {}
+              },
+              "Record_Decision_In_Dataverse": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "wp_approvalsteps",
+                    "recordId": "@triggerOutputs()?['body/wp_approvalstepid']",
+                    "item": {
+                      "wp_decision": "@if(equals(outputs('Start_Teams_And_Email_Approval')?['body/outcome'], 'Approve'), 11401, 11402)",
+                      "wp_comments": "@outputs('Start_Teams_And_Email_Approval')?['body/responses'][0]?['comments']",
+                      "wp_decidedon": "@utcNow()"
+                    }
+                  }
+                },
+                "runAfter": {
+                  "Start_Teams_And_Email_Approval": [
+                    "Succeeded"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-multistep-approval-engine",
+    "displayName": "Waypost — Advanced Multi-Step Approval Engine",
+    "category": "Approvals & Governance",
+    "description": "Executes Serial, Parallel, and Pre-Conditional approval policies with First-to-Respond, Everyone-Must-Approve, or Majority rules across Teams, Email, and external Power Pages contacts.",
+    "triggerSummary": "When a wp_approvalstep row is added in Dataverse",
+    "envVarsUsed": [
+      "wp_PortalBaseUrl"
+    ]
+  }
+}

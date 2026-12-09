@@ -1,0 +1,132 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Outlook_Addin_Submits": {
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "title",
+                "description",
+                "ticketType",
+                "priority",
+                "callerEmail"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "ticketType": {
+                  "type": "string",
+                  "enum": [
+                    "incident",
+                    "request"
+                  ]
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                },
+                "serviceCode": {
+                  "type": "string"
+                },
+                "callerEmail": {
+                  "type": "string"
+                },
+                "internetMessageId": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Create_Structured_Ticket": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_tickets",
+              "item": {
+                "wp_title": "@triggerBody()?['title']",
+                "wp_description": "@triggerBody()?['description']",
+                "wp_tickettype": "@if(equals(triggerBody()?['ticketType'], 'request'), 10001, 10000)",
+                "wp_ticketstatus": 10500,
+                "wp_priority": 10102,
+                "wp_channel": 10402
+              }
+            }
+          },
+          "runAfter": {}
+        },
+        "Respond_With_Ticket_Reference": {
+          "type": "Response",
+          "inputs": {
+            "statusCode": 201,
+            "body": {
+              "ticketNumber": "@outputs('Create_Structured_Ticket')?['body/wp_ticketnumber']",
+              "ticketId": "@outputs('Create_Structured_Ticket')?['body/wp_ticketid']",
+              "portalUrl": "@{parameters('wp_PortalBaseUrl')}/tickets/@{outputs('Create_Structured_Ticket')?['body/wp_ticketnumber']}"
+            }
+          },
+          "runAfter": {
+            "Create_Structured_Ticket": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-outlook-addin-intake",
+    "displayName": "Waypost — Outlook Add-in Direct Ticket & Request Intake",
+    "category": "Intake & Channels",
+    "description": "HTTPS endpoint backing the Waypost Outlook Add-in taskpane, creating structured Incidents or Service Requests from an email with pre-selected Service, Priority, and template fields.",
+    "triggerSummary": "HTTP POST Request from Outlook Add-in",
+    "envVarsUsed": [
+      "wp_PortalBaseUrl"
+    ]
+  }
+}

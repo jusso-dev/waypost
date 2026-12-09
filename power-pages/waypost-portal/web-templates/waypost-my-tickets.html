@@ -1,0 +1,52 @@
+{% extends 'waypost-layout' %}
+{% block main %}
+
+{% if user %}
+  {% fetchxml my_tickets %}
+  <fetch top="50">
+    <entity name="wp_ticket">
+      <attribute name="wp_ticketnumber" />
+      <attribute name="wp_title" />
+      <attribute name="wp_tickettype" />
+      <attribute name="wp_ticketstatus" />
+      <attribute name="wp_priority" />
+      <attribute name="wp_resolutiondue" />
+      <attribute name="createdon" />
+      <filter type="and">
+        <condition attribute="wp_callerid" operator="eq" value="{{ user.id }}" />
+      </filter>
+      <order attribute="createdon" descending="true" />
+    </entity>
+  </fetch>
+  {% endfetchxml %}
+
+  <h1>My Tickets &amp; Requests</h1>
+  <table class="wp-table">
+    <thead>
+      <tr>
+        <th>Number</th>
+        <th>Summary</th>
+        <th>Stage</th>
+        <th>Priority</th>
+        <th>Target Resolution</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in my_tickets.results.entities %}
+      <tr>
+        <td><strong>{{ t.wp_ticketnumber }}</strong></td>
+        <td>{{ t.wp_title }}</td>
+        <td><span class="wp-pill">{{ t.wp_ticketstatus.label }}</span></td>
+        <td>{{ t.wp_priority.label }}</td>
+        <td>{{ t.wp_resolutiondue | date: "yyyy-MM-dd HH:mm" }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">You have no open tickets.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Please <a href="/SignIn">sign in</a> to view and track your tickets.</p>
+{% endif %}
+
+{% endblock %}

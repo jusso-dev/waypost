@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Survey Response" OriginalName="Survey Response">wp_surveyresponse</Name>
+  <EntityInfo>
+    <entity Name="wp_surveyresponse">
+      <LocalizedNames>
+        <LocalizedName description="Survey Response" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Survey Responses" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Post-resolution CSAT rating and qualitative customer feedback captured from Power Pages or email." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <AutoNumberFormat>CSAT-{SEQNUM:6}</AutoNumberFormat>
+        <displaynames>
+          <displayname description="Response Reference" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketid">
+        <Type>lookup</Type>
+        <Name>wp_ticketid</Name>
+        <LogicalName>wp_ticketid</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Ticket" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_respondentid">
+        <Type>lookup</Type>
+        <Name>wp_respondentid</Name>
+        <LogicalName>wp_respondentid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>contact</LookupTarget>
+        <displaynames>
+          <displayname description="Respondent Contact" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_rating">
+        <Type>int</Type>
+        <Name>wp_rating</Name>
+        <LogicalName>wp_rating</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="CSAT Rating (1-5)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_feedback">
+        <Type>ntext</Type>
+        <Name>wp_feedback</Name>
+        <LogicalName>wp_feedback</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>4000</MaxLength>
+        <displaynames>
+          <displayname description="Comments" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_surveyresponse-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Survey Response Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_surveyresponse_wp_name">
+                  <labels><label description="Response Reference" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_surveyresponse_wp_ticketid">
+                  <labels><label description="Ticket" languagecode="1033" /></labels>
+                  <control id="wp_ticketid" datafieldname="wp_ticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_surveyresponse_wp_respondentid">
+                  <labels><label description="Respondent Contact" languagecode="1033" /></labels>
+                  <control id="wp_respondentid" datafieldname="wp_respondentid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_surveyresponse_wp_rating">
+                  <labels><label description="CSAT Rating (1-5)" languagecode="1033" /></labels>
+                  <control id="wp_rating" datafieldname="wp_rating" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_surveyresponse_wp_feedback">
+                  <labels><label description="Comments" languagecode="1033" /></labels>
+                  <control id="wp_feedback" datafieldname="wp_feedback" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_surveyresponse-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Survey Responses" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_surveyresponseid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_ticketid" width="150" />
+            <cell name="wp_respondentid" width="150" />
+            <cell name="wp_rating" width="150" />
+            <cell name="wp_feedback" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_surveyresponse">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

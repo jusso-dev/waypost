@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Request Offering" OriginalName="Request Offering">wp_requestoffering</Name>
+  <EntityInfo>
+    <entity Name="wp_requestoffering">
+      <LocalizedNames>
+        <LocalizedName description="Request Offering" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Request Offerings" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Service request catalogue item with conditional question schema, approval policy, and fulfilment automation binding." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>150</MaxLength>
+        <displaynames>
+          <displayname description="Offering Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_summary">
+        <Type>ntext</Type>
+        <Name>wp_summary</Name>
+        <LogicalName>wp_summary</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>2000</MaxLength>
+        <displaynames>
+          <displayname description="Summary" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_category">
+        <Type>nvarchar</Type>
+        <Name>wp_category</Name>
+        <LogicalName>wp_category</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Catalogue Category" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_approvalpolicyid">
+        <Type>lookup</Type>
+        <Name>wp_approvalpolicyid</Name>
+        <LogicalName>wp_approvalpolicyid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_approvalpolicy</LookupTarget>
+        <displaynames>
+          <displayname description="Default Approval Policy" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_automationstreamid">
+        <Type>lookup</Type>
+        <Name>wp_automationstreamid</Name>
+        <LogicalName>wp_automationstreamid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_automationstream</LookupTarget>
+        <displaynames>
+          <displayname description="Fulfilment Automation Stream" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_questionschemajson">
+        <Type>ntext</Type>
+        <Name>wp_questionschemajson</Name>
+        <LogicalName>wp_questionschemajson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>20000</MaxLength>
+        <displaynames>
+          <displayname description="Conditional Questions Schema" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_estimateddeliveryhours">
+        <Type>int</Type>
+        <Name>wp_estimateddeliveryhours</Name>
+        <LogicalName>wp_estimateddeliveryhours</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Estimated Delivery (Hours)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_portalvisible">
+        <Type>bit</Type>
+        <Name>wp_portalvisible</Name>
+        <LogicalName>wp_portalvisible</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Visible in Power Pages Portal" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sortorder">
+        <Type>int</Type>
+        <Name>wp_sortorder</Name>
+        <LogicalName>wp_sortorder</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Sort Order" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_requestoffering-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Request Offering Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_requestoffering_wp_name">
+                  <labels><label description="Offering Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_summary">
+                  <labels><label description="Summary" languagecode="1033" /></labels>
+                  <control id="wp_summary" datafieldname="wp_summary" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_category">
+                  <labels><label description="Catalogue Category" languagecode="1033" /></labels>
+                  <control id="wp_category" datafieldname="wp_category" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_serviceid">
+                  <labels><label description="Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_approvalpolicyid">
+                  <labels><label description="Default Approval Policy" languagecode="1033" /></labels>
+                  <control id="wp_approvalpolicyid" datafieldname="wp_approvalpolicyid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_automationstreamid">
+                  <labels><label description="Fulfilment Automation Stream" languagecode="1033" /></labels>
+                  <control id="wp_automationstreamid" datafieldname="wp_automationstreamid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_questionschemajson">
+                  <labels><label description="Conditional Questions Schema" languagecode="1033" /></labels>
+                  <control id="wp_questionschemajson" datafieldname="wp_questionschemajson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_estimateddeliveryhours">
+                  <labels><label description="Estimated Delivery (Hours)" languagecode="1033" /></labels>
+                  <control id="wp_estimateddeliveryhours" datafieldname="wp_estimateddeliveryhours" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_portalvisible">
+                  <labels><label description="Visible in Power Pages Portal" languagecode="1033" /></labels>
+                  <control id="wp_portalvisible" datafieldname="wp_portalvisible" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_requestoffering_wp_sortorder">
+                  <labels><label description="Sort Order" languagecode="1033" /></labels>
+                  <control id="wp_sortorder" datafieldname="wp_sortorder" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_requestoffering-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Request Offerings" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_requestofferingid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_summary" width="150" />
+            <cell name="wp_category" width="150" />
+            <cell name="wp_serviceid" width="150" />
+            <cell name="wp_approvalpolicyid" width="150" />
+            <cell name="wp_automationstreamid" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_requestoffering">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

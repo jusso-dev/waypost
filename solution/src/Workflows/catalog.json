@@ -1,0 +1,185 @@
+[
+  {
+    "file": "wp-email-to-ticket.json",
+    "id": "wp-email-to-ticket",
+    "displayName": "Waypost — Email & Outlook Intake to Ticket",
+    "category": "Intake & Channels",
+    "description": "Monitors the shared support mailbox, parses [WP-XXXXXX] subject tags to append replies to existing tickets, or creates a new Incident/Request with caller lookup, attachments, and acknowledgement.",
+    "triggerSummary": "When a new email arrives in a shared mailbox (Office 365 Outlook)",
+    "envVarsUsed": [
+      "wp_SupportMailbox",
+      "wp_PortalBaseUrl"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps",
+      "shared_office365"
+    ],
+    "actionCount": 3
+  },
+  {
+    "file": "wp-sla-monitor-and-escalation.json",
+    "id": "wp-sla-monitor-and-escalation",
+    "displayName": "Waypost — SLA Countdown, Warning & Auto-Escalation",
+    "category": "Agreements & SLAs",
+    "description": "Evaluates open tickets against Business Hours and Customer Agreements every 5 minutes, flags nearing-breach warnings at 75%, marks breaches, and escalates P1/P2 tickets in Microsoft Teams.",
+    "triggerSummary": "Recurrence — every 5 minutes",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps",
+      "shared_teams",
+      "shared_office365"
+    ],
+    "actionCount": 2
+  },
+  {
+    "file": "wp-multistep-approval-engine.json",
+    "id": "wp-multistep-approval-engine",
+    "displayName": "Waypost — Advanced Multi-Step Approval Engine",
+    "category": "Approvals & Governance",
+    "description": "Executes Serial, Parallel, and Pre-Conditional approval policies with First-to-Respond, Everyone-Must-Approve, or Majority rules across Teams, Email, and external Power Pages contacts.",
+    "triggerSummary": "When a wp_approvalstep row is added in Dataverse",
+    "envVarsUsed": [
+      "wp_PortalBaseUrl"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps",
+      "shared_approvals",
+      "shared_office365"
+    ],
+    "actionCount": 1
+  },
+  {
+    "file": "wp-automation-stream-orchestrator.json",
+    "id": "wp-automation-stream-orchestrator",
+    "displayName": "Waypost — Long-Running Automation Stream Orchestrator",
+    "category": "Automation Streams",
+    "description": "Stateful Dataverse-backed workflow engine overcoming Power Automate 30-day run limits. Advances multi-month 50+ step processes with delays, manual work items, parallel branches, and runbook webhooks.",
+    "triggerSummary": "Recurrence every 15 minutes + HTTP immediate resume trigger",
+    "envVarsUsed": [
+      "wp_RunbookWebhookUrl"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 2
+  },
+  {
+    "file": "wp-recurring-procedure-scheduler.json",
+    "id": "wp-recurring-procedure-scheduler",
+    "displayName": "Waypost — Recurring Procedures Scheduler",
+    "category": "Operations & Maintenance",
+    "description": "Polls active wp_recurringschedule rows and creates scheduled Tickets, Requests, or Standard Changes, then computes the next run timestamp.",
+    "triggerSummary": "Recurrence — hourly",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 2
+  },
+  {
+    "file": "wp-event-webhook-ingestor.json",
+    "id": "wp-event-webhook-ingestor",
+    "displayName": "Waypost — Monitoring Event Gateway & Impact Analysis",
+    "category": "Event & Availability",
+    "description": "Receives signed webhook alerts from any standards-based monitoring tool, deduplicates events, traverses CMDB CI relationships to identify impacted Services, updates Service Health, and opens Incidents.",
+    "triggerSummary": "HTTP POST Webhook (JSON Event Schema)",
+    "envVarsUsed": [
+      "wp_WebhookSigningSecret"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 4
+  },
+  {
+    "file": "wp-ai-triage-and-kcs-draft.json",
+    "id": "wp-ai-triage-and-kcs-draft",
+    "displayName": "Waypost — AI Classification, Ticket Brief, Sentiment & KCS Draft",
+    "category": "AI & Knowledge",
+    "description": "Opt-in regional AI flow: classifies new tickets (Service, Category, Subcategory), updates the Ticket Brief summary & sentiment indicator, and drafts KCS Knowledge Articles on resolution for mandatory human review.",
+    "triggerSummary": "When a wp_ticket is created or resolved (guarded by wp_AiFeaturesEnabled)",
+    "envVarsUsed": [
+      "wp_AiFeaturesEnabled",
+      "wp_AiEndpointUrl"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 1
+  },
+  {
+    "file": "wp-time-approval-and-entitlement.json",
+    "id": "wp-time-approval-and-entitlement",
+    "displayName": "Waypost — Billable Time Approval & Entitlement Consumption",
+    "category": "Time & Billing",
+    "description": "Routes billable wp_timeentry rows for manager sign-off and atomically deducts approved hours from the linked Customer Agreement entitlement balance.",
+    "triggerSummary": "When a billable wp_timeentry is created or approved",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps",
+      "shared_approvals"
+    ],
+    "actionCount": 1
+  },
+  {
+    "file": "wp-external-issue-sync.json",
+    "id": "wp-external-issue-sync",
+    "displayName": "Waypost — Bi-Directional Engineering Issue Sync (REST/Webhook)",
+    "category": "Engineering Gateways",
+    "description": "Pushes linked Ticket or Change updates to any REST/Webhook-compatible issue tracker and accepts inbound status/comment updates back into Dataverse.",
+    "triggerSummary": "When a wp_externalsync record is created or updated",
+    "envVarsUsed": [
+      "wp_ExternalTrackerWebhookUrl",
+      "wp_WebhookSigningSecret"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 1
+  },
+  {
+    "file": "wp-teams-swarm-and-csat.json",
+    "id": "wp-teams-swarm-and-csat",
+    "displayName": "Waypost — Teams Swarming Chat & Post-Resolution CSAT Survey",
+    "category": "Collaboration & Feedback",
+    "description": "Creates tracked Microsoft Teams swarming chats on demand from a ticket and dispatches a Power Pages CSAT survey email when a ticket transitions to Resolved.",
+    "triggerSummary": "When a wp_ticket is resolved in Dataverse",
+    "envVarsUsed": [
+      "wp_PortalBaseUrl"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps",
+      "shared_teams",
+      "shared_office365"
+    ],
+    "actionCount": 1
+  },
+  {
+    "file": "wp-cmdb-ci-change-tracker.json",
+    "id": "wp-cmdb-ci-change-tracker",
+    "displayName": "Waypost — CMDB Before/After CI Change Audit Tracker",
+    "category": "CMDB & Discovery",
+    "description": "Captures structured before-and-after snapshots in wp_ciauditlog whenever any Configuration Item attribute changes via manual edit, Microsoft Graph discovery, or webhook sync.",
+    "triggerSummary": "When a wp_configurationitem row is modified in Dataverse",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 1
+  },
+  {
+    "file": "wp-outlook-addin-intake.json",
+    "id": "wp-outlook-addin-intake",
+    "displayName": "Waypost — Outlook Add-in Direct Ticket & Request Intake",
+    "category": "Intake & Channels",
+    "description": "HTTPS endpoint backing the Waypost Outlook Add-in taskpane, creating structured Incidents or Service Requests from an email with pre-selected Service, Priority, and template fields.",
+    "triggerSummary": "HTTP POST Request from Outlook Add-in",
+    "envVarsUsed": [
+      "wp_PortalBaseUrl"
+    ],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 2
+  }
+]

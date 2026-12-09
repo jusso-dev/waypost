@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Business Hours" OriginalName="Business Hours">wp_businesshours</Name>
+  <EntityInfo>
+    <entity Name="wp_businesshours">
+      <LocalizedNames>
+        <LocalizedName description="Business Hours" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Business Hours" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Regional operating schedules, time zones, and public holiday closures used by SLA clocks." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>140</MaxLength>
+        <displaynames>
+          <displayname description="Calendar Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_timezone">
+        <Type>nvarchar</Type>
+        <Name>wp_timezone</Name>
+        <LogicalName>wp_timezone</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>80</MaxLength>
+        <displaynames>
+          <displayname description="IANA Time Zone" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_schedulejson">
+        <Type>ntext</Type>
+        <Name>wp_schedulejson</Name>
+        <LogicalName>wp_schedulejson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>10000</MaxLength>
+        <displaynames>
+          <displayname description="Weekly Hours &amp; Closures JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_businesshours-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Business Hours Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_businesshours_wp_name">
+                  <labels><label description="Calendar Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_businesshours_wp_timezone">
+                  <labels><label description="IANA Time Zone" languagecode="1033" /></labels>
+                  <control id="wp_timezone" datafieldname="wp_timezone" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_businesshours_wp_schedulejson">
+                  <labels><label description="Weekly Hours &amp; Closures JSON" languagecode="1033" /></labels>
+                  <control id="wp_schedulejson" datafieldname="wp_schedulejson" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_businesshours-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Business Hours" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_businesshoursid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_timezone" width="150" />
+            <cell name="wp_schedulejson" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_businesshours">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

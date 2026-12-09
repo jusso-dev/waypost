@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<connectionreferences>
+  <connectionreference connectionreferencelogicalname="wp_sharedcommondataserviceforapps">
+    <connectionreferencedisplayname>Waypost Dataverse Connection</connectionreferencedisplayname>
+    <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+    <iscustomizable>1</iscustomizable>
+  </connectionreference>
+  <connectionreference connectionreferencelogicalname="wp_sharedoffice365">
+    <connectionreferencedisplayname>Waypost Outlook / Exchange Connection</connectionreferencedisplayname>
+    <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+    <iscustomizable>1</iscustomizable>
+  </connectionreference>
+  <connectionreference connectionreferencelogicalname="wp_sharedteams">
+    <connectionreferencedisplayname>Waypost Microsoft Teams Connection</connectionreferencedisplayname>
+    <connectorid>/providers/Microsoft.PowerApps/apis/shared_teams</connectorid>
+    <iscustomizable>1</iscustomizable>
+  </connectionreference>
+  <connectionreference connectionreferencelogicalname="wp_sharedapprovals">
+    <connectionreferencedisplayname>Waypost Power Automate Approvals Connection</connectionreferencedisplayname>
+    <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
+    <iscustomizable>1</iscustomizable>
+  </connectionreference>
+</connectionreferences>

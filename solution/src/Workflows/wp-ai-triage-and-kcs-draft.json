@@ -1,0 +1,149 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Ticket_Created_Or_Updated": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "wp_ticket",
+              "subscriptionRequest/filteringattributes": "wp_description,wp_ticketstatus,wp_resolutionnotes",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "Check_AI_Opt_In": {
+          "type": "If",
+          "expression": {
+            "equals": [
+              "@parameters('wp_AiFeaturesEnabled')",
+              "yes"
+            ]
+          },
+          "runAfter": {},
+          "actions": {
+            "Call_Regional_AI_Endpoint": {
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "@parameters('wp_AiEndpointUrl')",
+                "body": {
+                  "task": "classify_summarize_sentiment",
+                  "title": "@triggerOutputs()?['body/wp_title']",
+                  "description": "@triggerOutputs()?['body/wp_description']",
+                  "resolutionNotes": "@triggerOutputs()?['body/wp_resolutionnotes']"
+                }
+              },
+              "runAfter": {}
+            },
+            "Update_Ticket_Brief_And_Sentiment": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_tickets",
+                  "recordId": "@triggerOutputs()?['body/wp_ticketid']",
+                  "item": {
+                    "wp_aisummary": "@body('Call_Regional_AI_Endpoint')?['summary']",
+                    "wp_category": "@body('Call_Regional_AI_Endpoint')?['category']",
+                    "wp_subcategory": "@body('Call_Regional_AI_Endpoint')?['subcategory']"
+                  }
+                }
+              },
+              "runAfter": {
+                "Call_Regional_AI_Endpoint": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Create_KCS_Draft_If_Resolved": {
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@triggerOutputs()?['body/wp_ticketstatus']",
+                  10506
+                ]
+              },
+              "runAfter": {
+                "Update_Ticket_Brief_And_Sentiment": [
+                  "Succeeded"
+                ]
+              },
+              "actions": {
+                "Insert_Draft_Knowledge_Article": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "wp_knowledgearticles",
+                      "item": {
+                        "wp_title": "How to resolve: @{triggerOutputs()?['body/wp_title']}",
+                        "wp_summary": "@body('Call_Regional_AI_Endpoint')?['summary']",
+                        "wp_body": "@body('Call_Regional_AI_Endpoint')?['draftArticleMarkdown']",
+                        "wp_audience": 11500,
+                        "wp_kbstatus": 11600
+                      }
+                    }
+                  },
+                  "runAfter": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-ai-triage-and-kcs-draft",
+    "displayName": "Waypost — AI Classification, Ticket Brief, Sentiment & KCS Draft",
+    "category": "AI & Knowledge",
+    "description": "Opt-in regional AI flow: classifies new tickets (Service, Category, Subcategory), updates the Ticket Brief summary & sentiment indicator, and drafts KCS Knowledge Articles on resolution for mandatory human review.",
+    "triggerSummary": "When a wp_ticket is created or resolved (guarded by wp_AiFeaturesEnabled)",
+    "envVarsUsed": [
+      "wp_AiFeaturesEnabled",
+      "wp_AiEndpointUrl"
+    ]
+  }
+}

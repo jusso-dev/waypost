@@ -1,0 +1,505 @@
+{
+  "publisher": {
+    "uniqueName": "waypost",
+    "friendlyName": "Waypost Open Source ITSM",
+    "prefix": "wp",
+    "optionValuePrefix": 10000
+  },
+  "solution": {
+    "uniqueName": "WaypostCore",
+    "friendlyName": "Waypost ITSM Core",
+    "version": "1.0.0.0",
+    "description": "Open-source IT Service Management solution for Dynamics 365 and Microsoft Dataverse."
+  },
+  "optionSets": [
+    { "name": "wp_tickettype", "displayName": "Ticket Type", "options": ["Incident", "Service Request", "Question", "Security Event"] },
+    { "name": "wp_priority", "displayName": "Priority", "options": ["P1 - Critical", "P2 - High", "P3 - Medium", "P4 - Low"] },
+    { "name": "wp_impact", "displayName": "Impact", "options": ["Enterprise-Wide", "Department / Site", "Team / Group", "Single User"] },
+    { "name": "wp_urgency", "displayName": "Urgency", "options": ["Critical", "High", "Normal", "Low"] },
+    { "name": "wp_channel", "displayName": "Intake Channel", "options": ["Power Pages Portal", "Email", "Outlook Add-in", "Microsoft Teams", "Copilot Agent", "Phone", "Walk-up", "Event Gateway", "Recurring Schedule"] },
+    { "name": "wp_ticketstatus", "displayName": "Ticket Stage", "options": ["New", "Triaged", "In Progress", "Awaiting Customer", "Awaiting Approval", "Awaiting Third Party", "Resolved", "Closed"] },
+    { "name": "wp_changetype", "displayName": "Change Type", "options": ["Standard", "Normal", "Emergency"] },
+    { "name": "wp_changestage", "displayName": "Change Stage", "options": ["Draft", "Impact Assessment", "CAB Authorization", "Scheduled", "Implementing", "Post-Implementation Review", "Closed", "Cancelled"] },
+    { "name": "wp_servicetype", "displayName": "Service Type", "options": ["Business Service", "Technical Service", "Managed Service"] },
+    { "name": "wp_servicehealth", "displayName": "Service Health", "options": ["Operational", "Degraded Performance", "Partial Outage", "Major Outage", "Planned Maintenance"] },
+    { "name": "wp_ciclass", "displayName": "CI Class", "options": ["Server", "Endpoint / Workstation", "Cloud Resource", "Application", "Database", "Network Device", "Identity / Directory", "Software Licence"] },
+    { "name": "wp_cirelationshiptype", "displayName": "CI Relationship Type", "options": ["Depends On", "Hosts", "Runs On", "Backed By", "Connects To", "Managed By"] },
+    { "name": "wp_approvalmode", "displayName": "Approval Mode", "options": ["Serial", "Parallel", "Pre-Conditional"] },
+    { "name": "wp_approvalrule", "displayName": "Approval Completion Rule", "options": ["First to Respond", "Everyone Must Approve", "Majority"] },
+    { "name": "wp_approvaldecision", "displayName": "Approval Decision", "options": ["Pending", "Approved", "Rejected", "Delegated", "Timed Out"] },
+    { "name": "wp_kbaudience", "displayName": "Knowledge Audience", "options": ["Internal Agents Only", "Authenticated Portal Users", "Public"] },
+    { "name": "wp_kbstatus", "displayName": "Knowledge Status", "options": ["AI Draft", "In Review", "Published", "Needs Refresh", "Archived"] },
+    { "name": "wp_worktype", "displayName": "Time Work Type", "options": ["Incident Triage", "Diagnostics", "Change Implementation", "Consultation", "On-Site Support", "After-Hours Emergency"] },
+    { "name": "wp_recurrence", "displayName": "Recurrence Cadence", "options": ["Daily", "Weekly", "Fortnightly", "Monthly", "Quarterly", "Annual"] },
+    { "name": "wp_sentiment", "displayName": "Customer Sentiment", "options": ["Positive", "Neutral", "Slightly Negative", "Negative / Escalation Risk"] },
+    { "name": "wp_slastatus", "displayName": "SLA KPI Status", "options": ["In Progress", "Nearing Non-Compliance", "Succeeded", "Non-Compliant", "Paused"] },
+    { "name": "wp_severity", "displayName": "Event Severity", "options": ["Critical", "Error", "Warning", "Informational"] }
+  ],
+  "entities": [
+    {
+      "logicalName": "wp_ticket",
+      "displayName": "Ticket",
+      "pluralName": "Tickets",
+      "primaryAttribute": "wp_ticketnumber",
+      "ownership": "UserOwned",
+      "description": "Unified Incident and Service Request record with SLA clocks, productivity pane metadata, AI triage, and multi-tenant Business Unit isolation.",
+      "columns": [
+        { "name": "wp_ticketnumber", "displayName": "Ticket Number", "type": "String", "maxLength": 40, "autoNumber": "WP-{SEQNUM:6}" },
+        { "name": "wp_title", "displayName": "Title", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_description", "displayName": "Description", "type": "Memo", "maxLength": 10000 },
+        { "name": "wp_tickettype", "displayName": "Ticket Type", "type": "Picklist", "optionSet": "wp_tickettype", "required": true },
+        { "name": "wp_ticketstatus", "displayName": "Ticket Stage", "type": "Picklist", "optionSet": "wp_ticketstatus", "required": true },
+        { "name": "wp_impact", "displayName": "Impact", "type": "Picklist", "optionSet": "wp_impact" },
+        { "name": "wp_urgency", "displayName": "Urgency", "type": "Picklist", "optionSet": "wp_urgency" },
+        { "name": "wp_priority", "displayName": "Priority", "type": "Picklist", "optionSet": "wp_priority", "required": true },
+        { "name": "wp_channel", "displayName": "Channel", "type": "Picklist", "optionSet": "wp_channel" },
+        { "name": "wp_customerid", "displayName": "Customer Account", "type": "Lookup", "target": "account" },
+        { "name": "wp_callerid", "displayName": "Caller Contact", "type": "Lookup", "target": "contact" },
+        { "name": "wp_serviceid", "displayName": "Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_primaryciid", "displayName": "Primary Configuration Item", "type": "Lookup", "target": "wp_configurationitem" },
+        { "name": "wp_offeringid", "displayName": "Request Offering", "type": "Lookup", "target": "wp_requestoffering" },
+        { "name": "wp_problemid", "displayName": "Linked Problem", "type": "Lookup", "target": "wp_problem" },
+        { "name": "wp_parentticketid", "displayName": "Parent Ticket", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_agreementid", "displayName": "Agreement", "type": "Lookup", "target": "wp_agreement" },
+        { "name": "wp_servicearea", "displayName": "Service Area", "type": "String", "maxLength": 100 },
+        { "name": "wp_category", "displayName": "Category", "type": "String", "maxLength": 100 },
+        { "name": "wp_subcategory", "displayName": "Subcategory", "type": "String", "maxLength": 100 },
+        { "name": "wp_firstresponsedue", "displayName": "First Response Due", "type": "DateTime" },
+        { "name": "wp_resolutiondue", "displayName": "Resolution Due", "type": "DateTime" },
+        { "name": "wp_firstrespondedon", "displayName": "First Responded On", "type": "DateTime" },
+        { "name": "wp_resolvedon", "displayName": "Resolved On", "type": "DateTime" },
+        { "name": "wp_slastatus", "displayName": "SLA Status", "type": "Picklist", "optionSet": "wp_slastatus" },
+        { "name": "wp_aisummary", "displayName": "Ticket Brief (AI Summary)", "type": "Memo", "maxLength": 4000 },
+        { "name": "wp_sentiment", "displayName": "Customer Sentiment", "type": "Picklist", "optionSet": "wp_sentiment" },
+        { "name": "wp_answersjson", "displayName": "Conditional Answers JSON", "type": "Memo", "maxLength": 20000 },
+        { "name": "wp_resolutionnotes", "displayName": "Resolution Notes", "type": "Memo", "maxLength": 8000 },
+        { "name": "wp_teamschaturl", "displayName": "Teams Swarm Chat URL", "type": "String", "maxLength": 500 },
+        { "name": "wp_deflectedbykb", "displayName": "Knowledge Deflected", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_requestoffering",
+      "displayName": "Request Offering",
+      "pluralName": "Request Offerings",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Service request catalogue item with conditional question schema, approval policy, and fulfilment automation binding.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Offering Name", "type": "String", "maxLength": 150, "required": true },
+        { "name": "wp_summary", "displayName": "Summary", "type": "Memo", "maxLength": 2000 },
+        { "name": "wp_category", "displayName": "Catalogue Category", "type": "String", "maxLength": 100 },
+        { "name": "wp_serviceid", "displayName": "Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_approvalpolicyid", "displayName": "Default Approval Policy", "type": "Lookup", "target": "wp_approvalpolicy" },
+        { "name": "wp_automationstreamid", "displayName": "Fulfilment Automation Stream", "type": "Lookup", "target": "wp_automationstream" },
+        { "name": "wp_questionschemajson", "displayName": "Conditional Questions Schema", "type": "Memo", "maxLength": 20000 },
+        { "name": "wp_estimateddeliveryhours", "displayName": "Estimated Delivery (Hours)", "type": "Integer" },
+        { "name": "wp_portalvisible", "displayName": "Visible in Power Pages Portal", "type": "Boolean" },
+        { "name": "wp_sortorder", "displayName": "Sort Order", "type": "Integer" }
+      ]
+    },
+    {
+      "logicalName": "wp_workitem",
+      "displayName": "Work Item",
+      "pluralName": "Work Items",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Fulfilment task assigned to IT, HR, Finance, or Facilities teams under a single parent Ticket or Change.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Work Item Title", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_instructions", "displayName": "Instructions", "type": "Memo", "maxLength": 4000 },
+        { "name": "wp_ticketid", "displayName": "Parent Ticket", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_changerequestid", "displayName": "Parent Change", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_department", "displayName": "Fulfilment Department", "type": "String", "maxLength": 100 },
+        { "name": "wp_sequence", "displayName": "Sequence Order", "type": "Integer" },
+        { "name": "wp_duedate", "displayName": "Due Date", "type": "DateTime" },
+        { "name": "wp_completed", "displayName": "Completed", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_problem",
+      "displayName": "Problem",
+      "pluralName": "Problems",
+      "primaryAttribute": "wp_problemnumber",
+      "ownership": "UserOwned",
+      "description": "Problem record and Known Error Database (KEDB) entry linking recurring incidents, workarounds, and permanent fixes.",
+      "columns": [
+        { "name": "wp_problemnumber", "displayName": "Problem Number", "type": "String", "maxLength": 40, "autoNumber": "PRB-{SEQNUM:5}" },
+        { "name": "wp_title", "displayName": "Title", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_symptoms", "displayName": "Symptoms", "type": "Memo", "maxLength": 5000 },
+        { "name": "wp_rootcause", "displayName": "Root Cause", "type": "Memo", "maxLength": 5000 },
+        { "name": "wp_workaround", "displayName": "Workaround", "type": "Memo", "maxLength": 5000 },
+        { "name": "wp_isknownerror", "displayName": "Published as Known Error", "type": "Boolean" },
+        { "name": "wp_publishonportal", "displayName": "Show in Portal for Deflection", "type": "Boolean" },
+        { "name": "wp_serviceid", "displayName": "Impacted Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_changerequestid", "displayName": "Permanent Fix Change", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_linkedincidentcount", "displayName": "Linked Incidents Count", "type": "Integer" }
+      ]
+    },
+    {
+      "logicalName": "wp_changerequest",
+      "displayName": "Change Request",
+      "pluralName": "Change Requests",
+      "primaryAttribute": "wp_changenumber",
+      "ownership": "UserOwned",
+      "description": "Normal, Standard, and Emergency change record with BPF stages, risk assessment, CAB approvals, work plans, and change notices.",
+      "columns": [
+        { "name": "wp_changenumber", "displayName": "Change Number", "type": "String", "maxLength": 40, "autoNumber": "CHG-{SEQNUM:5}" },
+        { "name": "wp_title", "displayName": "Title", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_description", "displayName": "Change Plan", "type": "Memo", "maxLength": 10000 },
+        { "name": "wp_changetype", "displayName": "Change Type", "type": "Picklist", "optionSet": "wp_changetype", "required": true },
+        { "name": "wp_changestage", "displayName": "Change Stage", "type": "Picklist", "optionSet": "wp_changestage", "required": true },
+        { "name": "wp_serviceid", "displayName": "Primary Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_requesterid", "displayName": "Requester", "type": "Lookup", "target": "contact" },
+        { "name": "wp_approvalpolicyid", "displayName": "Approval Policy", "type": "Lookup", "target": "wp_approvalpolicy" },
+        { "name": "wp_riskscore", "displayName": "Calculated Risk Score", "type": "Integer" },
+        { "name": "wp_plannedstart", "displayName": "Planned Start", "type": "DateTime" },
+        { "name": "wp_plannedend", "displayName": "Planned End", "type": "DateTime" },
+        { "name": "wp_backoutplan", "displayName": "Backout Plan", "type": "Memo", "maxLength": 6000 },
+        { "name": "wp_publishchangenotice", "displayName": "Publish Portal Change Notice", "type": "Boolean" },
+        { "name": "wp_outcomesuccess", "displayName": "Successful Outcome", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_workplan",
+      "displayName": "Work Plan",
+      "pluralName": "Work Plans",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Template-driven deployment checklist attached to a Change Request or Service Request.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Work Plan Name", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_istemplate", "displayName": "Is Reusable Template", "type": "Boolean" },
+        { "name": "wp_changerequestid", "displayName": "Change Request", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_stepsjson", "displayName": "Ordered Checklist Steps JSON", "type": "Memo", "maxLength": 20000 },
+        { "name": "wp_percentcomplete", "displayName": "Percent Complete", "type": "Integer" }
+      ]
+    },
+    {
+      "logicalName": "wp_impactassessment",
+      "displayName": "Impact Assessment",
+      "pluralName": "Impact Assessments",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Conditional question sets and captured impact answers attached to Change Requests.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Assessment Name", "type": "String", "maxLength": 160, "required": true },
+        { "name": "wp_changerequestid", "displayName": "Change Request", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_questionsjson", "displayName": "Conditional Question Set JSON", "type": "Memo", "maxLength": 20000 },
+        { "name": "wp_answersjson", "displayName": "Captured Answers JSON", "type": "Memo", "maxLength": 20000 },
+        { "name": "wp_computedrisk", "displayName": "Computed Risk Score", "type": "Integer" }
+      ]
+    },
+    {
+      "logicalName": "wp_approvalpolicy",
+      "displayName": "Approval Policy",
+      "pluralName": "Approval Policies",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Reusable multi-step approval template supporting serial, parallel, and pre-conditional routing.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Policy Name", "type": "String", "maxLength": 150, "required": true },
+        { "name": "wp_approvalmode", "displayName": "Execution Mode", "type": "Picklist", "optionSet": "wp_approvalmode", "required": true },
+        { "name": "wp_completionrule", "displayName": "Completion Rule", "type": "Picklist", "optionSet": "wp_approvalrule", "required": true },
+        { "name": "wp_stepsdefinitionjson", "displayName": "Stages Definition JSON", "type": "Memo", "maxLength": 16000 },
+        { "name": "wp_allowexternalportal", "displayName": "Allow External Contact Portal Approval", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_approvalstep",
+      "displayName": "Approval Step",
+      "pluralName": "Approval Steps",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Master approval instance linked to a Ticket or Change Request for internal Teams/Email or external Power Pages sign-off.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Approval Title", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_ticketid", "displayName": "Ticket", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_changerequestid", "displayName": "Change Request", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_approveruserid", "displayName": "Internal Approver", "type": "Lookup", "target": "systemuser" },
+        { "name": "wp_externalapproverid", "displayName": "External Contact Approver", "type": "Lookup", "target": "contact" },
+        { "name": "wp_stageorder", "displayName": "Stage Order", "type": "Integer" },
+        { "name": "wp_decision", "displayName": "Decision", "type": "Picklist", "optionSet": "wp_approvaldecision", "required": true },
+        { "name": "wp_comments", "displayName": "Approver Comments", "type": "Memo", "maxLength": 2000 },
+        { "name": "wp_decidedon", "displayName": "Decided On", "type": "DateTime" },
+        { "name": "wp_dueon", "displayName": "Due On", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "wp_recurringschedule",
+      "displayName": "Recurring Procedure",
+      "pluralName": "Recurring Procedures",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Scheduled recurring generator for preventive maintenance tickets, compliance checks, and standard changes.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Procedure Name", "type": "String", "maxLength": 160, "required": true },
+        { "name": "wp_cadence", "displayName": "Cadence", "type": "Picklist", "optionSet": "wp_recurrence", "required": true },
+        { "name": "wp_targetrecordtype", "displayName": "Target Record Type", "type": "Picklist", "optionSet": "wp_tickettype" },
+        { "name": "wp_serviceid", "displayName": "Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_templatejson", "displayName": "Ticket Template Payload JSON", "type": "Memo", "maxLength": 10000 },
+        { "name": "wp_nextrunon", "displayName": "Next Run On", "type": "DateTime" },
+        { "name": "wp_lastrunon", "displayName": "Last Run On", "type": "DateTime" },
+        { "name": "wp_isactive", "displayName": "Active", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_knowledgearticle",
+      "displayName": "Knowledge Article",
+      "pluralName": "Knowledge Articles",
+      "primaryAttribute": "wp_articlenumber",
+      "ownership": "UserOwned",
+      "description": "Knowledge-Centred Service (KCS) article with audience targeting, expiry reviews, usefulness metrics, and AI draft approval workflow.",
+      "columns": [
+        { "name": "wp_articlenumber", "displayName": "Article Number", "type": "String", "maxLength": 40, "autoNumber": "KB-{SEQNUM:5}" },
+        { "name": "wp_title", "displayName": "Title", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_summary", "displayName": "Summary", "type": "Memo", "maxLength": 1000 },
+        { "name": "wp_body", "displayName": "Article Body (Markdown/HTML)", "type": "Memo", "maxLength": 50000 },
+        { "name": "wp_category", "displayName": "Category", "type": "String", "maxLength": 100 },
+        { "name": "wp_serviceid", "displayName": "Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_sourceticketid", "displayName": "Source Ticket (KCS Draft)", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_audience", "displayName": "Audience", "type": "Picklist", "optionSet": "wp_kbaudience", "required": true },
+        { "name": "wp_kbstatus", "displayName": "Lifecycle Status", "type": "Picklist", "optionSet": "wp_kbstatus", "required": true },
+        { "name": "wp_expireson", "displayName": "Review / Expiry Date", "type": "DateTime" },
+        { "name": "wp_sortorder", "displayName": "Sort Order", "type": "Integer" },
+        { "name": "wp_helpfulvotes", "displayName": "Helpful Votes", "type": "Integer" },
+        { "name": "wp_unhelpfulvotes", "displayName": "Unhelpful Votes", "type": "Integer" },
+        { "name": "wp_viewcount", "displayName": "View Count", "type": "Integer" },
+        { "name": "wp_deflectioncount", "displayName": "Deflection Count", "type": "Integer" }
+      ]
+    },
+    {
+      "logicalName": "wp_service",
+      "displayName": "Service",
+      "pluralName": "Services",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Business, Technical, and Managed Service catalogue item with health status, criticality, and lifecycle governance.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Service Name", "type": "String", "maxLength": 160, "required": true },
+        { "name": "wp_code", "displayName": "Service Code", "type": "String", "maxLength": 40 },
+        { "name": "wp_servicetype", "displayName": "Service Type", "type": "Picklist", "optionSet": "wp_servicetype", "required": true },
+        { "name": "wp_healthstatus", "displayName": "Health Status", "type": "Picklist", "optionSet": "wp_servicehealth", "required": true },
+        { "name": "wp_criticality", "displayName": "Criticality Tier (1-4)", "type": "Integer" },
+        { "name": "wp_parentserviceid", "displayName": "Parent Business Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_availabilitypct", "displayName": "30-Day Availability (%)", "type": "Decimal" },
+        { "name": "wp_criticaldate", "displayName": "Next Critical / Renewal Date", "type": "DateTime" },
+        { "name": "wp_portalvisible", "displayName": "Publish on Service Health Page", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_configurationitem",
+      "displayName": "Configuration Item",
+      "pluralName": "Configuration Items",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "CMDB record representing infrastructure, cloud resources, endpoints, applications, or identities discovered via Graph/webhooks.",
+      "columns": [
+        { "name": "wp_name", "displayName": "CI Name", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_assettag", "displayName": "Asset / Resource Tag", "type": "String", "maxLength": 80 },
+        { "name": "wp_ciclass", "displayName": "CI Class", "type": "Picklist", "optionSet": "wp_ciclass", "required": true },
+        { "name": "wp_serviceid", "displayName": "Supported Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_customerid", "displayName": "Customer Account", "type": "Lookup", "target": "account" },
+        { "name": "wp_environment", "displayName": "Environment", "type": "String", "maxLength": 60 },
+        { "name": "wp_region", "displayName": "Hosting Region", "type": "String", "maxLength": 80 },
+        { "name": "wp_externalid", "displayName": "Discovery Source ID", "type": "String", "maxLength": 160 },
+        { "name": "wp_attributesjson", "displayName": "Extended Attributes JSON", "type": "Memo", "maxLength": 16000 },
+        { "name": "wp_lastdiscoveredon", "displayName": "Last Discovered On", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "wp_cirelationship",
+      "displayName": "CI Relationship",
+      "pluralName": "CI Relationships",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Directed dependency edge between Configuration Items and Services used for automated impact analysis.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Relationship Label", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_sourceciid", "displayName": "Source CI", "type": "Lookup", "target": "wp_configurationitem", "required": true },
+        { "name": "wp_targetciid", "displayName": "Target CI", "type": "Lookup", "target": "wp_configurationitem", "required": true },
+        { "name": "wp_relationshiptype", "displayName": "Relationship Type", "type": "Picklist", "optionSet": "wp_cirelationshiptype", "required": true },
+        { "name": "wp_impactweight", "displayName": "Impact Weight (1-100)", "type": "Integer" }
+      ]
+    },
+    {
+      "logicalName": "wp_ciauditlog",
+      "displayName": "CI Change Audit",
+      "pluralName": "CI Change Audits",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Before-and-after snapshot log tracking configuration drift and authorised CI changes.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Change Summary", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_ciid", "displayName": "Configuration Item", "type": "Lookup", "target": "wp_configurationitem", "required": true },
+        { "name": "wp_changerequestid", "displayName": "Authorised Change", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_beforejson", "displayName": "Before Snapshot JSON", "type": "Memo", "maxLength": 16000 },
+        { "name": "wp_afterjson", "displayName": "After Snapshot JSON", "type": "Memo", "maxLength": 16000 },
+        { "name": "wp_changedsource", "displayName": "Change Source", "type": "String", "maxLength": 80 }
+      ]
+    },
+    {
+      "logicalName": "wp_agreement",
+      "displayName": "Agreement",
+      "pluralName": "Agreements",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Customer service agreement, subscription plan, and hours entitlement ledger.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Agreement Name", "type": "String", "maxLength": 160, "required": true },
+        { "name": "wp_customerid", "displayName": "Customer Account", "type": "Lookup", "target": "account", "required": true },
+        { "name": "wp_slapolicyid", "displayName": "Default SLA Policy", "type": "Lookup", "target": "wp_slapolicy" },
+        { "name": "wp_businesshoursid", "displayName": "Business Hours Calendar", "type": "Lookup", "target": "wp_businesshours" },
+        { "name": "wp_entitledhours", "displayName": "Entitled Hours (Period)", "type": "Decimal" },
+        { "name": "wp_consumedhours", "displayName": "Consumed Hours (Period)", "type": "Decimal" },
+        { "name": "wp_startdate", "displayName": "Start Date", "type": "DateTime" },
+        { "name": "wp_enddate", "displayName": "End Date", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "wp_slapolicy",
+      "displayName": "SLA Policy",
+      "pluralName": "SLA Policies",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Response and resolution targets by priority, customer, ticket type, or CI with warning and escalation thresholds.",
+      "columns": [
+        { "name": "wp_name", "displayName": "SLA Policy Name", "type": "String", "maxLength": 150, "required": true },
+        { "name": "wp_priority", "displayName": "Applies to Priority", "type": "Picklist", "optionSet": "wp_priority" },
+        { "name": "wp_responsetargetmins", "displayName": "First Response Target (Minutes)", "type": "Integer", "required": true },
+        { "name": "wp_resolutiontargetmins", "displayName": "Resolution Target (Minutes)", "type": "Integer", "required": true },
+        { "name": "wp_warningthresholdpct", "displayName": "Warning Threshold (%)", "type": "Integer" },
+        { "name": "wp_usebusinesshours", "displayName": "Pause Outside Business Hours", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_businesshours",
+      "displayName": "Business Hours",
+      "pluralName": "Business Hours",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Regional operating schedules, time zones, and public holiday closures used by SLA clocks.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Calendar Name", "type": "String", "maxLength": 140, "required": true },
+        { "name": "wp_timezone", "displayName": "IANA Time Zone", "type": "String", "maxLength": 80, "required": true },
+        { "name": "wp_schedulejson", "displayName": "Weekly Hours & Closures JSON", "type": "Memo", "maxLength": 10000 }
+      ]
+    },
+    {
+      "logicalName": "wp_timeentry",
+      "displayName": "Time Entry",
+      "pluralName": "Time Entries",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Stopwatch or activity time log with billable flags, approval gate, and automatic entitlement consumption.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Work Summary", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_ticketid", "displayName": "Ticket", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_agreementid", "displayName": "Agreement", "type": "Lookup", "target": "wp_agreement" },
+        { "name": "wp_worktype", "displayName": "Work Type", "type": "Picklist", "optionSet": "wp_worktype", "required": true },
+        { "name": "wp_durationmins", "displayName": "Duration (Minutes)", "type": "Integer", "required": true },
+        { "name": "wp_isbillable", "displayName": "Billable", "type": "Boolean" },
+        { "name": "wp_approvaldecision", "displayName": "Billing Approval Status", "type": "Picklist", "optionSet": "wp_approvaldecision" },
+        { "name": "wp_consumedfromagreement", "displayName": "Deducted from Entitlement", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_automationstream",
+      "displayName": "Automation Stream",
+      "pluralName": "Automation Streams",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Codeless, stateful long-running workflow blueprint supporting 50+ steps, delays, manual tasks, and parallel branches beyond 30-day flow limits.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Stream Name", "type": "String", "maxLength": 160, "required": true },
+        { "name": "wp_description", "displayName": "Description", "type": "Memo", "maxLength": 2000 },
+        { "name": "wp_definitionjson", "displayName": "DAG Steps Definition JSON", "type": "Memo", "maxLength": 40000 },
+        { "name": "wp_stepcount", "displayName": "Step Count", "type": "Integer" },
+        { "name": "wp_isactive", "displayName": "Active", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_automationrun",
+      "displayName": "Automation Run",
+      "pluralName": "Automation Runs",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Active stateful execution instance of an Automation Stream linked to a Ticket or Change Request.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Run Label", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_streamid", "displayName": "Automation Stream", "type": "Lookup", "target": "wp_automationstream", "required": true },
+        { "name": "wp_ticketid", "displayName": "Ticket", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_currentstepindex", "displayName": "Current Step Index", "type": "Integer" },
+        { "name": "wp_statejson", "displayName": "Run State & Step Outputs JSON", "type": "Memo", "maxLength": 30000 },
+        { "name": "wp_resumeafter", "displayName": "Resume After (Timer / Delay)", "type": "DateTime" },
+        { "name": "wp_runstatus", "displayName": "Run Status", "type": "String", "maxLength": 40 }
+      ]
+    },
+    {
+      "logicalName": "wp_eventalert",
+      "displayName": "Event Alert",
+      "pluralName": "Event Alerts",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Inbound monitoring alert correlated to CMDB CIs and Services for automated impact analysis and availability KPIs.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Alert Summary", "type": "String", "maxLength": 200, "required": true },
+        { "name": "wp_source", "displayName": "Monitoring Source", "type": "String", "maxLength": 100 },
+        { "name": "wp_dedupekey", "displayName": "Deduplication Key", "type": "String", "maxLength": 160 },
+        { "name": "wp_severity", "displayName": "Severity", "type": "Picklist", "optionSet": "wp_severity", "required": true },
+        { "name": "wp_ciid", "displayName": "Impacted CI", "type": "Lookup", "target": "wp_configurationitem" },
+        { "name": "wp_serviceid", "displayName": "Impacted Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_ticketid", "displayName": "Auto-Created Incident", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_payloadjson", "displayName": "Raw Event Payload JSON", "type": "Memo", "maxLength": 16000 },
+        { "name": "wp_acknowledged", "displayName": "Acknowledged", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_announcement",
+      "displayName": "Announcement",
+      "pluralName": "Announcements",
+      "primaryAttribute": "wp_title",
+      "ownership": "UserOwned",
+      "description": "Service notices, planned maintenance alerts, and known outage banners surfaced on Power Pages and Teams.",
+      "columns": [
+        { "name": "wp_title", "displayName": "Headline", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_message", "displayName": "Message Body", "type": "Memo", "maxLength": 4000 },
+        { "name": "wp_severity", "displayName": "Banner Severity", "type": "Picklist", "optionSet": "wp_severity" },
+        { "name": "wp_serviceid", "displayName": "Related Service", "type": "Lookup", "target": "wp_service" },
+        { "name": "wp_changerequestid", "displayName": "Related Change Notice", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_startsAt", "displayName": "Publish Start", "type": "DateTime" },
+        { "name": "wp_endsAt", "displayName": "Publish End", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "wp_externalsync",
+      "displayName": "External Work Item Sync",
+      "pluralName": "External Work Item Syncs",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Bi-directional REST/Webhook link between Waypost Tickets or Changes and external engineering trackers.",
+      "columns": [
+        { "name": "wp_name", "displayName": "External Key", "type": "String", "maxLength": 120, "required": true },
+        { "name": "wp_ticketid", "displayName": "Ticket", "type": "Lookup", "target": "wp_ticket" },
+        { "name": "wp_changerequestid", "displayName": "Change Request", "type": "Lookup", "target": "wp_changerequest" },
+        { "name": "wp_externalurl", "displayName": "External Work Item URL", "type": "String", "maxLength": 500 },
+        { "name": "wp_externalstatus", "displayName": "External Status", "type": "String", "maxLength": 80 },
+        { "name": "wp_lastsyncedon", "displayName": "Last Synced On", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "wp_surveyresponse",
+      "displayName": "Survey Response",
+      "pluralName": "Survey Responses",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Post-resolution CSAT rating and qualitative customer feedback captured from Power Pages or email.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Response Reference", "type": "String", "maxLength": 100, "autoNumber": "CSAT-{SEQNUM:6}" },
+        { "name": "wp_ticketid", "displayName": "Ticket", "type": "Lookup", "target": "wp_ticket", "required": true },
+        { "name": "wp_respondentid", "displayName": "Respondent Contact", "type": "Lookup", "target": "contact" },
+        { "name": "wp_rating", "displayName": "CSAT Rating (1-5)", "type": "Integer", "required": true },
+        { "name": "wp_feedback", "displayName": "Comments", "type": "Memo", "maxLength": 4000 }
+      ]
+    }
+  ]
+}

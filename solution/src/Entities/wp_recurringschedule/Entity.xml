@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Recurring Procedure" OriginalName="Recurring Procedure">wp_recurringschedule</Name>
+  <EntityInfo>
+    <entity Name="wp_recurringschedule">
+      <LocalizedNames>
+        <LocalizedName description="Recurring Procedure" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Recurring Procedures" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Scheduled recurring generator for preventive maintenance tickets, compliance checks, and standard changes." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>160</MaxLength>
+        <displaynames>
+          <displayname description="Procedure Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_cadence">
+        <Type>picklist</Type>
+        <Name>wp_cadence</Name>
+        <LogicalName>wp_cadence</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_recurrence</OptionSetName>
+        <displaynames>
+          <displayname description="Cadence" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_targetrecordtype">
+        <Type>picklist</Type>
+        <Name>wp_targetrecordtype</Name>
+        <LogicalName>wp_targetrecordtype</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_tickettype</OptionSetName>
+        <displaynames>
+          <displayname description="Target Record Type" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_templatejson">
+        <Type>ntext</Type>
+        <Name>wp_templatejson</Name>
+        <LogicalName>wp_templatejson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>10000</MaxLength>
+        <displaynames>
+          <displayname description="Ticket Template Payload JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_nextrunon">
+        <Type>datetime</Type>
+        <Name>wp_nextrunon</Name>
+        <LogicalName>wp_nextrunon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Next Run On" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_lastrunon">
+        <Type>datetime</Type>
+        <Name>wp_lastrunon</Name>
+        <LogicalName>wp_lastrunon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Last Run On" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_isactive">
+        <Type>bit</Type>
+        <Name>wp_isactive</Name>
+        <LogicalName>wp_isactive</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Active" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_recurringschedule-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Recurring Procedure Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_recurringschedule_wp_name">
+                  <labels><label description="Procedure Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_cadence">
+                  <labels><label description="Cadence" languagecode="1033" /></labels>
+                  <control id="wp_cadence" datafieldname="wp_cadence" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_targetrecordtype">
+                  <labels><label description="Target Record Type" languagecode="1033" /></labels>
+                  <control id="wp_targetrecordtype" datafieldname="wp_targetrecordtype" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_serviceid">
+                  <labels><label description="Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_templatejson">
+                  <labels><label description="Ticket Template Payload JSON" languagecode="1033" /></labels>
+                  <control id="wp_templatejson" datafieldname="wp_templatejson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_nextrunon">
+                  <labels><label description="Next Run On" languagecode="1033" /></labels>
+                  <control id="wp_nextrunon" datafieldname="wp_nextrunon" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_lastrunon">
+                  <labels><label description="Last Run On" languagecode="1033" /></labels>
+                  <control id="wp_lastrunon" datafieldname="wp_lastrunon" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_recurringschedule_wp_isactive">
+                  <labels><label description="Active" languagecode="1033" /></labels>
+                  <control id="wp_isactive" datafieldname="wp_isactive" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_recurringschedule-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Recurring Procedures" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_recurringscheduleid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_cadence" width="150" />
+            <cell name="wp_targetrecordtype" width="150" />
+            <cell name="wp_serviceid" width="150" />
+            <cell name="wp_templatejson" width="150" />
+            <cell name="wp_nextrunon" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_recurringschedule">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="CI Relationship" OriginalName="CI Relationship">wp_cirelationship</Name>
+  <EntityInfo>
+    <entity Name="wp_cirelationship">
+      <LocalizedNames>
+        <LocalizedName description="CI Relationship" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="CI Relationships" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Directed dependency edge between Configuration Items and Services used for automated impact analysis." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>180</MaxLength>
+        <displaynames>
+          <displayname description="Relationship Label" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sourceciid">
+        <Type>lookup</Type>
+        <Name>wp_sourceciid</Name>
+        <LogicalName>wp_sourceciid</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_configurationitem</LookupTarget>
+        <displaynames>
+          <displayname description="Source CI" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_targetciid">
+        <Type>lookup</Type>
+        <Name>wp_targetciid</Name>
+        <LogicalName>wp_targetciid</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_configurationitem</LookupTarget>
+        <displaynames>
+          <displayname description="Target CI" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_relationshiptype">
+        <Type>picklist</Type>
+        <Name>wp_relationshiptype</Name>
+        <LogicalName>wp_relationshiptype</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_cirelationshiptype</OptionSetName>
+        <displaynames>
+          <displayname description="Relationship Type" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_impactweight">
+        <Type>int</Type>
+        <Name>wp_impactweight</Name>
+        <LogicalName>wp_impactweight</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Impact Weight (1-100)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_cirelationship-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="CI Relationship Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_cirelationship_wp_name">
+                  <labels><label description="Relationship Label" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_cirelationship_wp_sourceciid">
+                  <labels><label description="Source CI" languagecode="1033" /></labels>
+                  <control id="wp_sourceciid" datafieldname="wp_sourceciid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_cirelationship_wp_targetciid">
+                  <labels><label description="Target CI" languagecode="1033" /></labels>
+                  <control id="wp_targetciid" datafieldname="wp_targetciid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_cirelationship_wp_relationshiptype">
+                  <labels><label description="Relationship Type" languagecode="1033" /></labels>
+                  <control id="wp_relationshiptype" datafieldname="wp_relationshiptype" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_cirelationship_wp_impactweight">
+                  <labels><label description="Impact Weight (1-100)" languagecode="1033" /></labels>
+                  <control id="wp_impactweight" datafieldname="wp_impactweight" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_cirelationship-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active CI Relationships" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_cirelationshipid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_sourceciid" width="150" />
+            <cell name="wp_targetciid" width="150" />
+            <cell name="wp_relationshiptype" width="150" />
+            <cell name="wp_impactweight" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_cirelationship">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

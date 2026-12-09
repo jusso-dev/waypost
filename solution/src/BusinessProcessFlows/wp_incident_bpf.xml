@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workflow Name="wp_incident_lifecycle_bpf" Category="4" PrimaryEntity="wp_ticket">
+  <LocalizedNames>
+    <LocalizedName description="Incident &amp; Request Lifecycle" languagecode="1033" />
+  </LocalizedNames>
+  <Stages>
+    <Stage order="1" name="Capture &amp; Triage">
+      <Step datafieldname="wp_callerid" required="true" />
+      <Step datafieldname="wp_serviceid" required="true" />
+      <Step datafieldname="wp_impact" required="true" />
+      <Step datafieldname="wp_urgency" required="true" />
+      <Step datafieldname="wp_priority" required="true" />
+    </Stage>
+    <Stage order="2" name="Investigate &amp; Swarm">
+      <Step datafieldname="wp_primaryciid" required="true" />
+      <Step datafieldname="wp_problemid" required="true" />
+      <Step datafieldname="wp_teamschaturl" required="true" />
+    </Stage>
+    <Stage order="3" name="Resolve &amp; KCS Draft">
+      <Step datafieldname="wp_resolutionnotes" required="true" />
+      <Step datafieldname="wp_resolvedon" required="true" />
+    </Stage>
+    <Stage order="4" name="Close &amp; CSAT">
+      <Step datafieldname="wp_ticketstatus" required="true" />
+    </Stage>
+  </Stages>
+</Workflow>

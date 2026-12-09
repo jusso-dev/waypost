@@ -1,0 +1,43 @@
+{% extends 'waypost-layout' %}
+{% block main %}
+
+{% if user %}
+  {% fetchxml pending_approvals %}
+  <fetch top="50">
+    <entity name="wp_approvalstep">
+      <attribute name="wp_approvalstepid" />
+      <attribute name="wp_name" />
+      <attribute name="wp_decision" />
+      <attribute name="wp_dueon" />
+      <filter type="and">
+        <condition attribute="wp_externalapproverid" operator="eq" value="{{ user.id }}" />
+        <condition attribute="wp_decision" operator="eq" value="11400" />
+      </filter>
+      <order attribute="wp_dueon" />
+    </entity>
+  </fetch>
+  {% endfetchxml %}
+
+  <h1>Pending Approvals</h1>
+  <p>Approve or reject Change Requests and Service Requests assigned to your account.</p>
+
+  <div class="wp-stack">
+    {% for ap in pending_approvals.results.entities %}
+    <article class="wp-card" data-approval-id="{{ ap.wp_approvalstepid }}">
+      <h3>{{ ap.wp_name }}</h3>
+      <p>Due: {{ ap.wp_dueon | date: "yyyy-MM-dd HH:mm" }}</p>
+      <textarea class="wp-approval-note" placeholder="Optional comments..."></textarea>
+      <div class="wp-actions">
+        <button class="wp-btn wp-approve-btn" data-decision="11401">Approve</button>
+        <button class="wp-btn wp-btn-danger wp-approve-btn" data-decision="11402">Reject</button>
+      </div>
+    </article>
+    {% else %}
+    <p>No approvals awaiting your decision.</p>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Please <a href="/SignIn">sign in</a> to review approvals.</p>
+{% endif %}
+
+{% endblock %}

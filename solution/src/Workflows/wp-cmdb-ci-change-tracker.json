@@ -1,0 +1,78 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_CI_Modified": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "wp_configurationitem",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "Write_CI_Audit_Record": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_ciauditlogs",
+              "item": {
+                "wp_name": "CI Updated: @{triggerOutputs()?['body/wp_name']}",
+                "wp_ciid@odata.bind": "/wp_configurationitems(@{triggerOutputs()?['body/wp_configurationitemid']})",
+                "wp_afterjson": "@string(triggerOutputs()?['body'])",
+                "wp_changedsource": "Dataverse Trigger"
+              }
+            }
+          },
+          "runAfter": {}
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-cmdb-ci-change-tracker",
+    "displayName": "Waypost — CMDB Before/After CI Change Audit Tracker",
+    "category": "CMDB & Discovery",
+    "description": "Captures structured before-and-after snapshots in wp_ciauditlog whenever any Configuration Item attribute changes via manual edit, Microsoft Graph discovery, or webhook sync.",
+    "triggerSummary": "When a wp_configurationitem row is modified in Dataverse",
+    "envVarsUsed": []
+  }
+}

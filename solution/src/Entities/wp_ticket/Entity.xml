@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Ticket" OriginalName="Ticket">wp_ticket</Name>
+  <EntityInfo>
+    <entity Name="wp_ticket">
+      <LocalizedNames>
+        <LocalizedName description="Ticket" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Tickets" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Unified Incident and Service Request record with SLA clocks, productivity pane metadata, AI triage, and multi-tenant Business Unit isolation." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_ticketnumber</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_ticketnumber">
+        <Type>nvarchar</Type>
+        <Name>wp_ticketnumber</Name>
+        <LogicalName>wp_ticketnumber</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>40</MaxLength>
+        <AutoNumberFormat>WP-{SEQNUM:6}</AutoNumberFormat>
+        <displaynames>
+          <displayname description="Ticket Number" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_title">
+        <Type>nvarchar</Type>
+        <Name>wp_title</Name>
+        <LogicalName>wp_title</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>200</MaxLength>
+        <displaynames>
+          <displayname description="Title" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_description">
+        <Type>ntext</Type>
+        <Name>wp_description</Name>
+        <LogicalName>wp_description</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>10000</MaxLength>
+        <displaynames>
+          <displayname description="Description" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_tickettype">
+        <Type>picklist</Type>
+        <Name>wp_tickettype</Name>
+        <LogicalName>wp_tickettype</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_tickettype</OptionSetName>
+        <displaynames>
+          <displayname description="Ticket Type" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketstatus">
+        <Type>picklist</Type>
+        <Name>wp_ticketstatus</Name>
+        <LogicalName>wp_ticketstatus</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_ticketstatus</OptionSetName>
+        <displaynames>
+          <displayname description="Ticket Stage" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_impact">
+        <Type>picklist</Type>
+        <Name>wp_impact</Name>
+        <LogicalName>wp_impact</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_impact</OptionSetName>
+        <displaynames>
+          <displayname description="Impact" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_urgency">
+        <Type>picklist</Type>
+        <Name>wp_urgency</Name>
+        <LogicalName>wp_urgency</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_urgency</OptionSetName>
+        <displaynames>
+          <displayname description="Urgency" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_priority">
+        <Type>picklist</Type>
+        <Name>wp_priority</Name>
+        <LogicalName>wp_priority</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_priority</OptionSetName>
+        <displaynames>
+          <displayname description="Priority" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_channel">
+        <Type>picklist</Type>
+        <Name>wp_channel</Name>
+        <LogicalName>wp_channel</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_channel</OptionSetName>
+        <displaynames>
+          <displayname description="Channel" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_customerid">
+        <Type>lookup</Type>
+        <Name>wp_customerid</Name>
+        <LogicalName>wp_customerid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>account</LookupTarget>
+        <displaynames>
+          <displayname description="Customer Account" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_callerid">
+        <Type>lookup</Type>
+        <Name>wp_callerid</Name>
+        <LogicalName>wp_callerid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>contact</LookupTarget>
+        <displaynames>
+          <displayname description="Caller Contact" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_primaryciid">
+        <Type>lookup</Type>
+        <Name>wp_primaryciid</Name>
+        <LogicalName>wp_primaryciid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_configurationitem</LookupTarget>
+        <displaynames>
+          <displayname description="Primary Configuration Item" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_offeringid">
+        <Type>lookup</Type>
+        <Name>wp_offeringid</Name>
+        <LogicalName>wp_offeringid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_requestoffering</LookupTarget>
+        <displaynames>
+          <displayname description="Request Offering" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_problemid">
+        <Type>lookup</Type>
+        <Name>wp_problemid</Name>
+        <LogicalName>wp_problemid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_problem</LookupTarget>
+        <displaynames>
+          <displayname description="Linked Problem" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_parentticketid">
+        <Type>lookup</Type>
+        <Name>wp_parentticketid</Name>
+        <LogicalName>wp_parentticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Parent Ticket" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_agreementid">
+        <Type>lookup</Type>
+        <Name>wp_agreementid</Name>
+        <LogicalName>wp_agreementid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_agreement</LookupTarget>
+        <displaynames>
+          <displayname description="Agreement" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_servicearea">
+        <Type>nvarchar</Type>
+        <Name>wp_servicearea</Name>
+        <LogicalName>wp_servicearea</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Service Area" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_category">
+        <Type>nvarchar</Type>
+        <Name>wp_category</Name>
+        <LogicalName>wp_category</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Category" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_subcategory">
+        <Type>nvarchar</Type>
+        <Name>wp_subcategory</Name>
+        <LogicalName>wp_subcategory</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Subcategory" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_firstresponsedue">
+        <Type>datetime</Type>
+        <Name>wp_firstresponsedue</Name>
+        <LogicalName>wp_firstresponsedue</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="First Response Due" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_resolutiondue">
+        <Type>datetime</Type>
+        <Name>wp_resolutiondue</Name>
+        <LogicalName>wp_resolutiondue</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Resolution Due" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_firstrespondedon">
+        <Type>datetime</Type>
+        <Name>wp_firstrespondedon</Name>
+        <LogicalName>wp_firstrespondedon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="First Responded On" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_resolvedon">
+        <Type>datetime</Type>
+        <Name>wp_resolvedon</Name>
+        <LogicalName>wp_resolvedon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Resolved On" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_slastatus">
+        <Type>picklist</Type>
+        <Name>wp_slastatus</Name>
+        <LogicalName>wp_slastatus</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_slastatus</OptionSetName>
+        <displaynames>
+          <displayname description="SLA Status" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_aisummary">
+        <Type>ntext</Type>
+        <Name>wp_aisummary</Name>
+        <LogicalName>wp_aisummary</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>4000</MaxLength>
+        <displaynames>
+          <displayname description="Ticket Brief (AI Summary)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sentiment">
+        <Type>picklist</Type>
+        <Name>wp_sentiment</Name>
+        <LogicalName>wp_sentiment</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_sentiment</OptionSetName>
+        <displaynames>
+          <displayname description="Customer Sentiment" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_answersjson">
+        <Type>ntext</Type>
+        <Name>wp_answersjson</Name>
+        <LogicalName>wp_answersjson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>20000</MaxLength>
+        <displaynames>
+          <displayname description="Conditional Answers JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_resolutionnotes">
+        <Type>ntext</Type>
+        <Name>wp_resolutionnotes</Name>
+        <LogicalName>wp_resolutionnotes</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>8000</MaxLength>
+        <displaynames>
+          <displayname description="Resolution Notes" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_teamschaturl">
+        <Type>nvarchar</Type>
+        <Name>wp_teamschaturl</Name>
+        <LogicalName>wp_teamschaturl</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>500</MaxLength>
+        <displaynames>
+          <displayname description="Teams Swarm Chat URL" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_deflectedbykb">
+        <Type>bit</Type>
+        <Name>wp_deflectedbykb</Name>
+        <LogicalName>wp_deflectedbykb</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Knowledge Deflected" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_ticket-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Ticket Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_ticket_wp_ticketnumber">
+                  <labels><label description="Ticket Number" languagecode="1033" /></labels>
+                  <control id="wp_ticketnumber" datafieldname="wp_ticketnumber" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_title">
+                  <labels><label description="Title" languagecode="1033" /></labels>
+                  <control id="wp_title" datafieldname="wp_title" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_description">
+                  <labels><label description="Description" languagecode="1033" /></labels>
+                  <control id="wp_description" datafieldname="wp_description" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_tickettype">
+                  <labels><label description="Ticket Type" languagecode="1033" /></labels>
+                  <control id="wp_tickettype" datafieldname="wp_tickettype" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_ticketstatus">
+                  <labels><label description="Ticket Stage" languagecode="1033" /></labels>
+                  <control id="wp_ticketstatus" datafieldname="wp_ticketstatus" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_impact">
+                  <labels><label description="Impact" languagecode="1033" /></labels>
+                  <control id="wp_impact" datafieldname="wp_impact" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_urgency">
+                  <labels><label description="Urgency" languagecode="1033" /></labels>
+                  <control id="wp_urgency" datafieldname="wp_urgency" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_priority">
+                  <labels><label description="Priority" languagecode="1033" /></labels>
+                  <control id="wp_priority" datafieldname="wp_priority" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_channel">
+                  <labels><label description="Channel" languagecode="1033" /></labels>
+                  <control id="wp_channel" datafieldname="wp_channel" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_customerid">
+                  <labels><label description="Customer Account" languagecode="1033" /></labels>
+                  <control id="wp_customerid" datafieldname="wp_customerid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_callerid">
+                  <labels><label description="Caller Contact" languagecode="1033" /></labels>
+                  <control id="wp_callerid" datafieldname="wp_callerid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_ticket_wp_serviceid">
+                  <labels><label description="Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_ticket-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Tickets" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_ticketnumber" select="1">
+            <row name="result" id="wp_ticketid">
+            <cell name="wp_ticketnumber" width="150" />
+            <cell name="wp_title" width="150" />
+            <cell name="wp_description" width="150" />
+            <cell name="wp_tickettype" width="150" />
+            <cell name="wp_ticketstatus" width="150" />
+            <cell name="wp_impact" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_ticket">
+              <attribute name="wp_ticketnumber" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

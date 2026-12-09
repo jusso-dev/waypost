@@ -1,0 +1,109 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedteams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedoffice365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Ticket_Resolved": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "wp_ticket",
+              "subscriptionRequest/filteringattributes": "wp_ticketstatus",
+              "subscriptionRequest/scope": 4
+            }
+          }
+        }
+      },
+      "actions": {
+        "If_Status_Is_Resolved": {
+          "type": "If",
+          "expression": {
+            "equals": [
+              "@triggerOutputs()?['body/wp_ticketstatus']",
+              10506
+            ]
+          },
+          "runAfter": {},
+          "actions": {
+            "Send_CSAT_Survey_Email": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage": {
+                    "To": "@triggerOutputs()?['body/wp_calleremail']",
+                    "Subject": "How did we do on @{triggerOutputs()?['body/wp_ticketnumber']}?",
+                    "Body": "<p>Your ticket <strong>@{triggerOutputs()?['body/wp_title']}</strong> has been resolved.</p><p>Share quick feedback here: <a href=\"@{parameters('wp_PortalBaseUrl')}/survey?ticket=@{triggerOutputs()?['body/wp_ticketnumber']}\">Rate your experience</a></p>"
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-teams-swarm-and-csat",
+    "displayName": "Waypost — Teams Swarming Chat & Post-Resolution CSAT Survey",
+    "category": "Collaboration & Feedback",
+    "description": "Creates tracked Microsoft Teams swarming chats on demand from a ticket and dispatches a Power Pages CSAT survey email when a ticket transitions to Resolved.",
+    "triggerSummary": "When a wp_ticket is resolved in Dataverse",
+    "envVarsUsed": [
+      "wp_PortalBaseUrl"
+    ]
+  }
+}

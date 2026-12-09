@@ -1,0 +1,40 @@
+name: CI — Validate, Audit & Pack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Dataverse solution, Power Automate flows & Power Pages portal
+        run: npm run validate
+
+      - name: Run vendor-neutral clean-copy audit
+        run: npm run audit:clean
+
+      - name: Verify PCF control source
+        run: npm run pcf:typecheck
+
+      - name: Pack Dataverse, Portal & Power BI archives
+        run: npm run pack
+
+      - name: Install and build hosted interactive demo
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+
+      - name: Upload packaged archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: waypost-packages
+          path: dist/*.zip

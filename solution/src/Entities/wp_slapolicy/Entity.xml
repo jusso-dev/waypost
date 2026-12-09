@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="SLA Policy" OriginalName="SLA Policy">wp_slapolicy</Name>
+  <EntityInfo>
+    <entity Name="wp_slapolicy">
+      <LocalizedNames>
+        <LocalizedName description="SLA Policy" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="SLA Policies" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Response and resolution targets by priority, customer, ticket type, or CI with warning and escalation thresholds." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>150</MaxLength>
+        <displaynames>
+          <displayname description="SLA Policy Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_priority">
+        <Type>picklist</Type>
+        <Name>wp_priority</Name>
+        <LogicalName>wp_priority</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_priority</OptionSetName>
+        <displaynames>
+          <displayname description="Applies to Priority" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_responsetargetmins">
+        <Type>int</Type>
+        <Name>wp_responsetargetmins</Name>
+        <LogicalName>wp_responsetargetmins</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="First Response Target (Minutes)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_resolutiontargetmins">
+        <Type>int</Type>
+        <Name>wp_resolutiontargetmins</Name>
+        <LogicalName>wp_resolutiontargetmins</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Resolution Target (Minutes)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_warningthresholdpct">
+        <Type>int</Type>
+        <Name>wp_warningthresholdpct</Name>
+        <LogicalName>wp_warningthresholdpct</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Warning Threshold (%)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_usebusinesshours">
+        <Type>bit</Type>
+        <Name>wp_usebusinesshours</Name>
+        <LogicalName>wp_usebusinesshours</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Pause Outside Business Hours" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_slapolicy-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="SLA Policy Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_slapolicy_wp_name">
+                  <labels><label description="SLA Policy Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_slapolicy_wp_priority">
+                  <labels><label description="Applies to Priority" languagecode="1033" /></labels>
+                  <control id="wp_priority" datafieldname="wp_priority" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_slapolicy_wp_responsetargetmins">
+                  <labels><label description="First Response Target (Minutes)" languagecode="1033" /></labels>
+                  <control id="wp_responsetargetmins" datafieldname="wp_responsetargetmins" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_slapolicy_wp_resolutiontargetmins">
+                  <labels><label description="Resolution Target (Minutes)" languagecode="1033" /></labels>
+                  <control id="wp_resolutiontargetmins" datafieldname="wp_resolutiontargetmins" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_slapolicy_wp_warningthresholdpct">
+                  <labels><label description="Warning Threshold (%)" languagecode="1033" /></labels>
+                  <control id="wp_warningthresholdpct" datafieldname="wp_warningthresholdpct" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_slapolicy_wp_usebusinesshours">
+                  <labels><label description="Pause Outside Business Hours" languagecode="1033" /></labels>
+                  <control id="wp_usebusinesshours" datafieldname="wp_usebusinesshours" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_slapolicy-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active SLA Policies" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_slapolicyid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_priority" width="150" />
+            <cell name="wp_responsetargetmins" width="150" />
+            <cell name="wp_resolutiontargetmins" width="150" />
+            <cell name="wp_warningthresholdpct" width="150" />
+            <cell name="wp_usebusinesshours" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_slapolicy">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

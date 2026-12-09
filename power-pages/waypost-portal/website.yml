@@ -1,0 +1,7 @@
+adx_defaultlanguage: 1033
+adx_name: Waypost Self-Service Portal
+adx_primarydomainname: portal.example.org
+adx_website_language: 1033
+adx_websiteid: 9b1c2001-0001-4000-8000-000000000001
+data_model_version: 2
+description: Open-source, responsive Power Pages self-service portal for Waypost ITSM backed directly by Microsoft Dataverse.

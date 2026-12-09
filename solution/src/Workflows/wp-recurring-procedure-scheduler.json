@@ -1,0 +1,121 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Hourly_Schedule_Check": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 1
+          }
+        }
+      },
+      "actions": {
+        "List_Due_Procedures": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_recurringschedules",
+              "$filter": "wp_isactive eq true and wp_nextrunon le @{utcNow()}"
+            }
+          },
+          "runAfter": {}
+        },
+        "Spawn_Scheduled_Records": {
+          "type": "Foreach",
+          "foreach": "@outputs('List_Due_Procedures')?['body/value']",
+          "runAfter": {
+            "List_Due_Procedures": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Create_Scheduled_Ticket": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_tickets",
+                  "item": {
+                    "wp_title": "[Scheduled] @{items('Spawn_Scheduled_Records')?['wp_name']}",
+                    "wp_description": "@items('Spawn_Scheduled_Records')?['wp_templatejson']",
+                    "wp_tickettype": 10001,
+                    "wp_ticketstatus": 10500,
+                    "wp_priority": 10102,
+                    "wp_channel": 10408
+                  }
+                }
+              },
+              "runAfter": {}
+            },
+            "Update_Last_And_Next_Run": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_recurringschedules",
+                  "recordId": "@items('Spawn_Scheduled_Records')?['wp_recurringscheduleid']",
+                  "item": {
+                    "wp_lastrunon": "@utcNow()",
+                    "wp_nextrunon": "@addDays(utcNow(), 7)"
+                  }
+                }
+              },
+              "runAfter": {
+                "Create_Scheduled_Ticket": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-recurring-procedure-scheduler",
+    "displayName": "Waypost — Recurring Procedures Scheduler",
+    "category": "Operations & Maintenance",
+    "description": "Polls active wp_recurringschedule rows and creates scheduled Tickets, Requests, or Standard Changes, then computes the next run timestamp.",
+    "triggerSummary": "Recurrence — hourly",
+    "envVarsUsed": []
+  }
+}

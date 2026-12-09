@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Event Alert" OriginalName="Event Alert">wp_eventalert</Name>
+  <EntityInfo>
+    <entity Name="wp_eventalert">
+      <LocalizedNames>
+        <LocalizedName description="Event Alert" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Event Alerts" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Inbound monitoring alert correlated to CMDB CIs and Services for automated impact analysis and availability KPIs." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>200</MaxLength>
+        <displaynames>
+          <displayname description="Alert Summary" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_source">
+        <Type>nvarchar</Type>
+        <Name>wp_source</Name>
+        <LogicalName>wp_source</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Monitoring Source" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_dedupekey">
+        <Type>nvarchar</Type>
+        <Name>wp_dedupekey</Name>
+        <LogicalName>wp_dedupekey</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>160</MaxLength>
+        <displaynames>
+          <displayname description="Deduplication Key" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_severity">
+        <Type>picklist</Type>
+        <Name>wp_severity</Name>
+        <LogicalName>wp_severity</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_severity</OptionSetName>
+        <displaynames>
+          <displayname description="Severity" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ciid">
+        <Type>lookup</Type>
+        <Name>wp_ciid</Name>
+        <LogicalName>wp_ciid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_configurationitem</LookupTarget>
+        <displaynames>
+          <displayname description="Impacted CI" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Impacted Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ticketid">
+        <Type>lookup</Type>
+        <Name>wp_ticketid</Name>
+        <LogicalName>wp_ticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Auto-Created Incident" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_payloadjson">
+        <Type>ntext</Type>
+        <Name>wp_payloadjson</Name>
+        <LogicalName>wp_payloadjson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>16000</MaxLength>
+        <displaynames>
+          <displayname description="Raw Event Payload JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_acknowledged">
+        <Type>bit</Type>
+        <Name>wp_acknowledged</Name>
+        <LogicalName>wp_acknowledged</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Acknowledged" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_eventalert-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Event Alert Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_eventalert_wp_name">
+                  <labels><label description="Alert Summary" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_source">
+                  <labels><label description="Monitoring Source" languagecode="1033" /></labels>
+                  <control id="wp_source" datafieldname="wp_source" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_dedupekey">
+                  <labels><label description="Deduplication Key" languagecode="1033" /></labels>
+                  <control id="wp_dedupekey" datafieldname="wp_dedupekey" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_severity">
+                  <labels><label description="Severity" languagecode="1033" /></labels>
+                  <control id="wp_severity" datafieldname="wp_severity" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_ciid">
+                  <labels><label description="Impacted CI" languagecode="1033" /></labels>
+                  <control id="wp_ciid" datafieldname="wp_ciid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_serviceid">
+                  <labels><label description="Impacted Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_ticketid">
+                  <labels><label description="Auto-Created Incident" languagecode="1033" /></labels>
+                  <control id="wp_ticketid" datafieldname="wp_ticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_payloadjson">
+                  <labels><label description="Raw Event Payload JSON" languagecode="1033" /></labels>
+                  <control id="wp_payloadjson" datafieldname="wp_payloadjson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_eventalert_wp_acknowledged">
+                  <labels><label description="Acknowledged" languagecode="1033" /></labels>
+                  <control id="wp_acknowledged" datafieldname="wp_acknowledged" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_eventalert-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Event Alerts" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_eventalertid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_source" width="150" />
+            <cell name="wp_dedupekey" width="150" />
+            <cell name="wp_severity" width="150" />
+            <cell name="wp_ciid" width="150" />
+            <cell name="wp_serviceid" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_eventalert">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

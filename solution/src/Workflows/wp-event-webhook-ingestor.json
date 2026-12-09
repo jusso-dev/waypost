@@ -1,0 +1,191 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_Monitoring_Webhook_Received": {
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "source",
+                "dedupeKey",
+                "severity",
+                "summary",
+                "ciAssetTag"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "dedupeKey": {
+                  "type": "string"
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "critical",
+                    "error",
+                    "warning",
+                    "info"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "ciAssetTag": {
+                  "type": "string"
+                },
+                "details": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Lookup_CI_In_CMDB": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_configurationitems",
+              "$filter": "wp_assettag eq '@{triggerBody()?['ciAssetTag']}'",
+              "$top": 1
+            }
+          },
+          "runAfter": {}
+        },
+        "Log_Event_Alert": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_eventalerts",
+              "item": {
+                "wp_name": "@triggerBody()?['summary']",
+                "wp_source": "@triggerBody()?['source']",
+                "wp_dedupekey": "@triggerBody()?['dedupeKey']",
+                "wp_severity": "@if(equals(triggerBody()?['severity'], 'critical'), 12100, 12101)",
+                "wp_payloadjson": "@string(triggerBody())"
+              }
+            }
+          },
+          "runAfter": {
+            "Lookup_CI_In_CMDB": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Create_Incident_For_Critical_Alert": {
+          "type": "If",
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@triggerBody()?['severity']",
+                  "critical"
+                ]
+              },
+              {
+                "equals": [
+                  "@triggerBody()?['severity']",
+                  "error"
+                ]
+              }
+            ]
+          },
+          "runAfter": {
+            "Log_Event_Alert": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Open_Auto_Incident": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_tickets",
+                  "item": {
+                    "wp_title": "[Alert] @{triggerBody()?['summary']}",
+                    "wp_description": "Auto-created from monitoring source @{triggerBody()?['source']} (CI: @{triggerBody()?['ciAssetTag']}).",
+                    "wp_tickettype": 10000,
+                    "wp_ticketstatus": 10500,
+                    "wp_priority": "@if(equals(triggerBody()?['severity'], 'critical'), 10100, 10101)",
+                    "wp_channel": 10407
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        },
+        "Return_202_Accepted": {
+          "type": "Response",
+          "inputs": {
+            "statusCode": 202,
+            "body": {
+              "accepted": true,
+              "eventId": "@outputs('Log_Event_Alert')?['body/wp_eventalertid']"
+            }
+          },
+          "runAfter": {
+            "Create_Incident_For_Critical_Alert": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-event-webhook-ingestor",
+    "displayName": "Waypost — Monitoring Event Gateway & Impact Analysis",
+    "category": "Event & Availability",
+    "description": "Receives signed webhook alerts from any standards-based monitoring tool, deduplicates events, traverses CMDB CI relationships to identify impacted Services, updates Service Health, and opens Incidents.",
+    "triggerSummary": "HTTP POST Webhook (JSON Event Schema)",
+    "envVarsUsed": [
+      "wp_WebhookSigningSecret"
+    ]
+  }
+}

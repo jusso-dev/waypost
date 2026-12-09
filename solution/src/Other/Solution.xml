@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26011.180" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="WaypostSolutionGenerator" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SolutionManifest>
+    <UniqueName>WaypostCore</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Waypost ITSM Core" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Open-source IT Service Management solution for Dynamics 365 and Microsoft Dataverse." languagecode="1033" />
+    </Descriptions>
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>waypost</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="Waypost Open Source ITSM" languagecode="1033" />
+      </LocalizedNames>
+      <CustomizationPrefix>wp</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>10000</CustomizationOptionValuePrefix>
+      <Addresses />
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="wp_ticket" behavior="0" />
+      <RootComponent type="1" schemaName="wp_requestoffering" behavior="0" />
+      <RootComponent type="1" schemaName="wp_workitem" behavior="0" />
+      <RootComponent type="1" schemaName="wp_problem" behavior="0" />
+      <RootComponent type="1" schemaName="wp_changerequest" behavior="0" />
+      <RootComponent type="1" schemaName="wp_workplan" behavior="0" />
+      <RootComponent type="1" schemaName="wp_impactassessment" behavior="0" />
+      <RootComponent type="1" schemaName="wp_approvalpolicy" behavior="0" />
+      <RootComponent type="1" schemaName="wp_approvalstep" behavior="0" />
+      <RootComponent type="1" schemaName="wp_recurringschedule" behavior="0" />
+      <RootComponent type="1" schemaName="wp_knowledgearticle" behavior="0" />
+      <RootComponent type="1" schemaName="wp_service" behavior="0" />
+      <RootComponent type="1" schemaName="wp_configurationitem" behavior="0" />
+      <RootComponent type="1" schemaName="wp_cirelationship" behavior="0" />
+      <RootComponent type="1" schemaName="wp_ciauditlog" behavior="0" />
+      <RootComponent type="1" schemaName="wp_agreement" behavior="0" />
+      <RootComponent type="1" schemaName="wp_slapolicy" behavior="0" />
+      <RootComponent type="1" schemaName="wp_businesshours" behavior="0" />
+      <RootComponent type="1" schemaName="wp_timeentry" behavior="0" />
+      <RootComponent type="1" schemaName="wp_automationstream" behavior="0" />
+      <RootComponent type="1" schemaName="wp_automationrun" behavior="0" />
+      <RootComponent type="1" schemaName="wp_eventalert" behavior="0" />
+      <RootComponent type="1" schemaName="wp_announcement" behavior="0" />
+      <RootComponent type="1" schemaName="wp_externalsync" behavior="0" />
+      <RootComponent type="1" schemaName="wp_surveyresponse" behavior="0" />
+      <RootComponent type="9" schemaName="wp_tickettype" behavior="0" />
+      <RootComponent type="9" schemaName="wp_priority" behavior="0" />
+      <RootComponent type="9" schemaName="wp_impact" behavior="0" />
+      <RootComponent type="9" schemaName="wp_urgency" behavior="0" />
+      <RootComponent type="9" schemaName="wp_channel" behavior="0" />
+      <RootComponent type="9" schemaName="wp_ticketstatus" behavior="0" />
+      <RootComponent type="9" schemaName="wp_changetype" behavior="0" />
+      <RootComponent type="9" schemaName="wp_changestage" behavior="0" />
+      <RootComponent type="9" schemaName="wp_servicetype" behavior="0" />
+      <RootComponent type="9" schemaName="wp_servicehealth" behavior="0" />
+      <RootComponent type="9" schemaName="wp_ciclass" behavior="0" />
+      <RootComponent type="9" schemaName="wp_cirelationshiptype" behavior="0" />
+      <RootComponent type="9" schemaName="wp_approvalmode" behavior="0" />
+      <RootComponent type="9" schemaName="wp_approvalrule" behavior="0" />
+      <RootComponent type="9" schemaName="wp_approvaldecision" behavior="0" />
+      <RootComponent type="9" schemaName="wp_kbaudience" behavior="0" />
+      <RootComponent type="9" schemaName="wp_kbstatus" behavior="0" />
+      <RootComponent type="9" schemaName="wp_worktype" behavior="0" />
+      <RootComponent type="9" schemaName="wp_recurrence" behavior="0" />
+      <RootComponent type="9" schemaName="wp_sentiment" behavior="0" />
+      <RootComponent type="9" schemaName="wp_slastatus" behavior="0" />
+      <RootComponent type="9" schemaName="wp_severity" behavior="0" />
+      <RootComponent type="80" schemaName="wp_WaypostITSM" behavior="0" />
+      <RootComponent type="62" schemaName="wp_WaypostITSM" behavior="0" />
+    </RootComponents>
+    <MissingDependencies />
+  </SolutionManifest>
+</ImportExportXml>

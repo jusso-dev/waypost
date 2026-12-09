@@ -1,0 +1,42 @@
+{
+  "services": [
+    { "wp_name": "Microsoft 365 & Identity", "wp_code": "SVC-M365", "wp_servicetype": 10800, "wp_healthstatus": 10900, "wp_criticality": 1, "wp_availabilitypct": 99.98, "wp_portalvisible": true },
+    { "wp_name": "Corporate VPN & Remote Access", "wp_code": "SVC-VPN", "wp_servicetype": 10801, "wp_healthstatus": 10901, "wp_criticality": 1, "wp_availabilitypct": 99.42, "wp_portalvisible": true },
+    { "wp_name": "Finance & Payroll ERP", "wp_code": "SVC-ERP", "wp_servicetype": 10800, "wp_healthstatus": 10900, "wp_criticality": 1, "wp_availabilitypct": 99.95, "wp_portalvisible": true },
+    { "wp_name": "Managed Endpoint Fleet", "wp_code": "SVC-ENDPT", "wp_servicetype": 10802, "wp_healthstatus": 10900, "wp_criticality": 2, "wp_availabilitypct": 99.91, "wp_portalvisible": true },
+    { "wp_name": "Customer Web Portal", "wp_code": "SVC-PORTAL", "wp_servicetype": 10800, "wp_healthstatus": 10900, "wp_criticality": 1, "wp_availabilitypct": 99.99, "wp_portalvisible": true }
+  ],
+  "slaPolicies": [
+    { "wp_name": "P1 Critical (24x7)", "wp_priority": 10100, "wp_responsetargetmins": 15, "wp_resolutiontargetmins": 240, "wp_warningthresholdpct": 75, "wp_usebusinesshours": false },
+    { "wp_name": "P2 High (Business Hours)", "wp_priority": 10101, "wp_responsetargetmins": 30, "wp_resolutiontargetmins": 480, "wp_warningthresholdpct": 75, "wp_usebusinesshours": true },
+    { "wp_name": "P3 Medium (Business Hours)", "wp_priority": 10102, "wp_responsetargetmins": 120, "wp_resolutiontargetmins": 1440, "wp_warningthresholdpct": 80, "wp_usebusinesshours": true },
+    { "wp_name": "P4 Low (Business Hours)", "wp_priority": 10103, "wp_responsetargetmins": 240, "wp_resolutiontargetmins": 4320, "wp_warningthresholdpct": 80, "wp_usebusinesshours": true }
+  ],
+  "businessHours": [
+    {
+      "wp_name": "Australia Eastern Standard (Mon-Fri 08:00-18:00)",
+      "wp_timezone": "Australia/Sydney",
+      "wp_schedulejson": "{\"days\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"open\":\"08:00\",\"close\":\"18:00\"}"
+    }
+  ],
+  "requestOfferings": [
+    {
+      "wp_name": "New Employee Onboarding",
+      "wp_category": "People & Access",
+      "wp_summary": "Provision laptop, Entra ID account, role groups, and facility access across IT, HR, and Facilities.",
+      "wp_estimateddeliveryhours": 48,
+      "wp_portalvisible": true,
+      "wp_sortorder": 1,
+      "wp_questionschemajson": "{\"questions\":[{\"id\":\"start_date\",\"label\":\"Start Date\",\"type\":\"date\"},{\"id\":\"role_type\",\"label\":\"Work Arrangement\",\"type\":\"select\",\"options\":[\"Hybrid\",\"Remote\",\"On-Site\"]},{\"id\":\"shipping_address\",\"label\":\"Hardware Delivery Address\",\"type\":\"text\",\"showWhen\":{\"field\":\"role_type\",\"equals\":\"Remote\"}},{\"id\":\"needs_vpn\",\"label\":\"Requires Remote VPN?\",\"type\":\"select\",\"options\":[\"Yes\",\"No\"]}]}"
+    },
+    {
+      "wp_name": "Security Group / Application Access",
+      "wp_category": "Access & Identity",
+      "wp_summary": "Request manager-approved access to an application or Entra ID security group.",
+      "wp_estimateddeliveryhours": 4,
+      "wp_portalvisible": true,
+      "wp_sortorder": 2,
+      "wp_questionschemajson": "{\"questions\":[{\"id\":\"app_name\",\"label\":\"Target Application\",\"type\":\"select\",\"options\":[\"Finance ERP\",\"Analytics Workspace\",\"Engineering Repo\",\"CRM Workspace\"]},{\"id\":\"access_level\",\"label\":\"Access Level\",\"type\":\"select\",\"options\":[\"Read Only\",\"Contributor\",\"Admin (Time-Bound)\"]},{\"id\":\"justification\",\"label\":\"Business Justification\",\"type\":\"text\"}]}"
+    }
+  ]
+}

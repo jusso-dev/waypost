@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Knowledge Article" OriginalName="Knowledge Article">wp_knowledgearticle</Name>
+  <EntityInfo>
+    <entity Name="wp_knowledgearticle">
+      <LocalizedNames>
+        <LocalizedName description="Knowledge Article" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Knowledge Articles" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Knowledge-Centred Service (KCS) article with audience targeting, expiry reviews, usefulness metrics, and AI draft approval workflow." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_articlenumber</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_articlenumber">
+        <Type>nvarchar</Type>
+        <Name>wp_articlenumber</Name>
+        <LogicalName>wp_articlenumber</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>40</MaxLength>
+        <AutoNumberFormat>KB-{SEQNUM:5}</AutoNumberFormat>
+        <displaynames>
+          <displayname description="Article Number" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_title">
+        <Type>nvarchar</Type>
+        <Name>wp_title</Name>
+        <LogicalName>wp_title</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>200</MaxLength>
+        <displaynames>
+          <displayname description="Title" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_summary">
+        <Type>ntext</Type>
+        <Name>wp_summary</Name>
+        <LogicalName>wp_summary</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>1000</MaxLength>
+        <displaynames>
+          <displayname description="Summary" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_body">
+        <Type>ntext</Type>
+        <Name>wp_body</Name>
+        <LogicalName>wp_body</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>50000</MaxLength>
+        <displaynames>
+          <displayname description="Article Body (Markdown/HTML)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_category">
+        <Type>nvarchar</Type>
+        <Name>wp_category</Name>
+        <LogicalName>wp_category</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Category" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serviceid">
+        <Type>lookup</Type>
+        <Name>wp_serviceid</Name>
+        <LogicalName>wp_serviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_service</LookupTarget>
+        <displaynames>
+          <displayname description="Service" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sourceticketid">
+        <Type>lookup</Type>
+        <Name>wp_sourceticketid</Name>
+        <LogicalName>wp_sourceticketid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_ticket</LookupTarget>
+        <displaynames>
+          <displayname description="Source Ticket (KCS Draft)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_audience">
+        <Type>picklist</Type>
+        <Name>wp_audience</Name>
+        <LogicalName>wp_audience</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_kbaudience</OptionSetName>
+        <displaynames>
+          <displayname description="Audience" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_kbstatus">
+        <Type>picklist</Type>
+        <Name>wp_kbstatus</Name>
+        <LogicalName>wp_kbstatus</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_kbstatus</OptionSetName>
+        <displaynames>
+          <displayname description="Lifecycle Status" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_expireson">
+        <Type>datetime</Type>
+        <Name>wp_expireson</Name>
+        <LogicalName>wp_expireson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Review / Expiry Date" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sortorder">
+        <Type>int</Type>
+        <Name>wp_sortorder</Name>
+        <LogicalName>wp_sortorder</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Sort Order" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_helpfulvotes">
+        <Type>int</Type>
+        <Name>wp_helpfulvotes</Name>
+        <LogicalName>wp_helpfulvotes</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Helpful Votes" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_unhelpfulvotes">
+        <Type>int</Type>
+        <Name>wp_unhelpfulvotes</Name>
+        <LogicalName>wp_unhelpfulvotes</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Unhelpful Votes" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_viewcount">
+        <Type>int</Type>
+        <Name>wp_viewcount</Name>
+        <LogicalName>wp_viewcount</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="View Count" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_deflectioncount">
+        <Type>int</Type>
+        <Name>wp_deflectioncount</Name>
+        <LogicalName>wp_deflectioncount</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Deflection Count" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_knowledgearticle-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Knowledge Article Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_knowledgearticle_wp_articlenumber">
+                  <labels><label description="Article Number" languagecode="1033" /></labels>
+                  <control id="wp_articlenumber" datafieldname="wp_articlenumber" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_title">
+                  <labels><label description="Title" languagecode="1033" /></labels>
+                  <control id="wp_title" datafieldname="wp_title" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_summary">
+                  <labels><label description="Summary" languagecode="1033" /></labels>
+                  <control id="wp_summary" datafieldname="wp_summary" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_body">
+                  <labels><label description="Article Body (Markdown/HTML)" languagecode="1033" /></labels>
+                  <control id="wp_body" datafieldname="wp_body" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_category">
+                  <labels><label description="Category" languagecode="1033" /></labels>
+                  <control id="wp_category" datafieldname="wp_category" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_serviceid">
+                  <labels><label description="Service" languagecode="1033" /></labels>
+                  <control id="wp_serviceid" datafieldname="wp_serviceid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_sourceticketid">
+                  <labels><label description="Source Ticket (KCS Draft)" languagecode="1033" /></labels>
+                  <control id="wp_sourceticketid" datafieldname="wp_sourceticketid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_audience">
+                  <labels><label description="Audience" languagecode="1033" /></labels>
+                  <control id="wp_audience" datafieldname="wp_audience" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_kbstatus">
+                  <labels><label description="Lifecycle Status" languagecode="1033" /></labels>
+                  <control id="wp_kbstatus" datafieldname="wp_kbstatus" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_expireson">
+                  <labels><label description="Review / Expiry Date" languagecode="1033" /></labels>
+                  <control id="wp_expireson" datafieldname="wp_expireson" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_sortorder">
+                  <labels><label description="Sort Order" languagecode="1033" /></labels>
+                  <control id="wp_sortorder" datafieldname="wp_sortorder" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_knowledgearticle_wp_helpfulvotes">
+                  <labels><label description="Helpful Votes" languagecode="1033" /></labels>
+                  <control id="wp_helpfulvotes" datafieldname="wp_helpfulvotes" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_knowledgearticle-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Knowledge Articles" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_articlenumber" select="1">
+            <row name="result" id="wp_knowledgearticleid">
+            <cell name="wp_articlenumber" width="150" />
+            <cell name="wp_title" width="150" />
+            <cell name="wp_summary" width="150" />
+            <cell name="wp_body" width="150" />
+            <cell name="wp_category" width="150" />
+            <cell name="wp_serviceid" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_knowledgearticle">
+              <attribute name="wp_articlenumber" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

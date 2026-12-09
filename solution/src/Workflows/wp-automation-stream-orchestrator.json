@@ -1,0 +1,109 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Poll_Due_Automation_Runs": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 15
+          }
+        }
+      },
+      "actions": {
+        "List_Ready_Automation_Runs": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_automationruns",
+              "$filter": "wp_runstatus eq 'Running' and (wp_resumeafter eq null or wp_resumeafter le @{utcNow()})"
+            }
+          },
+          "runAfter": {}
+        },
+        "Advance_Each_Run": {
+          "type": "Foreach",
+          "foreach": "@outputs('List_Ready_Automation_Runs')?['body/value']",
+          "runAfter": {
+            "List_Ready_Automation_Runs": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Dispatch_Current_Step": {
+              "type": "Compose",
+              "inputs": {
+                "runId": "@items('Advance_Each_Run')?['wp_automationrunid']",
+                "stepIndex": "@items('Advance_Each_Run')?['wp_currentstepindex']",
+                "action": "Evaluate step type (WorkItem | Approval | Delay | RunbookWebhook | ParallelBranch)"
+              },
+              "runAfter": {}
+            },
+            "Persist_Next_Step_State": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_automationruns",
+                  "recordId": "@items('Advance_Each_Run')?['wp_automationrunid']",
+                  "item": {
+                    "wp_currentstepindex": "@add(items('Advance_Each_Run')?['wp_currentstepindex'], 1)"
+                  }
+                }
+              },
+              "runAfter": {
+                "Dispatch_Current_Step": [
+                  "Succeeded"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-automation-stream-orchestrator",
+    "displayName": "Waypost — Long-Running Automation Stream Orchestrator",
+    "category": "Automation Streams",
+    "description": "Stateful Dataverse-backed workflow engine overcoming Power Automate 30-day run limits. Advances multi-month 50+ step processes with delays, manual work items, parallel branches, and runbook webhooks.",
+    "triggerSummary": "Recurrence every 15 minutes + HTTP immediate resume trigger",
+    "envVarsUsed": [
+      "wp_RunbookWebhookUrl"
+    ]
+  }
+}

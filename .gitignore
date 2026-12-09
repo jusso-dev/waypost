@@ -1,0 +1,14 @@
+node_modules/
+dist/
+web/dist/
+web/public/downloads/
+pcf-controls/*/out/
+pcf-controls/*/node_modules/
+outlook-addin/dist/
+outlook-addin/node_modules/
+.env
+.env.*
+*.local
+.DS_Store
+*.log
+coverage/

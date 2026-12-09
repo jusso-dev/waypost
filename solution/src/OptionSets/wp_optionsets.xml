@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="utf-8"?>
+<optionsets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <optionset Name="wp_tickettype" localizedName="Ticket Type">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Ticket Type" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10000">
+        <labels>
+          <label description="Incident" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10001">
+        <labels>
+          <label description="Service Request" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10002">
+        <labels>
+          <label description="Question" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10003">
+        <labels>
+          <label description="Security Event" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_priority" localizedName="Priority">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Priority" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10100">
+        <labels>
+          <label description="P1 - Critical" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10101">
+        <labels>
+          <label description="P2 - High" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10102">
+        <labels>
+          <label description="P3 - Medium" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10103">
+        <labels>
+          <label description="P4 - Low" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_impact" localizedName="Impact">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Impact" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10200">
+        <labels>
+          <label description="Enterprise-Wide" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10201">
+        <labels>
+          <label description="Department / Site" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10202">
+        <labels>
+          <label description="Team / Group" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10203">
+        <labels>
+          <label description="Single User" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_urgency" localizedName="Urgency">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Urgency" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10300">
+        <labels>
+          <label description="Critical" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10301">
+        <labels>
+          <label description="High" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10302">
+        <labels>
+          <label description="Normal" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10303">
+        <labels>
+          <label description="Low" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_channel" localizedName="Intake Channel">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Intake Channel" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10400">
+        <labels>
+          <label description="Power Pages Portal" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10401">
+        <labels>
+          <label description="Email" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10402">
+        <labels>
+          <label description="Outlook Add-in" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10403">
+        <labels>
+          <label description="Microsoft Teams" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10404">
+        <labels>
+          <label description="Copilot Agent" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10405">
+        <labels>
+          <label description="Phone" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10406">
+        <labels>
+          <label description="Walk-up" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10407">
+        <labels>
+          <label description="Event Gateway" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10408">
+        <labels>
+          <label description="Recurring Schedule" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_ticketstatus" localizedName="Ticket Stage">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Ticket Stage" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10500">
+        <labels>
+          <label description="New" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10501">
+        <labels>
+          <label description="Triaged" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10502">
+        <labels>
+          <label description="In Progress" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10503">
+        <labels>
+          <label description="Awaiting Customer" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10504">
+        <labels>
+          <label description="Awaiting Approval" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10505">
+        <labels>
+          <label description="Awaiting Third Party" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10506">
+        <labels>
+          <label description="Resolved" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10507">
+        <labels>
+          <label description="Closed" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_changetype" localizedName="Change Type">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Change Type" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10600">
+        <labels>
+          <label description="Standard" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10601">
+        <labels>
+          <label description="Normal" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10602">
+        <labels>
+          <label description="Emergency" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_changestage" localizedName="Change Stage">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Change Stage" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10700">
+        <labels>
+          <label description="Draft" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10701">
+        <labels>
+          <label description="Impact Assessment" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10702">
+        <labels>
+          <label description="CAB Authorization" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10703">
+        <labels>
+          <label description="Scheduled" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10704">
+        <labels>
+          <label description="Implementing" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10705">
+        <labels>
+          <label description="Post-Implementation Review" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10706">
+        <labels>
+          <label description="Closed" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10707">
+        <labels>
+          <label description="Cancelled" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_servicetype" localizedName="Service Type">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Service Type" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10800">
+        <labels>
+          <label description="Business Service" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10801">
+        <labels>
+          <label description="Technical Service" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10802">
+        <labels>
+          <label description="Managed Service" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_servicehealth" localizedName="Service Health">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Service Health" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="10900">
+        <labels>
+          <label description="Operational" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10901">
+        <labels>
+          <label description="Degraded Performance" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10902">
+        <labels>
+          <label description="Partial Outage" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10903">
+        <labels>
+          <label description="Major Outage" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="10904">
+        <labels>
+          <label description="Planned Maintenance" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_ciclass" localizedName="CI Class">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="CI Class" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11000">
+        <labels>
+          <label description="Server" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11001">
+        <labels>
+          <label description="Endpoint / Workstation" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11002">
+        <labels>
+          <label description="Cloud Resource" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11003">
+        <labels>
+          <label description="Application" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11004">
+        <labels>
+          <label description="Database" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11005">
+        <labels>
+          <label description="Network Device" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11006">
+        <labels>
+          <label description="Identity / Directory" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11007">
+        <labels>
+          <label description="Software Licence" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_cirelationshiptype" localizedName="CI Relationship Type">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="CI Relationship Type" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11100">
+        <labels>
+          <label description="Depends On" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11101">
+        <labels>
+          <label description="Hosts" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11102">
+        <labels>
+          <label description="Runs On" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11103">
+        <labels>
+          <label description="Backed By" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11104">
+        <labels>
+          <label description="Connects To" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11105">
+        <labels>
+          <label description="Managed By" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_approvalmode" localizedName="Approval Mode">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Approval Mode" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11200">
+        <labels>
+          <label description="Serial" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11201">
+        <labels>
+          <label description="Parallel" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11202">
+        <labels>
+          <label description="Pre-Conditional" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_approvalrule" localizedName="Approval Completion Rule">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Approval Completion Rule" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11300">
+        <labels>
+          <label description="First to Respond" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11301">
+        <labels>
+          <label description="Everyone Must Approve" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11302">
+        <labels>
+          <label description="Majority" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_approvaldecision" localizedName="Approval Decision">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Approval Decision" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11400">
+        <labels>
+          <label description="Pending" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11401">
+        <labels>
+          <label description="Approved" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11402">
+        <labels>
+          <label description="Rejected" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11403">
+        <labels>
+          <label description="Delegated" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11404">
+        <labels>
+          <label description="Timed Out" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_kbaudience" localizedName="Knowledge Audience">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Knowledge Audience" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11500">
+        <labels>
+          <label description="Internal Agents Only" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11501">
+        <labels>
+          <label description="Authenticated Portal Users" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11502">
+        <labels>
+          <label description="Public" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_kbstatus" localizedName="Knowledge Status">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Knowledge Status" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11600">
+        <labels>
+          <label description="AI Draft" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11601">
+        <labels>
+          <label description="In Review" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11602">
+        <labels>
+          <label description="Published" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11603">
+        <labels>
+          <label description="Needs Refresh" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11604">
+        <labels>
+          <label description="Archived" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_worktype" localizedName="Time Work Type">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Time Work Type" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11700">
+        <labels>
+          <label description="Incident Triage" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11701">
+        <labels>
+          <label description="Diagnostics" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11702">
+        <labels>
+          <label description="Change Implementation" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11703">
+        <labels>
+          <label description="Consultation" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11704">
+        <labels>
+          <label description="On-Site Support" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11705">
+        <labels>
+          <label description="After-Hours Emergency" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_recurrence" localizedName="Recurrence Cadence">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Recurrence Cadence" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11800">
+        <labels>
+          <label description="Daily" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11801">
+        <labels>
+          <label description="Weekly" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11802">
+        <labels>
+          <label description="Fortnightly" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11803">
+        <labels>
+          <label description="Monthly" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11804">
+        <labels>
+          <label description="Quarterly" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11805">
+        <labels>
+          <label description="Annual" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_sentiment" localizedName="Customer Sentiment">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Customer Sentiment" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="11900">
+        <labels>
+          <label description="Positive" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11901">
+        <labels>
+          <label description="Neutral" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11902">
+        <labels>
+          <label description="Slightly Negative" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="11903">
+        <labels>
+          <label description="Negative / Escalation Risk" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_slastatus" localizedName="SLA KPI Status">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="SLA KPI Status" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="12000">
+        <labels>
+          <label description="In Progress" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12001">
+        <labels>
+          <label description="Nearing Non-Compliance" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12002">
+        <labels>
+          <label description="Succeeded" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12003">
+        <labels>
+          <label description="Non-Compliant" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12004">
+        <labels>
+          <label description="Paused" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_severity" localizedName="Event Severity">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Event Severity" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="12100">
+        <labels>
+          <label description="Critical" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12101">
+        <labels>
+          <label description="Error" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12102">
+        <labels>
+          <label description="Warning" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12103">
+        <labels>
+          <label description="Informational" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+</optionsets>

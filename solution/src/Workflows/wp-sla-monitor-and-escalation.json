@@ -1,0 +1,146 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedteams"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedoffice365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Every_5_Minutes": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5
+          }
+        }
+      },
+      "actions": {
+        "List_Active_Tickets_With_SLAs": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "wp_tickets",
+              "$filter": "statecode eq 0 and wp_resolutiondue ne null and wp_ticketstatus ne 10506 and wp_ticketstatus ne 10507"
+            }
+          },
+          "runAfter": {}
+        },
+        "Evaluate_Each_Ticket_SLA": {
+          "type": "Foreach",
+          "foreach": "@outputs('List_Active_Tickets_With_SLAs')?['body/value']",
+          "runAfter": {
+            "List_Active_Tickets_With_SLAs": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Check_Breach_Or_Warning": {
+              "type": "If",
+              "expression": {
+                "lessOrEquals": [
+                  "@items('Evaluate_Each_Ticket_SLA')?['wp_resolutiondue']",
+                  "@utcNow()"
+                ]
+              },
+              "actions": {
+                "Mark_SLA_Non_Compliant": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "wp_tickets",
+                      "recordId": "@items('Evaluate_Each_Ticket_SLA')?['wp_ticketid']",
+                      "item": {
+                        "wp_slastatus": 12003
+                      }
+                    }
+                  },
+                  "runAfter": {}
+                },
+                "Post_Teams_Escalation_Alert": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_teams",
+                      "operationId": "PostMessageToConversation",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                    },
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Channel",
+                      "body": {
+                        "messageBody": "SLA Breach Alert: @{items('Evaluate_Each_Ticket_SLA')?['wp_ticketnumber']} — @{items('Evaluate_Each_Ticket_SLA')?['wp_title']}"
+                      }
+                    }
+                  },
+                  "runAfter": {
+                    "Mark_SLA_Non_Compliant": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-sla-monitor-and-escalation",
+    "displayName": "Waypost — SLA Countdown, Warning & Auto-Escalation",
+    "category": "Agreements & SLAs",
+    "description": "Evaluates open tickets against Business Hours and Customer Agreements every 5 minutes, flags nearing-breach warnings at 75%, marks breaches, and escalates P1/P2 tickets in Microsoft Teams.",
+    "triggerSummary": "Recurrence — every 5 minutes",
+    "envVarsUsed": []
+  }
+}

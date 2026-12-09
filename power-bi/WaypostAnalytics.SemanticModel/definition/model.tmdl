@@ -1,0 +1,54 @@
+model Model
+  culture: en-AU
+  defaultPowerBIDataSourceVersion: powerBI_V3
+  sourceQueryCulture: en-AU
+  annotation PBI_QueryOrder = ["Tickets", "ChangeRequests", "Problems", "Services", "Agreements", "TimeEntries", "SurveyResponses"]
+
+expression DataverseOrgUrl = "https://<your-org>.crm6.dynamics.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+table WaypostMeasures
+  measure 'Open Tickets' =
+      CALCULATE(
+        COUNTROWS(Tickets),
+        NOT(Tickets[wp_ticketstatus] IN {"Resolved", "Closed"})
+      )
+    formatString: #,0
+
+  measure 'SLA Compliance %' =
+      VAR Evaluated = CALCULATE(COUNTROWS(Tickets), NOT(ISBLANK(Tickets[wp_slastatus])))
+      VAR Succeeded = CALCULATE(COUNTROWS(Tickets), Tickets[wp_slastatus] IN {"Succeeded", "In Progress"})
+      RETURN DIVIDE(Succeeded, Evaluated, 1)
+    formatString: 0.0%
+
+  measure 'Mean Time To Resolve (Hours)' =
+      AVERAGEX(
+        FILTER(Tickets, NOT(ISBLANK(Tickets[wp_resolvedon]))),
+        DATEDIFF(Tickets[createdon], Tickets[wp_resolvedon], MINUTE) / 60.0
+      )
+    formatString: 0.0
+
+  measure 'Change Success Rate %' =
+      VAR ClosedChanges = CALCULATE(COUNTROWS(ChangeRequests), ChangeRequests[wp_changestage] = "Closed")
+      VAR Succeeded = CALCULATE(COUNTROWS(ChangeRequests), ChangeRequests[wp_changestage] = "Closed", ChangeRequests[wp_outcomesuccess] = TRUE())
+      RETURN DIVIDE(Succeeded, ClosedChanges, 1)
+    formatString: 0.0%
+
+  measure 'Knowledge Deflection Rate %' =
+      DIVIDE(
+        CALCULATE(COUNTROWS(Tickets), Tickets[wp_deflectedbykb] = TRUE()),
+        COUNTROWS(Tickets),
+        0
+      )
+    formatString: 0.0%
+
+  measure 'Average Service Availability %' =
+      AVERAGE(Services[wp_availabilitypct]) / 100.0
+    formatString: 0.00%
+
+  measure 'Entitlement Burn %' =
+      DIVIDE(SUM(Agreements[wp_consumedhours]), SUM(Agreements[wp_entitledhours]), 0)
+    formatString: 0.0%
+
+  measure 'Average CSAT' =
+      AVERAGE(SurveyResponses[wp_rating])
+    formatString: 0.00

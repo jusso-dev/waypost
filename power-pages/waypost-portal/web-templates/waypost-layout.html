@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page.title | default: "Waypost Self-Service Portal" }}</title>
+  <link rel="stylesheet" href="/waypost-portal.css" />
+</head>
+<body>
+  <header class="wp-header">
+    <div class="wp-container wp-nav">
+      <a class="wp-brand" href="/">Waypost Support</a>
+      <nav aria-label="Portal Navigation">
+        <a href="/knowledge">Knowledge</a>
+        <a href="/submit">Raise Ticket</a>
+        <a href="/tickets">My Tickets</a>
+        <a href="/approvals">Approvals</a>
+        <a href="/status">Service Health</a>
+      </nav>
+      <div class="wp-user">
+        {% if user %}
+          <span>{{ user.fullname }}</span>
+        {% else %}
+          <a class="wp-btn" href="/SignIn">Sign In</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="wp-container wp-main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="wp-footer">
+    <div class="wp-container">
+      Powered by Waypost Open Source ITSM on Microsoft Dataverse &amp; Power Pages.
+    </div>
+  </footer>
+  <script src="/waypost-portal.js" defer></script>
+</body>
+</html>

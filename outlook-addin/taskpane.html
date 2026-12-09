@@ -2,45 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Waypost Outlook Intake</title>
   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 16px; background: #0f172a; color: #f8fafc; }
-    label { display: block; margin-top: 12px; font-size: 13px; }
-    input, select, textarea { width: 100%; margin-top: 4px; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; }
-    button { margin-top: 16px; width: 100%; padding: 10px; border: 0; border-radius: 6px; background: #38bdf8; color: #082f49; font-weight: 700; cursor: pointer; }
+    /* Hallmark · genre: modern-minimal · theme: Cobalt · design-system: design.md */
+    :root {
+      --color-paper: oklch(98.5% 0.004 250);
+      --color-ink: oklch(20.0% 0.022 258);
+      --color-ink-2: oklch(32.0% 0.019 257);
+      --color-rule-2: oklch(76.0% 0.016 255);
+      --color-accent: oklch(50.0% 0.210 256);
+      --color-accent-ink: oklch(98.5% 0.004 250);
+      --color-focus: oklch(48.0% 0.220 256);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; font-family: "Geist", ui-sans-serif, sans-serif; background: var(--color-paper); color: var(--color-ink-2); }
+    main { padding: 16px; }
+    h1 { font-family: "Space Grotesk", ui-sans-serif, sans-serif; font-size: 1.15rem; color: var(--color-ink); margin: 0 0 12px; }
+    label { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--color-ink); }
+    input, select, textarea {
+      width: 100%; min-height: 40px; margin-top: 4px; padding: 8px 10px;
+      border-radius: 6px; border: 1px solid var(--color-rule-2); background: var(--color-paper); color: var(--color-ink);
+      outline: 2px solid transparent; outline-offset: 1px;
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-focus); border-color: var(--color-ink-2); }
+    button {
+      margin-top: 16px; width: 100%; min-height: 44px; padding: 0 14px;
+      border: 1px solid var(--color-accent); border-radius: 6px;
+      background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <h2>Create Waypost Ticket</h2>
-  <form id="addin-form">
-    <label>Flow Intake Endpoint URL
-      <input id="endpoint" type="url" placeholder="https://prod-xx.australiaeast.logic.azure.com/..." required />
-    </label>
-    <label>Type
-      <select id="ticketType">
-        <option value="incident">Incident</option>
-        <option value="request">Service Request</option>
-      </select>
-    </label>
-    <label>Priority
-      <select id="priority">
-        <option value="P3">P3 - Medium</option>
-        <option value="P2">P2 - High</option>
-        <option value="P1">P1 - Critical</option>
-        <option value="P4">P4 - Low</option>
-      </select>
-    </label>
-    <label>Subject
-      <input id="title" type="text" required />
-    </label>
-    <label>Details
-      <textarea id="description" rows="6" required></textarea>
-    </label>
-    <button type="submit">Log in Dataverse</button>
-    <p id="status"></p>
-  </form>
+  <main>
+    <h1>Create Waypost Ticket</h1>
+    <form id="addin-form">
+      <label>Flow Intake Endpoint URL
+        <input id="endpoint" type="url" placeholder="https://prod-xx.australiaeast.logic.azure.com/…" required />
+      </label>
+      <label>Type
+        <select id="ticketType">
+          <option value="incident">Incident</option>
+          <option value="request">Service Request</option>
+        </select>
+      </label>
+      <label>Priority
+        <select id="priority">
+          <option value="P3">P3 — Medium</option>
+          <option value="P2">P2 — High</option>
+          <option value="P1">P1 — Critical</option>
+          <option value="P4">P4 — Low</option>
+        </select>
+      </label>
+      <label>Subject
+        <input id="title" type="text" required />
+      </label>
+      <label>Details
+        <textarea id="description" rows="6" required></textarea>
+      </label>
+      <button type="submit">Log in Dataverse</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
   <script>
     Office.onReady(() => {
       const item = Office.context.mailbox && Office.context.mailbox.item;
@@ -57,7 +81,7 @@
     document.getElementById('addin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = document.getElementById('status');
-      status.textContent = 'Submitting to Power Automate...';
+      status.textContent = 'Submitting to Power Automate…';
       try {
         const res = await fetch(document.getElementById('endpoint').value, {
           method: 'POST',
@@ -73,7 +97,7 @@
         const data = await res.json();
         status.textContent = `Logged ${data.ticketNumber || 'Ticket'} successfully.`;
       } catch (err) {
-        status.textContent = `Error: ${err.message}`;
+        status.textContent = `Could not submit: ${err.message}`;
       }
     });
   </script>

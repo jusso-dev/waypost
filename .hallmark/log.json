@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-12-09",
+    "scope": "app",
+    "genre": "modern-minimal",
+    "macrostructure": "Workbench",
+    "theme": "Cobalt",
+    "nav": "N13",
+    "footer": "Ft2",
+    "enrichment": "none",
+    "brief": "Waypost · Open-source ITSM workbench & Power Pages portal on Dynamics 365 and Dataverse"
+  }
+]

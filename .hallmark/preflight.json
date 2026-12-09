@@ -1,0 +1,8 @@
+{
+  "scannedAt": "2026-12-09",
+  "framework": "React 18 + Vite 6 + TypeScript",
+  "fontStack": "Upgraded from un-loaded Inter fallback to Space Grotesk + Geist + JetBrains Mono via Google Fonts",
+  "palette": "Migrated from inline dark hex to locked OKLCH Cobalt tokens in tokens.css and design.md",
+  "motion": "motion-cut (zero third-party motion libraries; pure CSS --ease-out + 3 purposeful primitives)",
+  "spacing": "4-point named CSS custom property scale"
+}

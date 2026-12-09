@@ -7,8 +7,8 @@ import {
   Clock,
   GitBranch,
   MessageSquare,
-  Play,
   Pause,
+  Play,
   Plus,
   Search,
   Server,
@@ -29,6 +29,8 @@ import {
 
 interface Props {
   tickets: Ticket[];
+  selectedTicketId: string;
+  onSelectTicketId: (id: string) => void;
   services: ServiceItem[];
   cis: ConfigurationItem[];
   problems: ProblemRecord[];
@@ -53,6 +55,8 @@ type PaneId = 'brief' | 'stopwatch' | 'conversation' | 'contacts' | 'guidance' |
 
 export const AgentWorkspace: React.FC<Props> = ({
   tickets,
+  selectedTicketId,
+  onSelectTicketId,
   services,
   cis,
   problems,
@@ -72,16 +76,15 @@ export const AgentWorkspace: React.FC<Props> = ({
   onDecideApproval,
 }) => {
   const [subView, setSubView] = useState<SubView>('tickets');
-  const [selectedTicketId, setSelectedTicketId] = useState<string>(tickets[0]?.id ?? '');
   const [activePane, setActivePane] = useState<PaneId>('brief');
   const [buFilter, setBuFilter] = useState<string>('ALL');
   const [replyDraft, setReplyDraft] = useState('');
   const [kbQuery, setKbQuery] = useState('');
   const [selectedCiId, setSelectedCiId] = useState<string>(cis[0]?.id ?? '');
-
-  // Live Stopwatch state
   const [swRunning, setSwRunning] = useState(false);
   const [swSeconds, setSwSeconds] = useState(145);
+  const [timeLoggedHint, setTimeLoggedHint] = useState<string | null>(null);
+  const [kcsDraftedFor, setKcsDraftedFor] = useState<string | null>(null);
 
   useEffect(() => {
     if (!swRunning) return;
@@ -111,56 +114,92 @@ export const AgentWorkspace: React.FC<Props> = ({
       a.summary.toLowerCase().includes(kbQuery.toLowerCase())
   );
 
-  const priorityBadge = (p: Ticket['priority']) =>
-    `badge ${p === 'P1' ? 'badge-p1' : p === 'P2' ? 'badge-p2' : p === 'P3' ? 'badge-p3' : 'badge-p4'}`;
+  const priorityTag = (p: Ticket['priority']) =>
+    `tag ${p === 'P1' ? 'tag--danger' : p === 'P2' ? 'tag--warn' : p === 'P3' ? 'tag--accent' : ''}`;
+
+  const pendingApprovalsCount = approvals.filter((a) => a.decision === 'Pending').length;
 
   return (
     <div>
-      <div className="subnav">
-        <div className="subnav-group">
-          <button className={`btn ${subView === 'tickets' ? 'btn-primary' : ''}`} onClick={() => setSubView('tickets')}>
-            <Activity size={14} /> Tickets &amp; Incidents ({tickets.length})
+      <div className="toolbar">
+        <div className="toolbar__group" role="tablist" aria-label="Agent workspace views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subView === 'tickets'}
+            className={`btn btn--sm ${subView === 'tickets' ? 'btn--primary' : ''}`}
+            onClick={() => setSubView('tickets')}
+          >
+            <Activity size={13} aria-hidden="true" /> Tickets ({tickets.length})
           </button>
-          <button className={`btn ${subView === 'changes' ? 'btn-primary' : ''}`} onClick={() => setSubView('changes')}>
-            <GitBranch size={14} /> Change Kanban ({changes.length})
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subView === 'changes'}
+            className={`btn btn--sm ${subView === 'changes' ? 'btn--primary' : ''}`}
+            onClick={() => setSubView('changes')}
+          >
+            <GitBranch size={13} aria-hidden="true" /> Changes ({changes.length})
           </button>
-          <button className={`btn ${subView === 'problems' ? 'btn-primary' : ''}`} onClick={() => setSubView('problems')}>
-            <AlertTriangle size={14} /> Problems &amp; KEDB ({problems.length})
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subView === 'problems'}
+            className={`btn btn--sm ${subView === 'problems' ? 'btn--primary' : ''}`}
+            onClick={() => setSubView('problems')}
+          >
+            <AlertTriangle size={13} aria-hidden="true" /> Problems ({problems.length})
           </button>
-          <button className={`btn ${subView === 'cmdb' ? 'btn-primary' : ''}`} onClick={() => setSubView('cmdb')}>
-            <Server size={14} /> CMDB &amp; Service Map ({cis.length})
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subView === 'cmdb'}
+            className={`btn btn--sm ${subView === 'cmdb' ? 'btn--primary' : ''}`}
+            onClick={() => setSubView('cmdb')}
+          >
+            <Server size={13} aria-hidden="true" /> CMDB ({cis.length})
           </button>
-          <button className={`btn ${subView === 'approvals' ? 'btn-primary' : ''}`} onClick={() => setSubView('approvals')}>
-            <CheckCircle2 size={14} /> Master Approvals ({approvals.filter((a) => a.decision === 'Pending').length})
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subView === 'approvals'}
+            className={`btn btn--sm ${subView === 'approvals' ? 'btn--primary' : ''}`}
+            onClick={() => setSubView('approvals')}
+          >
+            <CheckCircle2 size={13} aria-hidden="true" /> Approvals ({pendingApprovalsCount})
           </button>
         </div>
 
-        <div className="subnav-group">
+        <div className="toolbar__group">
+          <label htmlFor="bu-filter" className="sr-only">Filter by Business Unit</label>
           <select
+            id="bu-filter"
             className="select"
-            style={{ width: 'auto' }}
+            style={{ width: 'auto', minHeight: 34, paddingBlock: 4 }}
             value={buFilter}
             onChange={(e) => setBuFilter(e.target.value)}
-            aria-label="Filter by Business Unit"
           >
-            <option value="ALL">All Business Units (MSP View)</option>
+            <option value="ALL">All Business Units</option>
             <option value="Northside Health (BU-01)">Northside Health (BU-01)</option>
             <option value="Harbour Logistics (BU-02)">Harbour Logistics (BU-02)</option>
           </select>
-          <button className="btn" onClick={onSimulateEvent}>
-            <Plus size={14} /> Simulate Monitoring Event
+          <button type="button" className="btn btn--sm" onClick={onSimulateEvent}>
+            <Plus size={13} aria-hidden="true" /> Simulate Alert
           </button>
         </div>
       </div>
 
       {subView === 'tickets' && (
-        <div className="split-workspace">
-          <div className="card">
-            <div className="card-header">
+        <div className="split-pane">
+          <section className="surface" aria-label="Active tickets queue">
+            <div className="surface__head">
               <div>
-                <h2 className="card-title">Dynamics 365 Active Tickets Queue</h2>
-                <span className="muted">Dataverse table: <span className="mono">wp_ticket</span> · Business Unit isolated</span>
+                <h3 className="surface__title">Active Tickets Queue</h3>
+                <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>
+                  Dataverse <span className="mono">wp_ticket</span> · Sample sandbox dataset
+                </span>
               </div>
+              <span className="tag mono">{filteredTickets.length} rows</span>
             </div>
             <div className="table-wrap">
               <table>
@@ -170,39 +209,40 @@ export const AgentWorkspace: React.FC<Props> = ({
                     <th>Summary</th>
                     <th>Priority</th>
                     <th>Stage</th>
-                    <th>SLA Clock</th>
+                    <th>SLA</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredTickets.map((t) => (
                     <tr
                       key={t.id}
-                      className={`clickable ${selectedTicket?.id === t.id ? 'selected-row' : ''}`}
-                      onClick={() => setSelectedTicketId(t.id)}
+                      className={`is-clickable ${selectedTicket?.id === t.id ? 'is-selected' : ''}`}
+                      onClick={() => onSelectTicketId(t.id)}
                     >
                       <td className="mono">
                         <strong>{t.number}</strong>
                         <div className="muted" style={{ fontSize: 11 }}>{t.channel}</div>
                       </td>
                       <td>
-                        <div style={{ fontWeight: 500 }}>{t.title}</div>
+                        <div style={{ fontWeight: 500, color: 'var(--color-ink)' }}>{t.title}</div>
                         <div className="muted" style={{ fontSize: 12 }}>
                           {t.businessUnit} · {t.caller}
                         </div>
                       </td>
-                      <td><span className={priorityBadge(t.priority)}>{t.priority}</span></td>
-                      <td><span className="badge badge-purple">{t.stage}</span></td>
+                      <td><span className={priorityTag(t.priority)}>{t.priority}</span></td>
+                      <td><span className="tag">{t.stage}</span></td>
                       <td>
                         <span
-                          className={`badge ${
+                          className={`tag ${
                             t.slaStatus === 'Nearing Breach'
-                              ? 'badge-warn'
+                              ? 'tag--warn'
                               : t.slaStatus === 'Breached'
-                              ? 'badge-bad'
-                              : 'badge-ok'
+                              ? 'tag--danger'
+                              : 'tag--ok'
                           }`}
                         >
-                          <Clock size={11} /> {t.stage === 'Resolved' ? 'Met' : `${t.slaRemainingMins}m left`}
+                          <Clock size={11} aria-hidden="true" />
+                          {t.stage === 'Resolved' ? 'Met' : `${t.slaRemainingMins}m`}
                         </span>
                       </td>
                     </tr>
@@ -210,42 +250,47 @@ export const AgentWorkspace: React.FC<Props> = ({
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
           {selectedTicket && (
-            <div className="card">
-              <div className="card-header">
-                <div>
-                  <div className="mono" style={{ color: 'var(--accent)', fontSize: 12 }}>
-                    {selectedTicket.number} · {selectedTicket.type} · PCF Productivity Pane
+            <aside className="surface" aria-label="Ticket productivity side pane">
+              <div className="surface__head">
+                <div style={{ minWidth: 0 }}>
+                  <div className="mono muted" style={{ fontSize: 11 }}>
+                    {selectedTicket.number} · {selectedTicket.type} · PCF Side Pane
                   </div>
-                  <h3 className="card-title" style={{ marginTop: 2 }}>{selectedTicket.title}</h3>
+                  <h3 className="surface__title" style={{ marginTop: 2 }}>{selectedTicket.title}</h3>
                 </div>
                 {selectedTicket.stage !== 'Resolved' && (
-                  <button className="btn btn-primary btn-sm" onClick={() => onResolveTicket(selectedTicket.id)}>
-                    <CheckCircle2 size={13} /> Resolve
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    onClick={() => onResolveTicket(selectedTicket.id)}
+                  >
+                    <CheckCircle2 size={13} aria-hidden="true" /> Resolve
                   </button>
                 )}
               </div>
 
-              <div className="pane-tabs" role="tablist">
+              <div className="pane-bar" role="tablist" aria-label="Productivity side panes">
                 {(
                   [
-                    ['brief', '1. Brief'],
-                    ['stopwatch', '2. Stopwatch'],
-                    ['conversation', '3. Conversation'],
-                    ['contacts', '4. Entitlement'],
-                    ['guidance', '5. Research'],
-                    ['answers', '6. Answers'],
-                    ['services', '7. Services/CIs'],
-                    ['events', '8. Events'],
+                    ['brief', 'Brief'],
+                    ['stopwatch', 'Stopwatch'],
+                    ['conversation', 'Thread'],
+                    ['contacts', 'Entitlement'],
+                    ['guidance', 'Research'],
+                    ['answers', 'Answers'],
+                    ['services', 'Services'],
+                    ['events', 'Events'],
                   ] as [PaneId, string][]
                 ).map(([id, label]) => (
                   <button
                     key={id}
+                    type="button"
                     role="tab"
                     aria-selected={activePane === id}
-                    className={`pane-tab ${activePane === id ? 'active' : ''}`}
+                    className={`pane-btn ${activePane === id ? 'is-active' : ''}`}
                     onClick={() => setActivePane(id)}
                   >
                     {label}
@@ -254,115 +299,133 @@ export const AgentWorkspace: React.FC<Props> = ({
               </div>
 
               {activePane === 'brief' && (
-                <div>
-                  <div style={{ display: 'flex', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
-                    <span className={priorityBadge(selectedTicket.priority)}>{selectedTicket.priority}</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' }}>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <span className={priorityTag(selectedTicket.priority)}>{selectedTicket.priority}</span>
                     <span
-                      className={`badge ${
+                      className={`tag ${
                         selectedTicket.sentiment.includes('Negative')
-                          ? 'badge-bad'
+                          ? 'tag--danger'
                           : selectedTicket.sentiment === 'Positive'
-                          ? 'badge-ok'
-                          : 'badge-p3'
+                          ? 'tag--ok'
+                          : ''
                       }`}
                     >
                       Sentiment: {selectedTicket.sentiment}
                     </span>
                   </div>
-                  <p style={{ marginTop: 0 }}>{selectedTicket.aiSummary}</p>
-                  <p className="muted" style={{ fontSize: 13 }}>{selectedTicket.description}</p>
-                  <button
-                    className="btn btn-sm"
-                    onClick={() => onGenerateKcsDraft(selectedTicket)}
-                  >
-                    <Sparkles size={13} /> Generate KCS Knowledge Draft (Human Review Required)
-                  </button>
+                  <p style={{ color: 'var(--color-ink)' }}>{selectedTicket.aiSummary}</p>
+                  <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>{selectedTicket.description}</p>
+                  <div style={{ marginTop: 4 }}>
+                    <button
+                      type="button"
+                      className="btn btn--sm"
+                      onClick={() => {
+                        onGenerateKcsDraft(selectedTicket);
+                        setKcsDraftedFor(selectedTicket.number);
+                      }}
+                    >
+                      <Sparkles size={13} aria-hidden="true" />
+                      {kcsDraftedFor === selectedTicket.number ? 'Drafted in Research ✓' : 'Draft KCS Article'}
+                    </button>
+                  </div>
                 </div>
               )}
 
               {activePane === 'stopwatch' && (
-                <div>
-                  <p className="muted" style={{ marginTop: 0 }}>
-                    Capture billable or non-billable time directly into <span className="mono">wp_timeentry</span> and burn approved hours against the customer agreement.
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
+                  <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>
+                    Logs directly to <span className="mono">wp_timeentry</span> and deducts approved billable hours from the customer agreement.
                   </p>
-                  <div className="mono" style={{ fontSize: 32, fontWeight: 700, margin: '10px 0' }}>
+                  <div className="mono" style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'var(--color-ink)' }}>
                     {String(Math.floor(swSeconds / 60)).padStart(2, '0')}:
                     {String(swSeconds % 60).padStart(2, '0')}
                   </div>
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <button className="btn" onClick={() => setSwRunning((r) => !r)}>
-                      {swRunning ? <Pause size={14} /> : <Play size={14} />}
-                      {swRunning ? 'Pause' : 'Start'} Stopwatch
+                  <div className="toolbar__group">
+                    <button type="button" className="btn btn--sm" onClick={() => setSwRunning((r) => !r)}>
+                      {swRunning ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+                      {swRunning ? 'Pause' : 'Start'}
                     </button>
                     <button
-                      className="btn btn-primary"
+                      type="button"
+                      className="btn btn--primary btn--sm"
                       onClick={() => {
                         const mins = Math.max(15, Math.ceil(swSeconds / 60) * 5);
                         onLogBillableTime(selectedTicket.businessUnit, mins, selectedTicket.number);
                         setSwRunning(false);
                         setSwSeconds(0);
+                        setTimeLoggedHint(`Logged ${mins}m (${(mins / 60).toFixed(2)}h deducted from entitlement).`);
                       }}
                     >
-                      Approve &amp; Deduct Billable Time
+                      Log &amp; Deduct Time
                     </button>
                   </div>
+                  {timeLoggedHint && (
+                    <div className="mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--color-ok)' }} aria-live="polite">
+                      {timeLoggedHint}
+                    </div>
+                  )}
                 </div>
               )}
 
               {activePane === 'conversation' && (
-                <div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
+                  <div className="row-list">
                     {selectedTicket.conversation.map((m, idx) => (
-                      <div key={idx} className="kanban-card">
+                      <div key={idx} className="row-item">
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                          <strong>{m.author}</strong>
-                          <span className="muted">{m.channel} · {m.at}</span>
+                          <strong style={{ color: 'var(--color-ink)' }}>{m.author}</strong>
+                          <span className="mono muted">{m.channel} · {m.at}</span>
                         </div>
-                        <div style={{ marginTop: 4 }}>{m.text}</div>
+                        <p style={{ marginTop: 4, fontSize: 'var(--text-sm)' }}>{m.text}</p>
                       </div>
                     ))}
                   </div>
-                  <div style={{ display: 'flex', gap: 8 }}>
+                  <form
+                    style={{ display: 'flex', gap: 8 }}
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!replyDraft.trim()) return;
+                      onAddReply(selectedTicket.id, replyDraft.trim(), 'Teams Swarm / Portal');
+                      setReplyDraft('');
+                    }}
+                  >
+                    <label htmlFor="reply-input" className="sr-only">Reply to ticket</label>
                     <input
+                      id="reply-input"
                       className="input"
-                      placeholder="Reply to portal / email or post Teams swarm note..."
+                      placeholder="Reply to portal, email, or Teams swarm…"
                       value={replyDraft}
                       onChange={(e) => setReplyDraft(e.target.value)}
                     />
-                    <button
-                      className="btn btn-primary"
-                      onClick={() => {
-                        if (!replyDraft.trim()) return;
-                        onAddReply(selectedTicket.id, replyDraft.trim(), 'Teams Swarm / Portal');
-                        setReplyDraft('');
-                      }}
-                    >
-                      <MessageSquare size={14} /> Send
+                    <button type="submit" className="btn btn--primary">
+                      <MessageSquare size={14} aria-hidden="true" /> Send
                     </button>
-                  </div>
+                  </form>
                 </div>
               )}
 
               {activePane === 'contacts' && (
-                <div>
-                  <div className="kanban-card" style={{ marginBottom: 12 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <Users size={16} />
-                      <strong>{selectedTicket.caller}</strong>
+                <div className="row-list">
+                  <div className="row-item">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--color-ink)', fontWeight: 600 }}>
+                      <Users size={15} aria-hidden="true" /> {selectedTicket.caller}
                     </div>
-                    <div className="muted">{selectedTicket.callerEmail} · {selectedTicket.businessUnit}</div>
+                    <div className="mono muted" style={{ fontSize: 12, marginTop: 2 }}>
+                      {selectedTicket.callerEmail} · {selectedTicket.businessUnit}
+                    </div>
                   </div>
                   {ticketAgreement && (
-                    <div className="kanban-card">
+                    <div className="row-item">
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                        <strong>{ticketAgreement.customer} Agreement</strong>
+                        <strong style={{ color: 'var(--color-ink)' }}>{ticketAgreement.customer} Agreement</strong>
                         <span className="mono">
-                          {ticketAgreement.consumedHours.toFixed(1)} / {ticketAgreement.entitledHours} hrs
+                          {ticketAgreement.consumedHours.toFixed(1)} / {ticketAgreement.entitledHours} h
                         </span>
                       </div>
-                      <div className="progress-track">
+                      <div className="meter">
                         <div
-                          className="progress-fill"
+                          className="meter__fill"
                           style={{
                             width: `${Math.min(100, (ticketAgreement.consumedHours / ticketAgreement.entitledHours) * 100)}%`,
                           }}
@@ -377,26 +440,26 @@ export const AgentWorkspace: React.FC<Props> = ({
               )}
 
               {activePane === 'guidance' && (
-                <div>
-                  <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' }}>
+                  <div className="field">
+                    <label htmlFor="kb-research" className="sr-only">Search Knowledge Base</label>
                     <input
+                      id="kb-research"
                       className="input"
-                      placeholder="Research Center: search KCS articles & known errors..."
+                      type="search"
+                      placeholder="Search KCS articles and known errors…"
                       value={kbQuery}
                       onChange={(e) => setKbQuery(e.target.value)}
                     />
-                    <span className="btn"><Search size={14} /></span>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div className="row-list">
                     {matchingKb.map((a) => (
-                      <div key={a.id} className="kanban-card">
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span className="mono" style={{ color: 'var(--accent)', fontSize: 11 }}>{a.number}</span>
-                          <span className={`badge ${a.status === 'Published' ? 'badge-ok' : 'badge-warn'}`}>
-                            {a.status}
-                          </span>
+                      <div key={a.id} className="row-item">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                          <span className="mono" style={{ fontSize: 11, color: 'var(--color-accent)' }}>{a.number}</span>
+                          <span className={`tag ${a.status === 'Published' ? 'tag--ok' : 'tag--warn'}`}>{a.status}</span>
                         </div>
-                        <div style={{ fontWeight: 600, marginTop: 4 }}>{a.title}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--color-ink)', marginTop: 3 }}>{a.title}</div>
                         <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>{a.summary}</div>
                       </div>
                     ))}
@@ -405,14 +468,14 @@ export const AgentWorkspace: React.FC<Props> = ({
               )}
 
               {activePane === 'answers' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div className="row-list">
                   {Object.entries(selectedTicket.answers).length === 0 ? (
-                    <p className="muted">No conditional questionnaire answers recorded on this ticket.</p>
+                    <p className="muted">No conditional answers recorded on this ticket.</p>
                   ) : (
                     Object.entries(selectedTicket.answers).map(([k, v]) => (
-                      <div key={k} className="kanban-card" style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span className="muted">{k}</span>
-                        <strong>{v}</strong>
+                      <div key={k} className="row-item" style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                        <span className="mono muted" style={{ fontSize: 12 }}>{k}</span>
+                        <strong style={{ color: 'var(--color-ink)' }}>{v}</strong>
                       </div>
                     ))
                   )}
@@ -420,25 +483,25 @@ export const AgentWorkspace: React.FC<Props> = ({
               )}
 
               {activePane === 'services' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div className="row-list">
                   {ticketService && (
-                    <div className="kanban-card">
-                      <div className="muted" style={{ fontSize: 11 }}>IMPACTED BUSINESS / TECHNICAL SERVICE</div>
+                    <div className="row-item">
+                      <div className="mono muted" style={{ fontSize: 11 }}>IMPACTED SERVICE</div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-                        <strong>{ticketService.name}</strong>
-                        <span className={`badge ${ticketService.health === 'Operational' ? 'badge-ok' : 'badge-warn'}`}>
+                        <strong style={{ color: 'var(--color-ink)' }}>{ticketService.name}</strong>
+                        <span className={`tag ${ticketService.health === 'Operational' ? 'tag--ok' : 'tag--warn'}`}>
                           {ticketService.health}
                         </span>
                       </div>
-                      <div className="muted" style={{ fontSize: 12 }}>
-                        30-day availability: {ticketService.availabilityPct}% · Criticality Tier {ticketService.criticality}
+                      <div className="mono muted" style={{ fontSize: 12, marginTop: 2 }}>
+                        30d availability: {ticketService.availabilityPct}% · Tier {ticketService.criticality}
                       </div>
                     </div>
                   )}
                   {ticketCi && (
-                    <div className="kanban-card">
-                      <div className="muted" style={{ fontSize: 11 }}>PRIMARY CONFIGURATION ITEM (CMDB)</div>
-                      <div style={{ fontWeight: 600, marginTop: 4 }}>
+                    <div className="row-item">
+                      <div className="mono muted" style={{ fontSize: 11 }}>PRIMARY CONFIGURATION ITEM</div>
+                      <div style={{ fontWeight: 600, color: 'var(--color-ink)', marginTop: 4 }}>
                         {ticketCi.name} <span className="mono muted">({ticketCi.tag})</span>
                       </div>
                       <div className="muted" style={{ fontSize: 12 }}>
@@ -450,175 +513,184 @@ export const AgentWorkspace: React.FC<Props> = ({
               )}
 
               {activePane === 'events' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div className="row-list">
                   {ticketEvents.length === 0 ? (
                     <p className="muted">No monitoring alerts correlated to this ticket.</p>
                   ) : (
                     ticketEvents.map((ev) => (
-                      <div key={ev.id} className="kanban-card">
-                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span className={`badge ${ev.severity === 'Critical' ? 'badge-bad' : 'badge-warn'}`}>
+                      <div key={ev.id} className="row-item">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                          <span className={`tag ${ev.severity === 'Critical' ? 'tag--danger' : 'tag--warn'}`}>
                             {ev.severity}
                           </span>
-                          <span className="muted" style={{ fontSize: 11 }}>{ev.source} · {ev.at}</span>
+                          <span className="mono muted" style={{ fontSize: 11 }}>{ev.source} · {ev.at}</span>
                         </div>
-                        <div style={{ marginTop: 6, fontWeight: 500 }}>{ev.summary}</div>
+                        <div style={{ marginTop: 4, fontWeight: 500, color: 'var(--color-ink)' }}>{ev.summary}</div>
                       </div>
                     ))
                   )}
                 </div>
               )}
-            </div>
+            </aside>
           )}
         </div>
       )}
 
       {subView === 'changes' && (
-        <div>
-          <div className="kanban">
-            {(['Draft', 'Impact Assessment', 'CAB Authorization', 'Scheduled', 'Closed'] as ChangeRequest['stage'][]).map(
-              (stage) => (
-                <div key={stage} className="kanban-col">
-                  <div style={{ fontWeight: 600, fontSize: 13 }}>{stage}</div>
-                  {changes
-                    .filter((c) => c.stage === stage)
-                    .map((chg) => {
-                      const doneCount = chg.workPlan.filter((w) => w.done).length;
-                      return (
-                        <div key={chg.id} className="kanban-card">
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span className="mono" style={{ color: 'var(--accent)', fontSize: 12 }}>{chg.number}</span>
-                            <span className={`badge ${chg.type === 'Emergency' ? 'badge-bad' : chg.type === 'Normal' ? 'badge-warn' : 'badge-ok'}`}>
-                              {chg.type}
-                            </span>
-                          </div>
-                          <div style={{ fontWeight: 600, margin: '6px 0' }}>{chg.title}</div>
-                          <div className="muted" style={{ fontSize: 11, marginBottom: 8 }}>
-                            Risk Score: {chg.riskScore}/100 · {chg.plannedWindow}
-                          </div>
-                          <div style={{ fontSize: 12, marginBottom: 8 }}>
-                            <div className="muted" style={{ marginBottom: 4 }}>
-                              Work Plan Checklist ({doneCount}/{chg.workPlan.length})
-                            </div>
-                            {chg.workPlan.map((step, i) => (
-                              <label
-                                key={i}
-                                style={{ display: 'flex', gap: 6, alignItems: 'flex-start', marginBottom: 4, cursor: 'pointer' }}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={step.done}
-                                  onChange={() => onToggleWorkPlanStep(chg.id, i)}
-                                />
-                                <span style={{ textDecoration: step.done ? 'line-through' : 'none', opacity: step.done ? 0.6 : 1 }}>
-                                  {step.step}
-                                </span>
-                              </label>
-                            ))}
-                          </div>
-                          {chg.stage !== 'Closed' && (
-                            <button className="btn btn-sm btn-primary" onClick={() => onAdvanceChange(chg.id)}>
-                              Advance BPF Stage →
-                            </button>
-                          )}
+        <div className="kanban">
+          {(['Draft', 'Impact Assessment', 'CAB Authorization', 'Scheduled', 'Closed'] as ChangeRequest['stage'][]).map(
+            (stage) => (
+              <div key={stage} className="kanban__col">
+                <div className="kanban__head">{stage}</div>
+                {changes
+                  .filter((c) => c.stage === stage)
+                  .map((chg) => {
+                    const doneCount = chg.workPlan.filter((w) => w.done).length;
+                    return (
+                      <article key={chg.id} className="kanban__item">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                          <span className="mono" style={{ color: 'var(--color-accent)', fontSize: 12 }}>{chg.number}</span>
+                          <span className={`tag ${chg.type === 'Emergency' ? 'tag--danger' : chg.type === 'Normal' ? 'tag--warn' : 'tag--ok'}`}>
+                            {chg.type}
+                          </span>
                         </div>
-                      );
-                    })}
-                </div>
-              )
-            )}
-          </div>
+                        <div style={{ fontWeight: 600, color: 'var(--color-ink)', marginBlock: 6 }}>{chg.title}</div>
+                        <div className="mono muted" style={{ fontSize: 11, marginBottom: 8 }}>
+                          Risk {chg.riskScore}/100 · {chg.plannedWindow}
+                        </div>
+                        <div style={{ fontSize: 12, marginBottom: 8 }}>
+                          <div className="mono muted" style={{ fontSize: 11, marginBottom: 4 }}>
+                            Work Plan ({doneCount}/{chg.workPlan.length})
+                          </div>
+                          {chg.workPlan.map((step, i) => (
+                            <label
+                              key={i}
+                              style={{ display: 'flex', gap: 6, alignItems: 'flex-start', marginBottom: 4, cursor: 'pointer' }}
+                            >
+                              <input
+                                type="checkbox"
+                                style={{ accentColor: 'var(--color-accent)', marginTop: 3 }}
+                                checked={step.done}
+                                onChange={() => onToggleWorkPlanStep(chg.id, i)}
+                              />
+                              <span style={{ textDecoration: step.done ? 'line-through' : 'none', opacity: step.done ? 0.6 : 1 }}>
+                                {step.step}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                        {chg.stage !== 'Closed' && (
+                          <button type="button" className="btn btn--primary btn--sm" onClick={() => onAdvanceChange(chg.id)}>
+                            Advance Stage →
+                          </button>
+                        )}
+                      </article>
+                    );
+                  })}
+              </div>
+            )
+          )}
         </div>
       )}
 
       {subView === 'problems' && (
         <div className="grid-2">
           {problems.map((p) => (
-            <div key={p.id} className="card">
-              <div className="card-header">
+            <article key={p.id} className="surface">
+              <div className="surface__head">
                 <div>
-                  <span className="mono" style={{ color: 'var(--accent)' }}>{p.number}</span>
-                  <h3 className="card-title">{p.title}</h3>
+                  <span className="mono" style={{ color: 'var(--color-accent)', fontSize: 12 }}>{p.number}</span>
+                  <h3 className="surface__title">{p.title}</h3>
                 </div>
-                <span className="badge badge-purple">{p.linkedIncidents} Linked Incidents</span>
+                <span className="tag mono">{p.linkedIncidents} incidents</span>
               </div>
-              <p><strong>Root Cause:</strong> {p.rootCause}</p>
-              <p><strong>Workaround:</strong> {p.workaround}</p>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 12 }}>
-                <span className={`badge ${p.publishOnPortal ? 'badge-ok' : 'badge-p4'}`}>
-                  {p.publishOnPortal ? 'Published on Power Pages Portal' : 'Internal Only'}
-                </span>
-                <button className="btn btn-sm" onClick={() => onToggleProblemPortal(p.id)}>
-                  <BookOpen size={13} /> {p.publishOnPortal ? 'Hide from Portal' : 'Publish Known Error to Portal'}
-                </button>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 'var(--text-sm)' }}>
+                <p><strong style={{ color: 'var(--color-ink)' }}>Root cause:</strong> {p.rootCause}</p>
+                <p><strong style={{ color: 'var(--color-ink)' }}>Workaround:</strong> {p.workaround}</p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6, flexWrap: 'wrap', gap: 8 }}>
+                  <span className={`tag ${p.publishOnPortal ? 'tag--ok' : ''}`}>
+                    {p.publishOnPortal ? 'Published on Portal' : 'Internal Only'}
+                  </span>
+                  <button type="button" className="btn btn--sm" onClick={() => onToggleProblemPortal(p.id)}>
+                    <BookOpen size={13} aria-hidden="true" />
+                    {p.publishOnPortal ? 'Hide from Portal' : 'Publish to Portal'}
+                  </button>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}
 
       {subView === 'cmdb' && (
-        <div className="split-workspace">
-          <div className="card">
-            <div className="card-header">
-              <h3 className="card-title">Service Mapping &amp; CMDB Dependency Graph</h3>
-              <span className="muted">Click any CI to inspect blast radius &amp; before/after audit</span>
+        <div className="split-pane">
+          <section className="surface">
+            <div className="surface__head">
+              <h3 className="surface__title">CMDB Configuration Items</h3>
+              <span className="muted" style={{ fontSize: 12 }}>Select a CI to inspect blast radius &amp; audit trail</span>
             </div>
-            <div className="grid-2">
+            <div className="row-list">
               {cis.map((ci) => {
                 const svc = services.find((s) => s.id === ci.serviceId);
                 return (
                   <div
                     key={ci.id}
-                    className="kanban-card"
-                    style={{
-                      cursor: 'pointer',
-                      borderColor: selectedCi?.id === ci.id ? 'var(--accent)' : 'var(--border)',
-                    }}
+                    className={`row-item row-item--interactive ${selectedCi?.id === ci.id ? 'row-item--selected' : ''}`}
                     onClick={() => setSelectedCiId(ci.id)}
                   >
-                    <div className="mono" style={{ fontSize: 11, color: 'var(--accent)' }}>{ci.tag} · {ci.ciClass}</div>
-                    <div style={{ fontWeight: 600, marginTop: 4 }}>{ci.name}</div>
-                    <div className="muted" style={{ fontSize: 12 }}>
-                      Supports: {svc?.name} · {ci.region}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                      <span className="mono" style={{ fontSize: 12, color: 'var(--color-accent)' }}>{ci.tag}</span>
+                      <span className="tag">{ci.ciClass}</span>
                     </div>
-                    <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
-                      Upstream dependencies: {ci.dependsOn.length || 'None (Core)'}
+                    <div style={{ fontWeight: 600, color: 'var(--color-ink)', marginTop: 2 }}>{ci.name}</div>
+                    <div className="muted" style={{ fontSize: 12 }}>
+                      Supports {svc?.name} · {ci.region} · {ci.dependsOn.length} upstream dependency(ies)
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </section>
 
           {selectedCi && (
-            <div className="card">
-              <div className="mono" style={{ color: 'var(--accent)', fontSize: 12 }}>{selectedCi.tag}</div>
-              <h3 className="card-title" style={{ marginTop: 4 }}>{selectedCi.name}</h3>
-              <p className="muted">{selectedCi.ciClass} · {selectedCi.region} · {selectedCi.environment}</p>
-
-              <h4>Downstream Impact Blast Radius</h4>
-              {downstreamCis.length === 0 ? (
-                <p className="muted">Leaf CI — no downstream dependent CIs.</p>
-              ) : (
-                <ul>
-                  {downstreamCis.map((d) => (
-                    <li key={d.id}>
-                      <strong>{d.name}</strong> ({d.tag})
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <h4>Before &amp; After CI Change Audit (<span className="mono">wp_ciauditlog</span>)</h4>
-              {selectedCi.auditLog.map((log, i) => (
-                <div key={i} className="kanban-card" style={{ marginBottom: 8 }}>
-                  <div className="muted" style={{ fontSize: 11 }}>{log.at} · Source: {log.source}</div>
-                  <div style={{ fontSize: 12, marginTop: 4, color: '#fca5a5' }}>− Before: {log.before}</div>
-                  <div style={{ fontSize: 12, color: '#86efac' }}>+ After: {log.after}</div>
+            <aside className="surface">
+              <div className="surface__head">
+                <div>
+                  <span className="mono" style={{ color: 'var(--color-accent)', fontSize: 12 }}>{selectedCi.tag}</span>
+                  <h3 className="surface__title">{selectedCi.name}</h3>
                 </div>
-              ))}
-            </div>
+                <span className="tag">{selectedCi.region}</span>
+              </div>
+
+              <div className="row-list">
+                <div className="row-item">
+                  <div className="mono muted" style={{ fontSize: 11, marginBottom: 4 }}>DOWNSTREAM BLAST RADIUS</div>
+                  {downstreamCis.length === 0 ? (
+                    <p className="muted" style={{ fontSize: 'var(--text-sm)' }}>Leaf CI — no downstream dependents.</p>
+                  ) : (
+                    <ul style={{ margin: 0, paddingLeft: 18 }}>
+                      {downstreamCis.map((d) => (
+                        <li key={d.id}>
+                          <strong style={{ color: 'var(--color-ink)' }}>{d.name}</strong>{' '}
+                          <span className="mono muted">({d.tag})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="row-item">
+                  <div className="mono muted" style={{ fontSize: 11, marginBottom: 6 }}>BEFORE / AFTER CI AUDIT (wp_ciauditlog)</div>
+                  {selectedCi.auditLog.map((log, i) => (
+                    <div key={i} style={{ marginBottom: 8 }}>
+                      <div className="mono muted" style={{ fontSize: 11 }}>{log.at} · {log.source}</div>
+                      <div className="mono" style={{ fontSize: 12, color: 'var(--color-danger)', marginTop: 2 }}>− {log.before}</div>
+                      <div className="mono" style={{ fontSize: 12, color: 'var(--color-ok)' }}>+ {log.after}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </aside>
           )}
         </div>
       )}
@@ -626,28 +698,29 @@ export const AgentWorkspace: React.FC<Props> = ({
       {subView === 'approvals' && (
         <div className="grid-2">
           {approvals.map((ap) => (
-            <div key={ap.id} className="card">
-              <div className="card-header">
-                <span className="mono" style={{ color: 'var(--accent)' }}>{ap.reference}</span>
-                <span className={`badge ${ap.decision === 'Approved' ? 'badge-ok' : ap.decision === 'Rejected' ? 'badge-bad' : 'badge-warn'}`}>
+            <article key={ap.id} className="surface">
+              <div className="surface__head">
+                <span className="mono" style={{ color: 'var(--color-accent)', fontSize: 12 }}>{ap.reference}</span>
+                <span className={`tag ${ap.decision === 'Approved' ? 'tag--ok' : ap.decision === 'Rejected' ? 'tag--danger' : 'tag--warn'}`}>
                   {ap.decision}
                 </span>
               </div>
-              <h3 className="card-title">{ap.title}</h3>
-              <p className="muted" style={{ fontSize: 12 }}>
-                Mode: <strong>{ap.mode}</strong> · Rule: <strong>{ap.rule}</strong> · Approver: {ap.approver}
+              <h3 className="surface__title" style={{ marginBottom: 6 }}>{ap.title}</h3>
+              <p className="muted" style={{ fontSize: 'var(--text-sm)', marginBottom: 12 }}>
+                Mode: <strong style={{ color: 'var(--color-ink)' }}>{ap.mode}</strong> · Rule:{' '}
+                <strong style={{ color: 'var(--color-ink)' }}>{ap.rule}</strong> · {ap.approver}
               </p>
               {ap.decision === 'Pending' && (
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <button className="btn btn-primary btn-sm" onClick={() => onDecideApproval(ap.id, 'Approved')}>
+                <div className="toolbar__group">
+                  <button type="button" className="btn btn--primary btn--sm" onClick={() => onDecideApproval(ap.id, 'Approved')}>
                     Approve
                   </button>
-                  <button className="btn btn-danger btn-sm" onClick={() => onDecideApproval(ap.id, 'Rejected')}>
+                  <button type="button" className="btn btn--danger btn--sm" onClick={() => onDecideApproval(ap.id, 'Rejected')}>
                     Reject
                   </button>
                 </div>
               )}
-            </div>
+            </article>
           ))}
         </div>
       )}

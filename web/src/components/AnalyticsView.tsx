@@ -35,101 +35,101 @@ export const AnalyticsView: React.FC<Props> = ({ tickets, changes, services, kb,
   const maxPriority = Math.max(1, ...priorityCounts.map((p) => p.count));
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div className="banner-strip">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
+      <div className="surface surface--tinted" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div>
-          <strong>Power BI Direct-to-Dataverse Semantic Model Preview</strong>
-          <div className="muted" style={{ fontSize: 12 }}>
-            Connects straight to your Dataverse TDS endpoint (<span className="mono">power-bi/WaypostAnalytics.pbip</span>) — no separate data warehouse required.
+          <strong style={{ color: 'var(--color-ink)' }}>Power BI Direct-to-Dataverse Semantic Model</strong>
+          <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>
+            Reads directly from your Dataverse TDS endpoint (<span className="mono">power-bi/WaypostAnalytics.pbip</span>) — no separate data warehouse.
           </div>
         </div>
-        <span className="badge badge-ok">Live Sandbox Telemetry</span>
+        <span className="tag mono">Computed from live sandbox state</span>
       </div>
 
       <div className="grid-4">
-        <div className="kpi-card">
-          <div className="kpi-label">Open Active Tickets</div>
-          <div className="kpi-value">{openCount}</div>
-          <div className="kpi-sub">Total tracked: {tickets.length}</div>
+        <div className="surface">
+          <div className="mono muted" style={{ fontSize: 11 }}>OPEN ACTIVE TICKETS</div>
+          <div className="fact__val" style={{ fontSize: 'var(--text-2xl)', marginTop: 6 }}>{openCount}</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>Tracked in sandbox: {tickets.length}</div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">SLA Compliance Rate</div>
-          <div className="kpi-value" style={{ color: 'var(--success)' }}>{slaPct}%</div>
-          <div className="kpi-sub">Business-hours aware KPIs</div>
+        <div className="surface">
+          <div className="mono muted" style={{ fontSize: 11 }}>SLA COMPLIANCE</div>
+          <div className="fact__val" style={{ fontSize: 'var(--text-2xl)', marginTop: 6, color: 'var(--color-ok)' }}>{slaPct}%</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>Business-hours aware</div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Change Success Rate</div>
-          <div className="kpi-value" style={{ color: 'var(--accent)' }}>{changeSuccessPct}%</div>
-          <div className="kpi-sub">{changes.length} changes governed</div>
+        <div className="surface">
+          <div className="mono muted" style={{ fontSize: 11 }}>CHANGE SUCCESS RATE</div>
+          <div className="fact__val" style={{ fontSize: 'var(--text-2xl)', marginTop: 6, color: 'var(--color-accent)' }}>{changeSuccessPct}%</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{changes.length} changes governed</div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Knowledge Deflections</div>
-          <div className="kpi-value" style={{ color: 'var(--purple)' }}>{totalDeflections}</div>
-          <div className="kpi-sub">Avg Availability: {avgAvailability}%</div>
+        <div className="surface">
+          <div className="mono muted" style={{ fontSize: 11 }}>KNOWLEDGE DEFLECTIONS</div>
+          <div className="fact__val" style={{ fontSize: 'var(--text-2xl)', marginTop: 6 }}>{totalDeflections}</div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>Avg availability: {avgAvailability}%</div>
         </div>
       </div>
 
       <div className="grid-2">
-        <div className="card">
-          <h3 className="card-title" style={{ marginBottom: 14 }}>Service Desk Workload by Priority</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <section className="surface">
+          <div className="surface__head">
+            <h3 className="surface__title">Workload by Priority</h3>
+            <span className="mono muted" style={{ fontSize: 11 }}>wp_ticket</span>
+          </div>
+          <div className="row-list">
             {priorityCounts.map((row) => (
-              <div key={row.label}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                  <strong>{row.label}</strong>
-                  <span className="mono">{row.count} ticket(s)</span>
+              <div key={row.label} className="row-item">
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                  <strong className="mono" style={{ color: 'var(--color-ink)' }}>{row.label}</strong>
+                  <span className="mono muted">{row.count} ticket(s)</span>
                 </div>
-                <div className="progress-track">
+                <div className="meter">
                   <div
-                    className="progress-fill"
-                    style={{
-                      width: `${(row.count / maxPriority) * 100}%`,
-                      background:
-                        row.label === 'P1'
-                          ? 'var(--danger)'
-                          : row.label === 'P2'
-                          ? 'var(--warning)'
-                          : 'var(--accent)',
-                    }}
+                    className={`meter__fill ${
+                      row.label === 'P1' ? 'meter__fill--danger' : row.label === 'P2' ? 'meter__fill--warn' : ''
+                    }`}
+                    style={{ width: `${(row.count / maxPriority) * 100}%` }}
                   />
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        <div className="card">
-          <h3 className="card-title" style={{ marginBottom: 14 }}>Customer Agreement Entitlement Burn</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <section className="surface">
+          <div className="surface__head">
+            <h3 className="surface__title">Customer Agreement Entitlement Burn</h3>
+            <span className="mono muted" style={{ fontSize: 11 }}>wp_agreement</span>
+          </div>
+          <div className="row-list">
             {agreements.map((a) => {
               const pct = Math.min(100, (a.consumedHours / a.entitledHours) * 100);
               return (
-                <div key={a.id}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                    <strong>{a.customer}</strong>
+                <div key={a.id} className="row-item">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <strong style={{ color: 'var(--color-ink)' }}>{a.customer}</strong>
                     <span className="mono">
-                      {a.consumedHours.toFixed(1)} / {a.entitledHours} hrs ({pct.toFixed(0)}%)
+                      {a.consumedHours.toFixed(1)} / {a.entitledHours} h ({pct.toFixed(0)}%)
                     </span>
                   </div>
-                  <div className="progress-track">
+                  <div className="meter">
                     <div
-                      className="progress-fill"
-                      style={{
-                        width: `${pct}%`,
-                        background: pct > 80 ? 'var(--warning)' : 'var(--success)',
-                      }}
+                      className={`meter__fill ${pct > 80 ? 'meter__fill--warn' : 'meter__fill--ok'}`}
+                      style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>{a.slaTier}</div>
+                  <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{a.slaTier}</div>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
       </div>
 
-      <div className="card">
-        <h3 className="card-title" style={{ marginBottom: 12 }}>Service Availability Leaderboard (30 Days)</h3>
+      <section className="surface">
+        <div className="surface__head">
+          <h3 className="surface__title">30-Day Service Availability</h3>
+          <span className="mono muted" style={{ fontSize: 11 }}>wp_service</span>
+        </div>
         <div className="table-wrap">
           <table>
             <thead>
@@ -143,20 +143,20 @@ export const AnalyticsView: React.FC<Props> = ({ tickets, changes, services, kb,
             <tbody>
               {services.map((s) => (
                 <tr key={s.id}>
-                  <td><strong>{s.name}</strong></td>
+                  <td style={{ color: 'var(--color-ink)', fontWeight: 500 }}>{s.name}</td>
                   <td className="muted">{s.type}</td>
                   <td>
-                    <span className={`badge ${s.health === 'Operational' ? 'badge-ok' : 'badge-warn'}`}>
+                    <span className={`tag ${s.health === 'Operational' ? 'tag--ok' : 'tag--warn'}`}>
                       {s.health}
                     </span>
                   </td>
-                  <td className="mono"><strong>{s.availabilityPct.toFixed(2)}%</strong></td>
+                  <td className="mono num"><strong>{s.availabilityPct.toFixed(2)}%</strong></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

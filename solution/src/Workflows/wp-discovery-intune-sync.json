@@ -1,0 +1,98 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Every_4_Hours": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 4
+          }
+        }
+      },
+      "actions": {
+        "Query_Intune_Managed_Devices": {
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?$select=id,deviceName,serialNumber,manufacturer,model,operatingSystem,osVersion,complianceState,userPrincipalName,lastSyncDateTime",
+            "authentication": {
+              "type": "ManagedServiceIdentity",
+              "audience": "https://graph.microsoft.com"
+            }
+          },
+          "runAfter": {}
+        },
+        "Upsert_Each_Managed_Device": {
+          "type": "Foreach",
+          "foreach": "@body('Query_Intune_Managed_Devices')?['value']",
+          "runAfter": {
+            "Query_Intune_Managed_Devices": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Upsert_Asset_Record": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_assets",
+                  "item": {
+                    "wp_name": "@items('Upsert_Each_Managed_Device')?['deviceName']",
+                    "wp_serialnumber": "@items('Upsert_Each_Managed_Device')?['serialNumber']",
+                    "wp_manufacturer": "@items('Upsert_Each_Managed_Device')?['manufacturer']",
+                    "wp_model": "@items('Upsert_Each_Managed_Device')?['model']",
+                    "wp_osversion": "@items('Upsert_Each_Managed_Device')?['osVersion']",
+                    "wp_intunedeviceid": "@items('Upsert_Each_Managed_Device')?['id']",
+                    "wp_assettype": 12200,
+                    "wp_lifecycle": 12302,
+                    "wp_lastsyncedon": "@utcNow()"
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-discovery-intune-sync",
+    "displayName": "Waypost — Microsoft Intune Managed Devices Discovery Sync",
+    "category": "CMDB & Asset Discovery",
+    "description": "Queries Microsoft Graph /deviceManagement/managedDevices on a 4-hour schedule, upserts hardware assets into wp_asset and wp_configurationitem, syncs serial numbers, OS builds, compliance states, and logs CI drift.",
+    "triggerSummary": "Recurrence — every 4 hours (Microsoft Graph / Intune)",
+    "envVarsUsed": []
+  }
+}

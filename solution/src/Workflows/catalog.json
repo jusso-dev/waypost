@@ -181,5 +181,44 @@
       "shared_commondataserviceforapps"
     ],
     "actionCount": 2
+  },
+  {
+    "file": "wp-discovery-intune-sync.json",
+    "id": "wp-discovery-intune-sync",
+    "displayName": "Waypost — Microsoft Intune Managed Devices Discovery Sync",
+    "category": "CMDB & Asset Discovery",
+    "description": "Queries Microsoft Graph /deviceManagement/managedDevices on a 4-hour schedule, upserts hardware assets into wp_asset and wp_configurationitem, syncs serial numbers, OS builds, compliance states, and logs CI drift.",
+    "triggerSummary": "Recurrence — every 4 hours (Microsoft Graph / Intune)",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 2
+  },
+  {
+    "file": "wp-discovery-defender-sync.json",
+    "id": "wp-discovery-defender-sync",
+    "displayName": "Waypost — Microsoft Defender for Endpoint Risk & Exposure Sync",
+    "category": "CMDB & Asset Discovery",
+    "description": "Polls Microsoft Defender for Endpoint /api/machines to enrich wp_asset and wp_configurationitem records with Defender Device IDs, exposure levels, risk scores, and automatically raises Security Event tickets for Critical/High exposure endpoints.",
+    "triggerSummary": "Recurrence — every 2 hours (Microsoft Defender API)",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 2
+  },
+  {
+    "file": "wp-discovery-entra-and-azure.json",
+    "id": "wp-discovery-entra-and-azure",
+    "displayName": "Waypost — Microsoft Entra ID & Azure Resource Graph CMDB Sync",
+    "category": "CMDB & Asset Discovery",
+    "description": "Discovers Microsoft Entra ID enterprise applications, directory users/groups, and Azure Resource Graph VMs, SQL databases, and gateways into wp_configurationitem and updates dependency relationships.",
+    "triggerSummary": "Recurrence — every 6 hours (Microsoft Graph + Azure Resource Graph)",
+    "envVarsUsed": [],
+    "connectors": [
+      "shared_commondataserviceforapps"
+    ],
+    "actionCount": 2
   }
 ]

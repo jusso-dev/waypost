@@ -1,100 +1,28 @@
-# Design — Waypost
+# Design — Waypost Enterprise ITSM Workspace
 
-A locked design system for the Waypost hosted workbench, Power Pages self-service portal, PCF side pane, and Outlook add-in. Every surface reads from this file and `tokens.css` so the whole product reads like one engineered instrument panel.
+A locked design system for Waypost across its hosted Dynamics 365 workspace, Power Pages self-service portal, PCF productivity side pane, and Outlook add-in.
 
-## Genre
-`modern-minimal` (Theme: **Cobalt**)
+## Visual Philosophy
+Waypost is designed as an operational enterprise Service Management workspace — never a marketing landing page. Users land immediately inside a full-viewport application shell with:
+1. A compact `48px` deep maritime-slate global header bar (`⌘K` global search, `+ New Ticket`, environment indicator, alerts bell, agent identity).
+2. A persistent collapsible `232px` left operational navigation rail grouped by ITSM domain (*Service Operations*, *Configuration & Assets*, *Channels & Platform*, *Administration*).
+3. A multi-tab workspace bar supporting concurrent open records (`WP-001042`, `CHG-00109`) alongside Operations Home.
+4. Enterprise record forms featuring chevron Business Process Flow stage bars, 2-column editable Dataverse field grids, related-list tabs, and a docked right Agent Assist / Productivity side rail.
 
-## Macrostructure family
-- **Landing & Workbench host:** Workbench (`05-workbench`) paired with H2 Split Diptych (7/5) hero, one dark graphite F3 Tabular Spec Sheet band (`light -> dark -> light`), N13 Inline ⌘K Search Pill navigation, and Ft2 Inline-rule single-line footer.
-- **App / Portal views:** Hairline-divided operational workspaces with zero card-in-card nesting and zero decorative enrichment.
-
-## Theme (Cobalt — cool-light · grotesk-sans · electric-cobalt)
-- `--color-paper` `oklch(98.5% 0.004 250)`
-- `--color-paper-2` `oklch(96.0% 0.007 252)`
-- `--color-ink` `oklch(20.0% 0.022 258)`
-- `--color-ink-2` `oklch(32.0% 0.019 257)`
-- `--color-rule` `oklch(88.0% 0.012 254)`
-- `--color-accent` `oklch(50.0% 0.210 256)`
-- `--color-accent-ink` `oklch(98.5% 0.004 250)`
-- `--color-graphite` `oklch(19.0% 0.016 260)`
-- `--color-focus` `oklch(48.0% 0.220 256)`
+## Locked OKLCH Palette
+All colours are declared exclusively in [`tokens.css`](tokens.css):
+- **App Shell Chrome:** `--color-chrome: oklch(22.0% 0.032 250)` with `--color-chrome-signal: oklch(72.0% 0.125 210)`
+- **Canvas & Surfaces:** `--color-canvas: oklch(96.4% 0.006 248)` and `--color-paper: oklch(99.2% 0.002 250)` with `1px` `--color-rule` hairlines
+- **Primary Action:** `--color-accent: oklch(45.5% 0.135 236)` with `--color-accent-ink: oklch(98.5% 0.003 248)`
+- **Status Pairs:** High-contrast semantic pairs (`--color-ok`, `--color-warn`, `--color-danger`, `--color-info`) always paired with text labels or icons.
 
 ## Typography
-- **Display:** Space Grotesk, weights 500/600/700, roman (`font-style: normal`), tracking `-0.03em`.
-- **Body:** Geist, weights 400/500, 16px base, line-height 1.55.
-- **Mono / Machine Readout:** JetBrains Mono, weights 400/500/600, `tabular-nums`, used for ticket keys, Dataverse logical names, SLA timers, CLI snippets, and `⌘K` hints.
+- **Display / KPIs:** Space Grotesk (600/700, roman)
+- **Body / Enterprise UI:** IBM Plex Sans (400/500/600, `13px–14px` operational density)
+- **Machine Readouts / IDs / Timers:** JetBrains Mono (400/500/600, `tabular-nums`)
 
-## Spacing & Radii
-- 4-point named spacing scale (`--space-3xs` through `--space-3xl`).
-- Ruler-drawn 6px control radii (`--radius-md`), 10px code/dialog frames (`--radius-lg`). Hairline 1px borders carry elevation; no heavy drop shadows or glassmorphism.
-
-## Motion & Microinteractions
-- Easings: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`, `--ease-in: cubic-bezier(0.7, 0, 0.84, 0)`.
-- Three primitives maximum: (1) subtle CTA press/lift, (2) ⌘K command-palette open/close, (3) Undo toast on reversible ticket resolution.
-- Silent success on inline edits, replies, votes, and copy-to-clipboard (`Copy` → `✓ Copied`).
-- Constant 1px input border across all 8 states; instant `:focus-visible` ring (never animated).
-- Full `prefers-reduced-motion: reduce` support.
-
-## CTA Voice
-- Primary CTA: solid `--color-accent` with `--color-accent-ink`, 6px radius, single-line (`white-space: nowrap`), concrete verb (`Open Workbench`, `Download .zip`, `Resolve`).
-- Secondary CTA: 1px `--color-rule-2` outlined button or typographic link with arrow (`→`).
-
-## Exports
-
-### tokens.css
-Canonical source lives at [`tokens.css`](tokens.css) and is imported directly by `web/src/styles.css`.
-
-### Tailwind v4 `@theme`
-```css
-@theme {
-  --color-paper: oklch(98.5% 0.004 250);
-  --color-paper-2: oklch(96.0% 0.007 252);
-  --color-ink: oklch(20.0% 0.022 258);
-  --color-ink-2: oklch(32.0% 0.019 257);
-  --color-rule: oklch(88.0% 0.012 254);
-  --color-accent: oklch(50.0% 0.210 256);
-  --color-graphite: oklch(19.0% 0.016 260);
-  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
-  --font-body: "Geist", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --spacing-md: 1.5rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-```
-
-### DTCG `tokens.json`
-```json
-{
-  "color": {
-    "paper": { "$value": "oklch(98.5% 0.004 250)", "$type": "color" },
-    "ink": { "$value": "oklch(20.0% 0.022 258)", "$type": "color" },
-    "accent": { "$value": "oklch(50.0% 0.210 256)", "$type": "color" },
-    "graphite": { "$value": "oklch(19.0% 0.016 260)", "$type": "color" }
-  },
-  "font": {
-    "display": { "$value": "Space Grotesk", "$type": "fontFamily" },
-    "body": { "$value": "Geist", "$type": "fontFamily" },
-    "mono": { "$value": "JetBrains Mono", "$type": "fontFamily" }
-  },
-  "space": {
-    "md": { "$value": "1.5rem", "$type": "dimension" }
-  }
-}
-```
-
-### shadcn/ui CSS variables
-```css
-:root {
-  --background: 98.5% 0.004 250;
-  --foreground: 20.0% 0.022 258;
-  --primary: 50.0% 0.210 256;
-  --primary-foreground: 98.5% 0.004 250;
-  --muted: 96.0% 0.007 252;
-  --muted-foreground: 46.0% 0.016 256;
-  --border: 88.0% 0.012 254;
-  --input: 76.0% 0.016 255;
-  --ring: 48.0% 0.220 256;
-  --radius: 6px;
-}
-```
+## Interaction & Accessibility Discipline
+- Constant `1px` input borders across every state with instant `:focus-visible` outlines.
+- Single-line clickable affordances (`white-space: nowrap`), `44px` coarse-pointer touch targets, and responsive off-canvas navigation below `64rem`.
+- Silent success on inline edits; Undo toast for reversible ticket resolution.
+- Strict `prefers-reduced-motion: reduce` support.

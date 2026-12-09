@@ -153,5 +153,23 @@
     <RolePrivilege name="prvAppendwp_surveyresponse" level="Local" />
     <RolePrivilege name="prvAppendTowp_surveyresponse" level="Local" />
     <RolePrivilege name="prvAssignwp_surveyresponse" level="Local" />
+    <RolePrivilege name="prvCreatewp_asset" level="Local" />
+    <RolePrivilege name="prvReadwp_asset" level="Local" />
+    <RolePrivilege name="prvWritewp_asset" level="Local" />
+    <RolePrivilege name="prvAppendwp_asset" level="Local" />
+    <RolePrivilege name="prvAppendTowp_asset" level="Local" />
+    <RolePrivilege name="prvAssignwp_asset" level="Local" />
+    <RolePrivilege name="prvCreatewp_discoverysource" level="Local" />
+    <RolePrivilege name="prvReadwp_discoverysource" level="Local" />
+    <RolePrivilege name="prvWritewp_discoverysource" level="Local" />
+    <RolePrivilege name="prvAppendwp_discoverysource" level="Local" />
+    <RolePrivilege name="prvAppendTowp_discoverysource" level="Local" />
+    <RolePrivilege name="prvAssignwp_discoverysource" level="Local" />
+    <RolePrivilege name="prvCreatewp_migrationjob" level="Local" />
+    <RolePrivilege name="prvReadwp_migrationjob" level="Local" />
+    <RolePrivilege name="prvWritewp_migrationjob" level="Local" />
+    <RolePrivilege name="prvAppendwp_migrationjob" level="Local" />
+    <RolePrivilege name="prvAppendTowp_migrationjob" level="Local" />
+    <RolePrivilege name="prvAssignwp_migrationjob" level="Local" />
   </RolePrivileges>
 </Role>

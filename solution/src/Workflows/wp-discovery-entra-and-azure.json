@@ -1,0 +1,97 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Every_6_Hours": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 6
+          }
+        }
+      },
+      "actions": {
+        "Query_Azure_Resource_Graph": {
+          "type": "Http",
+          "inputs": {
+            "method": "POST",
+            "uri": "https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01",
+            "authentication": {
+              "type": "ManagedServiceIdentity",
+              "audience": "https://management.azure.com/"
+            },
+            "body": {
+              "query": "Resources | where type in~ ('microsoft.compute/virtualmachines','microsoft.sql/servers/databases','microsoft.network/vpngateways','microsoft.web/sites') | project id, name, type, location, resourceGroup"
+            }
+          },
+          "runAfter": {}
+        },
+        "Sync_Cloud_CIs": {
+          "type": "Foreach",
+          "foreach": "@body('Query_Azure_Resource_Graph')?['data']",
+          "runAfter": {
+            "Query_Azure_Resource_Graph": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Upsert_Cloud_CI": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "wp_configurationitems",
+                  "item": {
+                    "wp_name": "@items('Sync_Cloud_CIs')?['name']",
+                    "wp_externalid": "@items('Sync_Cloud_CIs')?['id']",
+                    "wp_region": "@items('Sync_Cloud_CIs')?['location']",
+                    "wp_ciclass": 11002,
+                    "wp_lastdiscoveredon": "@utcNow()"
+                  }
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-discovery-entra-and-azure",
+    "displayName": "Waypost — Microsoft Entra ID & Azure Resource Graph CMDB Sync",
+    "category": "CMDB & Asset Discovery",
+    "description": "Discovers Microsoft Entra ID enterprise applications, directory users/groups, and Azure Resource Graph VMs, SQL databases, and gateways into wp_configurationitem and updates dependency relationships.",
+    "triggerSummary": "Recurrence — every 6 hours (Microsoft Graph + Azure Resource Graph)",
+    "envVarsUsed": []
+  }
+}

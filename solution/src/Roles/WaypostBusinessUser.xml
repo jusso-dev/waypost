@@ -78,5 +78,14 @@
     <RolePrivilege name="prvCreatewp_surveyresponse" level="Basic" />
     <RolePrivilege name="prvReadwp_surveyresponse" level="Basic" />
     <RolePrivilege name="prvAppendTowp_surveyresponse" level="Basic" />
+    <RolePrivilege name="prvCreatewp_asset" level="Basic" />
+    <RolePrivilege name="prvReadwp_asset" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_asset" level="Basic" />
+    <RolePrivilege name="prvCreatewp_discoverysource" level="Basic" />
+    <RolePrivilege name="prvReadwp_discoverysource" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_discoverysource" level="Basic" />
+    <RolePrivilege name="prvCreatewp_migrationjob" level="Basic" />
+    <RolePrivilege name="prvReadwp_migrationjob" level="Basic" />
+    <RolePrivilege name="prvAppendTowp_migrationjob" level="Basic" />
   </RolePrivileges>
 </Role>

@@ -550,4 +550,37 @@
     <CascadeShare>NoCascade</CascadeShare>
     <CascadeUnshare>NoCascade</CascadeUnshare>
   </EntityRelationship>
+  <EntityRelationship Name="wp_asset_wp_assignedcontactid_contact">
+    <EntityRelationshipType>OneToMany</EntityRelationshipType>
+    <IsCustomizable>1</IsCustomizable>
+    <ReferencingEntityName>wp_asset</ReferencingEntityName>
+    <ReferencedEntityName>contact</ReferencedEntityName>
+    <ReferencingAttributeName>wp_assignedcontactid</ReferencingAttributeName>
+    <CascadeDelete>RemoveLink</CascadeDelete>
+    <CascadeAssign>NoCascade</CascadeAssign>
+    <CascadeShare>NoCascade</CascadeShare>
+    <CascadeUnshare>NoCascade</CascadeUnshare>
+  </EntityRelationship>
+  <EntityRelationship Name="wp_asset_wp_customerid_account">
+    <EntityRelationshipType>OneToMany</EntityRelationshipType>
+    <IsCustomizable>1</IsCustomizable>
+    <ReferencingEntityName>wp_asset</ReferencingEntityName>
+    <ReferencedEntityName>account</ReferencedEntityName>
+    <ReferencingAttributeName>wp_customerid</ReferencingAttributeName>
+    <CascadeDelete>RemoveLink</CascadeDelete>
+    <CascadeAssign>NoCascade</CascadeAssign>
+    <CascadeShare>NoCascade</CascadeShare>
+    <CascadeUnshare>NoCascade</CascadeUnshare>
+  </EntityRelationship>
+  <EntityRelationship Name="wp_asset_wp_ciid_wp_configurationitem">
+    <EntityRelationshipType>OneToMany</EntityRelationshipType>
+    <IsCustomizable>1</IsCustomizable>
+    <ReferencingEntityName>wp_asset</ReferencingEntityName>
+    <ReferencedEntityName>wp_configurationitem</ReferencedEntityName>
+    <ReferencingAttributeName>wp_ciid</ReferencingAttributeName>
+    <CascadeDelete>RemoveLink</CascadeDelete>
+    <CascadeAssign>NoCascade</CascadeAssign>
+    <CascadeShare>NoCascade</CascadeShare>
+    <CascadeUnshare>NoCascade</CascadeUnshare>
+  </EntityRelationship>
 </EntityRelationships>

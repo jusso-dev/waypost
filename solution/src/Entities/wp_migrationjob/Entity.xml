@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Migration Job" OriginalName="Migration Job">wp_migrationjob</Name>
+  <EntityInfo>
+    <entity Name="wp_migrationjob">
+      <LocalizedNames>
+        <LocalizedName description="Migration Job" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Migration Jobs" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Auditable ITSM migration ledger tracking CSV/JSON/REST imports from legacy service desks into Dataverse." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>160</MaxLength>
+        <displaynames>
+          <displayname description="Migration Batch Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_sourceprofile">
+        <Type>nvarchar</Type>
+        <Name>wp_sourceprofile</Name>
+        <LogicalName>wp_sourceprofile</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Source Schema Profile" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_targetentity">
+        <Type>nvarchar</Type>
+        <Name>wp_targetentity</Name>
+        <LogicalName>wp_targetentity</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>80</MaxLength>
+        <displaynames>
+          <displayname description="Target Dataverse Table" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_totalrows">
+        <Type>int</Type>
+        <Name>wp_totalrows</Name>
+        <LogicalName>wp_totalrows</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Total Source Rows" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_importedrows">
+        <Type>int</Type>
+        <Name>wp_importedrows</Name>
+        <LogicalName>wp_importedrows</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Imported Rows" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_failedrows">
+        <Type>int</Type>
+        <Name>wp_failedrows</Name>
+        <LogicalName>wp_failedrows</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Validation Errors" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_mappingjson">
+        <Type>ntext</Type>
+        <Name>wp_mappingjson</Name>
+        <LogicalName>wp_mappingjson</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>16000</MaxLength>
+        <displaynames>
+          <displayname description="Field Mapping JSON" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_migrationjob-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Migration Job Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_migrationjob_wp_name">
+                  <labels><label description="Migration Batch Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_migrationjob_wp_sourceprofile">
+                  <labels><label description="Source Schema Profile" languagecode="1033" /></labels>
+                  <control id="wp_sourceprofile" datafieldname="wp_sourceprofile" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_migrationjob_wp_targetentity">
+                  <labels><label description="Target Dataverse Table" languagecode="1033" /></labels>
+                  <control id="wp_targetentity" datafieldname="wp_targetentity" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_migrationjob_wp_totalrows">
+                  <labels><label description="Total Source Rows" languagecode="1033" /></labels>
+                  <control id="wp_totalrows" datafieldname="wp_totalrows" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_migrationjob_wp_importedrows">
+                  <labels><label description="Imported Rows" languagecode="1033" /></labels>
+                  <control id="wp_importedrows" datafieldname="wp_importedrows" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_migrationjob_wp_failedrows">
+                  <labels><label description="Validation Errors" languagecode="1033" /></labels>
+                  <control id="wp_failedrows" datafieldname="wp_failedrows" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_migrationjob_wp_mappingjson">
+                  <labels><label description="Field Mapping JSON" languagecode="1033" /></labels>
+                  <control id="wp_mappingjson" datafieldname="wp_mappingjson" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_migrationjob-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Migration Jobs" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_migrationjobid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_sourceprofile" width="150" />
+            <cell name="wp_targetentity" width="150" />
+            <cell name="wp_totalrows" width="150" />
+            <cell name="wp_importedrows" width="150" />
+            <cell name="wp_failedrows" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_migrationjob">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

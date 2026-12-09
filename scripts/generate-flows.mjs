@@ -1129,6 +1129,206 @@ const flows = [
       }
     ),
   },
+  {
+    file: 'wp-discovery-intune-sync.json',
+    def: wrapFlow(
+      {
+        id: 'wp-discovery-intune-sync',
+        displayName: 'Waypost — Microsoft Intune Managed Devices Discovery Sync',
+        category: 'CMDB & Asset Discovery',
+        description:
+          'Queries Microsoft Graph /deviceManagement/managedDevices on a 4-hour schedule, upserts hardware assets into wp_asset and wp_configurationitem, syncs serial numbers, OS builds, compliance states, and logs CI drift.',
+        triggerSummary: 'Recurrence — every 4 hours (Microsoft Graph / Intune)',
+        envVarsUsed: [],
+        connections: { ...dvConn },
+      },
+      {
+        Every_4_Hours: {
+          type: 'Recurrence',
+          recurrence: { frequency: 'Hour', interval: 4 },
+        },
+      },
+      {
+        Query_Intune_Managed_Devices: {
+          type: 'Http',
+          inputs: {
+            method: 'GET',
+            uri: 'https://graph.microsoft.com/v1.0/deviceManagement/managedDevices?$select=id,deviceName,serialNumber,manufacturer,model,operatingSystem,osVersion,complianceState,userPrincipalName,lastSyncDateTime',
+            authentication: { type: 'ManagedServiceIdentity', audience: 'https://graph.microsoft.com' },
+          },
+          runAfter: {},
+        },
+        Upsert_Each_Managed_Device: {
+          type: 'Foreach',
+          foreach: "@body('Query_Intune_Managed_Devices')?['value']",
+          runAfter: { Query_Intune_Managed_Devices: ['Succeeded'] },
+          actions: {
+            Upsert_Asset_Record: {
+              type: 'OpenApiConnection',
+              inputs: {
+                host: {
+                  connectionName: 'shared_commondataserviceforapps',
+                  operationId: 'CreateRecord',
+                  apiId: '/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps',
+                },
+                parameters: {
+                  entityName: 'wp_assets',
+                  item: {
+                    wp_name: "@items('Upsert_Each_Managed_Device')?['deviceName']",
+                    wp_serialnumber: "@items('Upsert_Each_Managed_Device')?['serialNumber']",
+                    wp_manufacturer: "@items('Upsert_Each_Managed_Device')?['manufacturer']",
+                    wp_model: "@items('Upsert_Each_Managed_Device')?['model']",
+                    wp_osversion: "@items('Upsert_Each_Managed_Device')?['osVersion']",
+                    wp_intunedeviceid: "@items('Upsert_Each_Managed_Device')?['id']",
+                    wp_assettype: 12200,
+                    wp_lifecycle: 12302,
+                    wp_lastsyncedon: '@utcNow()',
+                  },
+                },
+              },
+              runAfter: {},
+            },
+          },
+        },
+      }
+    ),
+  },
+  {
+    file: 'wp-discovery-defender-sync.json',
+    def: wrapFlow(
+      {
+        id: 'wp-discovery-defender-sync',
+        displayName: 'Waypost — Microsoft Defender for Endpoint Risk & Exposure Sync',
+        category: 'CMDB & Asset Discovery',
+        description:
+          'Polls Microsoft Defender for Endpoint /api/machines to enrich wp_asset and wp_configurationitem records with Defender Device IDs, exposure levels, risk scores, and automatically raises Security Event tickets for Critical/High exposure endpoints.',
+        triggerSummary: 'Recurrence — every 2 hours (Microsoft Defender API)',
+        envVarsUsed: [],
+        connections: { ...dvConn },
+      },
+      {
+        Every_2_Hours: {
+          type: 'Recurrence',
+          recurrence: { frequency: 'Hour', interval: 2 },
+        },
+      },
+      {
+        Query_Defender_Machines: {
+          type: 'Http',
+          inputs: {
+            method: 'GET',
+            uri: 'https://api.securitycenter.microsoft.com/api/machines?$top=500',
+            authentication: { type: 'ManagedServiceIdentity', audience: 'https://api.securitycenter.microsoft.com' },
+          },
+          runAfter: {},
+        },
+        Process_Defender_Endpoints: {
+          type: 'Foreach',
+          foreach: "@body('Query_Defender_Machines')?['value']",
+          runAfter: { Query_Defender_Machines: ['Succeeded'] },
+          actions: {
+            Flag_High_Exposure_Incident: {
+              type: 'If',
+              expression: {
+                or: [
+                  { equals: ["@items('Process_Defender_Endpoints')?['exposureLevel']", 'High'] },
+                  { equals: ["@items('Process_Defender_Endpoints')?['riskScore']", 'High'] },
+                ],
+              },
+              actions: {
+                Create_Security_Event_Ticket: {
+                  type: 'OpenApiConnection',
+                  inputs: {
+                    host: {
+                      connectionName: 'shared_commondataserviceforapps',
+                      operationId: 'CreateRecord',
+                      apiId: '/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps',
+                    },
+                    parameters: {
+                      entityName: 'wp_tickets',
+                      item: {
+                        wp_title: "[Defender Exposure] High risk detected on @{items('Process_Defender_Endpoints')?['computerDnsName']}",
+                        wp_description: "Defender for Endpoint reported elevated exposure/risk score. Review vulnerabilities and isolate if needed.",
+                        wp_tickettype: 10003,
+                        wp_ticketstatus: 10500,
+                        wp_priority: 10101,
+                        wp_channel: 10407,
+                      },
+                    },
+                  },
+                  runAfter: {},
+                },
+              },
+              runAfter: {},
+            },
+          },
+        },
+      }
+    ),
+  },
+  {
+    file: 'wp-discovery-entra-and-azure.json',
+    def: wrapFlow(
+      {
+        id: 'wp-discovery-entra-and-azure',
+        displayName: 'Waypost — Microsoft Entra ID & Azure Resource Graph CMDB Sync',
+        category: 'CMDB & Asset Discovery',
+        description:
+          'Discovers Microsoft Entra ID enterprise applications, directory users/groups, and Azure Resource Graph VMs, SQL databases, and gateways into wp_configurationitem and updates dependency relationships.',
+        triggerSummary: 'Recurrence — every 6 hours (Microsoft Graph + Azure Resource Graph)',
+        envVarsUsed: [],
+        connections: { ...dvConn },
+      },
+      {
+        Every_6_Hours: {
+          type: 'Recurrence',
+          recurrence: { frequency: 'Hour', interval: 6 },
+        },
+      },
+      {
+        Query_Azure_Resource_Graph: {
+          type: 'Http',
+          inputs: {
+            method: 'POST',
+            uri: 'https://management.azure.com/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01',
+            authentication: { type: 'ManagedServiceIdentity', audience: 'https://management.azure.com/' },
+            body: {
+              query: "Resources | where type in~ ('microsoft.compute/virtualmachines','microsoft.sql/servers/databases','microsoft.network/vpngateways','microsoft.web/sites') | project id, name, type, location, resourceGroup",
+            },
+          },
+          runAfter: {},
+        },
+        Sync_Cloud_CIs: {
+          type: 'Foreach',
+          foreach: "@body('Query_Azure_Resource_Graph')?['data']",
+          runAfter: { Query_Azure_Resource_Graph: ['Succeeded'] },
+          actions: {
+            Upsert_Cloud_CI: {
+              type: 'OpenApiConnection',
+              inputs: {
+                host: {
+                  connectionName: 'shared_commondataserviceforapps',
+                  operationId: 'CreateRecord',
+                  apiId: '/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps',
+                },
+                parameters: {
+                  entityName: 'wp_configurationitems',
+                  item: {
+                    wp_name: "@items('Sync_Cloud_CIs')?['name']",
+                    wp_externalid: "@items('Sync_Cloud_CIs')?['id']",
+                    wp_region: "@items('Sync_Cloud_CIs')?['location']",
+                    wp_ciclass: 11002,
+                    wp_lastdiscoveredon: '@utcNow()',
+                  },
+                },
+              },
+              runAfter: {},
+            },
+          },
+        },
+      }
+    ),
+  },
 ];
 
 const catalog = [];

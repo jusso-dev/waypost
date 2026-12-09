@@ -35,6 +35,9 @@
     <AppModuleComponent type="1" schemaName="wp_announcement" />
     <AppModuleComponent type="1" schemaName="wp_externalsync" />
     <AppModuleComponent type="1" schemaName="wp_surveyresponse" />
+    <AppModuleComponent type="1" schemaName="wp_asset" />
+    <AppModuleComponent type="1" schemaName="wp_discoverysource" />
+    <AppModuleComponent type="1" schemaName="wp_migrationjob" />
     <AppModuleComponent type="62" schemaName="wp_WaypostITSM" />
   </AppModuleComponents>
   <LocalizedNames>

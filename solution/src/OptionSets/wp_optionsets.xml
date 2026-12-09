@@ -770,4 +770,149 @@
       </option>
     </options>
   </optionset>
+  <optionset Name="wp_assettype" localizedName="Asset Type">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Asset Type" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="12200">
+        <labels>
+          <label description="Laptop" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12201">
+        <labels>
+          <label description="Workstation" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12202">
+        <labels>
+          <label description="Mobile Device" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12203">
+        <labels>
+          <label description="Server" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12204">
+        <labels>
+          <label description="Network Hardware" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12205">
+        <labels>
+          <label description="Software Licence" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12206">
+        <labels>
+          <label description="Cloud Subscription" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_assetlifecycle" localizedName="Asset Lifecycle">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Asset Lifecycle" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="12300">
+        <labels>
+          <label description="Ordered" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12301">
+        <labels>
+          <label description="In Stock" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12302">
+        <labels>
+          <label description="Deployed" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12303">
+        <labels>
+          <label description="In Repair" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12304">
+        <labels>
+          <label description="Retired" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12305">
+        <labels>
+          <label description="Disposed" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_compliancestate" localizedName="Endpoint Compliance">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Endpoint Compliance" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="12400">
+        <labels>
+          <label description="Compliant" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12401">
+        <labels>
+          <label description="Non-Compliant" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12402">
+        <labels>
+          <label description="In Grace Period" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12403">
+        <labels>
+          <label description="Unknown" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
+  <optionset Name="wp_exposurelevel" localizedName="Defender Exposure Level">
+    <OptionSetType>picklist</OptionSetType>
+    <IsGlobal>1</IsGlobal>
+    <IsCustomizable>1</IsCustomizable>
+    <displaynames>
+      <displayname description="Defender Exposure Level" languagecode="1033" />
+    </displaynames>
+    <options>
+      <option value="12500">
+        <labels>
+          <label description="Low" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12501">
+        <labels>
+          <label description="Medium" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12502">
+        <labels>
+          <label description="High" languagecode="1033" />
+        </labels>
+      </option>
+      <option value="12503">
+        <labels>
+          <label description="Critical" languagecode="1033" />
+        </labels>
+      </option>
+    </options>
+  </optionset>
 </optionsets>

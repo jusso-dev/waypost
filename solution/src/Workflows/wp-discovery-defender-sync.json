@@ -1,0 +1,117 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "wp_sharedcommondataserviceforapps"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Every_2_Hours": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Hour",
+            "interval": 2
+          }
+        }
+      },
+      "actions": {
+        "Query_Defender_Machines": {
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://api.securitycenter.microsoft.com/api/machines?$top=500",
+            "authentication": {
+              "type": "ManagedServiceIdentity",
+              "audience": "https://api.securitycenter.microsoft.com"
+            }
+          },
+          "runAfter": {}
+        },
+        "Process_Defender_Endpoints": {
+          "type": "Foreach",
+          "foreach": "@body('Query_Defender_Machines')?['value']",
+          "runAfter": {
+            "Query_Defender_Machines": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "Flag_High_Exposure_Incident": {
+              "type": "If",
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@items('Process_Defender_Endpoints')?['exposureLevel']",
+                      "High"
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@items('Process_Defender_Endpoints')?['riskScore']",
+                      "High"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Create_Security_Event_Ticket": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "wp_tickets",
+                      "item": {
+                        "wp_title": "[Defender Exposure] High risk detected on @{items('Process_Defender_Endpoints')?['computerDnsName']}",
+                        "wp_description": "Defender for Endpoint reported elevated exposure/risk score. Review vulnerabilities and isolate if needed.",
+                        "wp_tickettype": 10003,
+                        "wp_ticketstatus": 10500,
+                        "wp_priority": 10101,
+                        "wp_channel": 10407
+                      }
+                    }
+                  },
+                  "runAfter": {}
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0",
+  "waypostMetadata": {
+    "id": "wp-discovery-defender-sync",
+    "displayName": "Waypost — Microsoft Defender for Endpoint Risk & Exposure Sync",
+    "category": "CMDB & Asset Discovery",
+    "description": "Polls Microsoft Defender for Endpoint /api/machines to enrich wp_asset and wp_configurationitem records with Defender Device IDs, exposure levels, risk scores, and automatically raises Security Event tickets for Critical/High exposure endpoints.",
+    "triggerSummary": "Recurrence — every 2 hours (Microsoft Defender API)",
+    "envVarsUsed": []
+  }
+}

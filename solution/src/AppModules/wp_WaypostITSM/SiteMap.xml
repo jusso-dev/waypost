@@ -27,11 +27,13 @@
       </Group>
     </Area>
     <Area Id="area_cmdb" Title="Services &amp; CMDB" ShowGroups="true">
-      <Group Id="grp_catalogue" Title="Services &amp; Configuration">
+      <Group Id="grp_catalogue" Title="Services, Assets &amp; CMDB">
         <SubArea Id="sub_services" Entity="wp_service" Title="Service Catalogue" />
-        <SubArea Id="sub_cis" Entity="wp_configurationitem" Title="Configuration Items" />
+        <SubArea Id="sub_assets" Entity="wp_asset" Title="Hardware &amp; Software Assets" />
+        <SubArea Id="sub_cis" Entity="wp_configurationitem" Title="Configuration Items (CMDB)" />
         <SubArea Id="sub_cirels" Entity="wp_cirelationship" Title="Service Mapping &amp; Dependencies" />
         <SubArea Id="sub_ciaudit" Entity="wp_ciauditlog" Title="CI Change Audit Log" />
+        <SubArea Id="sub_discovery" Entity="wp_discoverysource" Title="Microsoft Discovery Sources" />
       </Group>
       <Group Id="grp_customers" Title="Customers &amp; Entitlements">
         <SubArea Id="sub_accounts" Entity="account" Title="Customer Accounts" />
@@ -47,10 +49,11 @@
         <SubArea Id="sub_recurring" Entity="wp_recurringschedule" Title="Recurring Procedures" />
         <SubArea Id="sub_extsync" Entity="wp_externalsync" Title="External Issue Sync" />
       </Group>
-      <Group Id="grp_governance" Title="SLAs &amp; Policies">
+      <Group Id="grp_governance" Title="SLAs, Policies &amp; Migration">
         <SubArea Id="sub_slas" Entity="wp_slapolicy" Title="SLA Policies" />
         <SubArea Id="sub_hours" Entity="wp_businesshours" Title="Business Hours &amp; Holidays" />
         <SubArea Id="sub_approvalpolicies" Entity="wp_approvalpolicy" Title="Approval Policies" />
+        <SubArea Id="sub_migrations" Entity="wp_migrationjob" Title="ITSM Migration Jobs" />
       </Group>
     </Area>
   </SiteMap>

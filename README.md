@@ -32,7 +32,8 @@ Organisations invested in Microsoft 365 and Dynamics 365 deserve full-featured, 
 | **Change & Release Management** | Standard, Normal, and Emergency changes; Business Process Flow; Change Calendar & Kanban board; conditional Impact Assessment question sets; template-driven deployment Work Plans; Change Notices | Dataverse + Business Process Flows + Power BI |
 | **Advanced Multi-Step Approvals** | Parallel, serial, and pre-conditional chains (`First to Respond`, `Everyone Must Approve`, `Majority`), master approval view, Teams & Email actionable approvals, plus external contact portal approvals | Dataverse + Power Automate + Power Pages + Teams |
 | **Knowledge-Centred Service (KCS)** | Audience-targeted articles, review/expiry dates, usefulness voting, Research Center unified search, AI draft-from-ticket with mandatory human approval | Dataverse + Power Pages + Power Automate |
-| **CMDB & Service Mapping** | 360° Configuration Items & Service Catalogue (Business, Technical, Managed), upstream/downstream dependency mapping, automated service impact analysis, before/after CI audit tracking | Dataverse + PCF Control + Power Automate |
+| **CMDB, Asset Register & Microsoft Discovery** | Hardware & Software Asset Register (`wp_asset`), 360° CMDB CIs & visual Service Dependency Topology, automated before/after CI drift audit, and native Power Automate discovery from **Microsoft Intune**, **Microsoft Defender for Endpoint**, **Microsoft Entra ID**, and **Azure Resource Graph** | Dataverse + Power Automate + Managed Identity |
+| **ITSM Migration Studio & Importer** | Open-standard CSV/JSON migration CLI (`scripts/migrate-itsm.mjs`) and interactive field-mapping studio (`wp_migrationjob`) to migrate Incidents, Requests, Knowledge, CIs, and Assets from legacy ITSM or issue-tracking service desks | Node.js CLI + Dataverse Web API |
 | **Agreements, SLAs & Time Capture** | Customer agreements & entitlements, business hours & holiday calendars, per-customer/CI/ticket-type SLAs, live stopwatch & activity time logging, approval before billing, automatic entitlement burn | Dataverse + PCF Control + Power Automate |
 | **Long-Running Automation Streams** | Dataverse-backed codeless orchestration supporting 50+ step multi-month processes (delays, manual steps, parallel/serial branches, runbook/script webhooks) beyond standard 30-day flow limits | Dataverse + Power Automate |
 | **Recurring Procedures** | Scheduled recurring creation of Incidents, Service Requests, or Standard Changes from Dataverse schedules | Dataverse + Power Automate |
@@ -52,12 +53,12 @@ waypost/
 ├── solution/                  # Unpacked Dataverse / Dynamics 365 solution source
 │   └── src/
 │       ├── Other/             # Solution.xml, Customizations.xml, Relationships.xml
-│       ├── Entities/          # 25 Dataverse custom tables (wp_* schema)
-│       ├── OptionSets/        # Global choice definitions (priority, impact, urgency, status...)
+│       ├── Entities/          # 28 Dataverse custom tables (wp_* schema)
+│       ├── OptionSets/        # 26 global choice definitions
 │       ├── BusinessProcessFlows/ # Incident, Change, and Problem BPFs
 │       ├── AppModules/        # Dynamics 365 / Model-Driven App sitemap & definition
 │       ├── Roles/             # 6 least-privilege Dataverse security roles
-│       └── Workflows/         # 12 Power Automate Cloud Flow definitions
+│       └── Workflows/         # 15 Power Automate Cloud Flow definitions (incl. Intune, Defender, Entra)
 ├── power-pages/
 │   └── waypost-portal/        # Complete PAC-CLI deployable Power Pages site (Liquid + FetchXML)
 ├── pcf-controls/

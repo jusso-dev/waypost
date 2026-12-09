@@ -33,7 +33,11 @@
     { "name": "wp_recurrence", "displayName": "Recurrence Cadence", "options": ["Daily", "Weekly", "Fortnightly", "Monthly", "Quarterly", "Annual"] },
     { "name": "wp_sentiment", "displayName": "Customer Sentiment", "options": ["Positive", "Neutral", "Slightly Negative", "Negative / Escalation Risk"] },
     { "name": "wp_slastatus", "displayName": "SLA KPI Status", "options": ["In Progress", "Nearing Non-Compliance", "Succeeded", "Non-Compliant", "Paused"] },
-    { "name": "wp_severity", "displayName": "Event Severity", "options": ["Critical", "Error", "Warning", "Informational"] }
+    { "name": "wp_severity", "displayName": "Event Severity", "options": ["Critical", "Error", "Warning", "Informational"] },
+    { "name": "wp_assettype", "displayName": "Asset Type", "options": ["Laptop", "Workstation", "Mobile Device", "Server", "Network Hardware", "Software Licence", "Cloud Subscription"] },
+    { "name": "wp_assetlifecycle", "displayName": "Asset Lifecycle", "options": ["Ordered", "In Stock", "Deployed", "In Repair", "Retired", "Disposed"] },
+    { "name": "wp_compliancestate", "displayName": "Endpoint Compliance", "options": ["Compliant", "Non-Compliant", "In Grace Period", "Unknown"] },
+    { "name": "wp_exposurelevel", "displayName": "Defender Exposure Level", "options": ["Low", "Medium", "High", "Critical"] }
   ],
   "entities": [
     {
@@ -499,6 +503,67 @@
         { "name": "wp_respondentid", "displayName": "Respondent Contact", "type": "Lookup", "target": "contact" },
         { "name": "wp_rating", "displayName": "CSAT Rating (1-5)", "type": "Integer", "required": true },
         { "name": "wp_feedback", "displayName": "Comments", "type": "Memo", "maxLength": 4000 }
+      ]
+    },
+    {
+      "logicalName": "wp_asset",
+      "displayName": "Asset",
+      "pluralName": "Assets",
+      "primaryAttribute": "wp_assettag",
+      "ownership": "UserOwned",
+      "description": "Hardware and software asset register synchronised with Microsoft Intune, Microsoft Defender for Endpoint, and Entra ID.",
+      "columns": [
+        { "name": "wp_assettag", "displayName": "Asset Tag", "type": "String", "maxLength": 60, "autoNumber": "AST-{SEQNUM:6}" },
+        { "name": "wp_name", "displayName": "Asset Name", "type": "String", "maxLength": 180, "required": true },
+        { "name": "wp_serialnumber", "displayName": "Serial Number", "type": "String", "maxLength": 120 },
+        { "name": "wp_assettype", "displayName": "Asset Type", "type": "Picklist", "optionSet": "wp_assettype", "required": true },
+        { "name": "wp_lifecycle", "displayName": "Lifecycle Stage", "type": "Picklist", "optionSet": "wp_assetlifecycle", "required": true },
+        { "name": "wp_manufacturer", "displayName": "Manufacturer", "type": "String", "maxLength": 100 },
+        { "name": "wp_model", "displayName": "Model", "type": "String", "maxLength": 120 },
+        { "name": "wp_osversion", "displayName": "OS / Build Version", "type": "String", "maxLength": 100 },
+        { "name": "wp_assignedcontactid", "displayName": "Assigned Contact", "type": "Lookup", "target": "contact" },
+        { "name": "wp_customerid", "displayName": "Customer Account", "type": "Lookup", "target": "account" },
+        { "name": "wp_ciid", "displayName": "Linked CMDB CI", "type": "Lookup", "target": "wp_configurationitem" },
+        { "name": "wp_intunedeviceid", "displayName": "Microsoft Intune Device ID", "type": "String", "maxLength": 120 },
+        { "name": "wp_defenderdeviceid", "displayName": "Microsoft Defender Device ID", "type": "String", "maxLength": 120 },
+        { "name": "wp_compliancestate", "displayName": "Intune Compliance", "type": "Picklist", "optionSet": "wp_compliancestate" },
+        { "name": "wp_exposurelevel", "displayName": "Defender Exposure Level", "type": "Picklist", "optionSet": "wp_exposurelevel" },
+        { "name": "wp_warrantyend", "displayName": "Warranty Expiry", "type": "DateTime" },
+        { "name": "wp_lastsyncedon", "displayName": "Last Discovery Sync", "type": "DateTime" }
+      ]
+    },
+    {
+      "logicalName": "wp_discoverysource",
+      "displayName": "Discovery Source",
+      "pluralName": "Discovery Sources",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Microsoft-native CMDB & Asset discovery connector registry (Intune, Defender for Endpoint, Entra ID, Azure Resource Graph).",
+      "columns": [
+        { "name": "wp_name", "displayName": "Connector Name", "type": "String", "maxLength": 150, "required": true },
+        { "name": "wp_endpointuri", "displayName": "Microsoft API Endpoint", "type": "String", "maxLength": 300 },
+        { "name": "wp_schedulemins", "displayName": "Sync Cadence (Minutes)", "type": "Integer" },
+        { "name": "wp_lastsyncrun", "displayName": "Last Sync Run", "type": "DateTime" },
+        { "name": "wp_recordsmatched", "displayName": "Records Discovered", "type": "Integer" },
+        { "name": "wp_driftcount", "displayName": "Drift Changes Logged", "type": "Integer" },
+        { "name": "wp_isactive", "displayName": "Enabled", "type": "Boolean" }
+      ]
+    },
+    {
+      "logicalName": "wp_migrationjob",
+      "displayName": "Migration Job",
+      "pluralName": "Migration Jobs",
+      "primaryAttribute": "wp_name",
+      "ownership": "UserOwned",
+      "description": "Auditable ITSM migration ledger tracking CSV/JSON/REST imports from legacy service desks into Dataverse.",
+      "columns": [
+        { "name": "wp_name", "displayName": "Migration Batch Name", "type": "String", "maxLength": 160, "required": true },
+        { "name": "wp_sourceprofile", "displayName": "Source Schema Profile", "type": "String", "maxLength": 100 },
+        { "name": "wp_targetentity", "displayName": "Target Dataverse Table", "type": "String", "maxLength": 80 },
+        { "name": "wp_totalrows", "displayName": "Total Source Rows", "type": "Integer" },
+        { "name": "wp_importedrows", "displayName": "Imported Rows", "type": "Integer" },
+        { "name": "wp_failedrows", "displayName": "Validation Errors", "type": "Integer" },
+        { "name": "wp_mappingjson", "displayName": "Field Mapping JSON", "type": "Memo", "maxLength": 16000 }
       ]
     }
   ]

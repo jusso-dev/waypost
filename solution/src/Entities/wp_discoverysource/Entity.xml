@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Discovery Source" OriginalName="Discovery Source">wp_discoverysource</Name>
+  <EntityInfo>
+    <entity Name="wp_discoverysource">
+      <LocalizedNames>
+        <LocalizedName description="Discovery Source" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Discovery Sources" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Microsoft-native CMDB &amp; Asset discovery connector registry (Intune, Defender for Endpoint, Entra ID, Azure Resource Graph)." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_name</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>150</MaxLength>
+        <displaynames>
+          <displayname description="Connector Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_endpointuri">
+        <Type>nvarchar</Type>
+        <Name>wp_endpointuri</Name>
+        <LogicalName>wp_endpointuri</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>300</MaxLength>
+        <displaynames>
+          <displayname description="Microsoft API Endpoint" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_schedulemins">
+        <Type>int</Type>
+        <Name>wp_schedulemins</Name>
+        <LogicalName>wp_schedulemins</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Sync Cadence (Minutes)" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_lastsyncrun">
+        <Type>datetime</Type>
+        <Name>wp_lastsyncrun</Name>
+        <LogicalName>wp_lastsyncrun</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Last Sync Run" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_recordsmatched">
+        <Type>int</Type>
+        <Name>wp_recordsmatched</Name>
+        <LogicalName>wp_recordsmatched</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Records Discovered" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_driftcount">
+        <Type>int</Type>
+        <Name>wp_driftcount</Name>
+        <LogicalName>wp_driftcount</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Drift Changes Logged" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_isactive">
+        <Type>bit</Type>
+        <Name>wp_isactive</Name>
+        <LogicalName>wp_isactive</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Enabled" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_discoverysource-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Discovery Source Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_discoverysource_wp_name">
+                  <labels><label description="Connector Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_discoverysource_wp_endpointuri">
+                  <labels><label description="Microsoft API Endpoint" languagecode="1033" /></labels>
+                  <control id="wp_endpointuri" datafieldname="wp_endpointuri" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_discoverysource_wp_schedulemins">
+                  <labels><label description="Sync Cadence (Minutes)" languagecode="1033" /></labels>
+                  <control id="wp_schedulemins" datafieldname="wp_schedulemins" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_discoverysource_wp_lastsyncrun">
+                  <labels><label description="Last Sync Run" languagecode="1033" /></labels>
+                  <control id="wp_lastsyncrun" datafieldname="wp_lastsyncrun" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_discoverysource_wp_recordsmatched">
+                  <labels><label description="Records Discovered" languagecode="1033" /></labels>
+                  <control id="wp_recordsmatched" datafieldname="wp_recordsmatched" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_discoverysource_wp_driftcount">
+                  <labels><label description="Drift Changes Logged" languagecode="1033" /></labels>
+                  <control id="wp_driftcount" datafieldname="wp_driftcount" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_discoverysource_wp_isactive">
+                  <labels><label description="Enabled" languagecode="1033" /></labels>
+                  <control id="wp_isactive" datafieldname="wp_isactive" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_discoverysource-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Discovery Sources" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_name" select="1">
+            <row name="result" id="wp_discoverysourceid">
+            <cell name="wp_name" width="150" />
+            <cell name="wp_endpointuri" width="150" />
+            <cell name="wp_schedulemins" width="150" />
+            <cell name="wp_lastsyncrun" width="150" />
+            <cell name="wp_recordsmatched" width="150" />
+            <cell name="wp_driftcount" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_discoverysource">
+              <attribute name="wp_name" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name LocalizedName="Asset" OriginalName="Asset">wp_asset</Name>
+  <EntityInfo>
+    <entity Name="wp_asset">
+      <LocalizedNames>
+        <LocalizedName description="Asset" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Assets" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Hardware and software asset register synchronised with Microsoft Intune, Microsoft Defender for Endpoint, and Entra ID." languagecode="1033" />
+      </Descriptions>
+      <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
+      <PrimaryNameAttribute>wp_assettag</PrimaryNameAttribute>
+      <IsAuditEnabled>1</IsAuditEnabled>
+      <IsActivity>0</IsActivity>
+      <ChangeTrackingEnabled>1</ChangeTrackingEnabled>
+      <IsAvailableOffline>1</IsAvailableOffline>
+      <attributes>
+      <attribute PhysicalName="wp_assettag">
+        <Type>nvarchar</Type>
+        <Name>wp_assettag</Name>
+        <LogicalName>wp_assettag</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>60</MaxLength>
+        <AutoNumberFormat>AST-{SEQNUM:6}</AutoNumberFormat>
+        <displaynames>
+          <displayname description="Asset Tag" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_name">
+        <Type>nvarchar</Type>
+        <Name>wp_name</Name>
+        <LogicalName>wp_name</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>180</MaxLength>
+        <displaynames>
+          <displayname description="Asset Name" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_serialnumber">
+        <Type>nvarchar</Type>
+        <Name>wp_serialnumber</Name>
+        <LogicalName>wp_serialnumber</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>120</MaxLength>
+        <displaynames>
+          <displayname description="Serial Number" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_assettype">
+        <Type>picklist</Type>
+        <Name>wp_assettype</Name>
+        <LogicalName>wp_assettype</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_assettype</OptionSetName>
+        <displaynames>
+          <displayname description="Asset Type" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_lifecycle">
+        <Type>picklist</Type>
+        <Name>wp_lifecycle</Name>
+        <LogicalName>wp_lifecycle</LogicalName>
+        <RequiredLevel>required</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_assetlifecycle</OptionSetName>
+        <displaynames>
+          <displayname description="Lifecycle Stage" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_manufacturer">
+        <Type>nvarchar</Type>
+        <Name>wp_manufacturer</Name>
+        <LogicalName>wp_manufacturer</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="Manufacturer" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_model">
+        <Type>nvarchar</Type>
+        <Name>wp_model</Name>
+        <LogicalName>wp_model</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>120</MaxLength>
+        <displaynames>
+          <displayname description="Model" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_osversion">
+        <Type>nvarchar</Type>
+        <Name>wp_osversion</Name>
+        <LogicalName>wp_osversion</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>100</MaxLength>
+        <displaynames>
+          <displayname description="OS / Build Version" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_assignedcontactid">
+        <Type>lookup</Type>
+        <Name>wp_assignedcontactid</Name>
+        <LogicalName>wp_assignedcontactid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>contact</LookupTarget>
+        <displaynames>
+          <displayname description="Assigned Contact" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_customerid">
+        <Type>lookup</Type>
+        <Name>wp_customerid</Name>
+        <LogicalName>wp_customerid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>account</LookupTarget>
+        <displaynames>
+          <displayname description="Customer Account" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_ciid">
+        <Type>lookup</Type>
+        <Name>wp_ciid</Name>
+        <LogicalName>wp_ciid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <LookupTarget>wp_configurationitem</LookupTarget>
+        <displaynames>
+          <displayname description="Linked CMDB CI" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_intunedeviceid">
+        <Type>nvarchar</Type>
+        <Name>wp_intunedeviceid</Name>
+        <LogicalName>wp_intunedeviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>120</MaxLength>
+        <displaynames>
+          <displayname description="Microsoft Intune Device ID" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_defenderdeviceid">
+        <Type>nvarchar</Type>
+        <Name>wp_defenderdeviceid</Name>
+        <LogicalName>wp_defenderdeviceid</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <MaxLength>120</MaxLength>
+        <displaynames>
+          <displayname description="Microsoft Defender Device ID" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_compliancestate">
+        <Type>picklist</Type>
+        <Name>wp_compliancestate</Name>
+        <LogicalName>wp_compliancestate</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_compliancestate</OptionSetName>
+        <displaynames>
+          <displayname description="Intune Compliance" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_exposurelevel">
+        <Type>picklist</Type>
+        <Name>wp_exposurelevel</Name>
+        <LogicalName>wp_exposurelevel</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+        <OptionSetName>wp_exposurelevel</OptionSetName>
+        <displaynames>
+          <displayname description="Defender Exposure Level" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_warrantyend">
+        <Type>datetime</Type>
+        <Name>wp_warrantyend</Name>
+        <LogicalName>wp_warrantyend</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Warranty Expiry" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      <attribute PhysicalName="wp_lastsyncedon">
+        <Type>datetime</Type>
+        <Name>wp_lastsyncedon</Name>
+        <LogicalName>wp_lastsyncedon</LogicalName>
+        <RequiredLevel>none</RequiredLevel>
+        <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
+        <IsAuditEnabled>1</IsAuditEnabled>
+        <IsCustomizable>1</IsCustomizable>
+
+        <displaynames>
+          <displayname description="Last Discovery Sync" languagecode="1033" />
+        </displaynames>
+      </attribute>
+      </attributes>
+    </entity>
+  </EntityInfo>
+  <FormXml>
+    <forms type="main">
+      <systemform>
+        <formid>{wp_asset-main-form}</formid>
+        <LocalizedNames>
+          <LocalizedName description="Asset Main Form" languagecode="1033" />
+        </LocalizedNames>
+        <form>
+          <tabs>
+            <tab name="general" expanded="true">
+              <labels><label description="General" languagecode="1033" /></labels>
+              <columns>
+                <column width="100%">
+                  <sections>
+                    <section name="summary" showlabel="true">
+                      <labels><label description="Summary" languagecode="1033" /></labels>
+                      <rows>
+              <row>
+                <cell id="wp_asset_wp_assettag">
+                  <labels><label description="Asset Tag" languagecode="1033" /></labels>
+                  <control id="wp_assettag" datafieldname="wp_assettag" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_name">
+                  <labels><label description="Asset Name" languagecode="1033" /></labels>
+                  <control id="wp_name" datafieldname="wp_name" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_serialnumber">
+                  <labels><label description="Serial Number" languagecode="1033" /></labels>
+                  <control id="wp_serialnumber" datafieldname="wp_serialnumber" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_assettype">
+                  <labels><label description="Asset Type" languagecode="1033" /></labels>
+                  <control id="wp_assettype" datafieldname="wp_assettype" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_lifecycle">
+                  <labels><label description="Lifecycle Stage" languagecode="1033" /></labels>
+                  <control id="wp_lifecycle" datafieldname="wp_lifecycle" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_manufacturer">
+                  <labels><label description="Manufacturer" languagecode="1033" /></labels>
+                  <control id="wp_manufacturer" datafieldname="wp_manufacturer" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_model">
+                  <labels><label description="Model" languagecode="1033" /></labels>
+                  <control id="wp_model" datafieldname="wp_model" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_osversion">
+                  <labels><label description="OS / Build Version" languagecode="1033" /></labels>
+                  <control id="wp_osversion" datafieldname="wp_osversion" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_assignedcontactid">
+                  <labels><label description="Assigned Contact" languagecode="1033" /></labels>
+                  <control id="wp_assignedcontactid" datafieldname="wp_assignedcontactid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_customerid">
+                  <labels><label description="Customer Account" languagecode="1033" /></labels>
+                  <control id="wp_customerid" datafieldname="wp_customerid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_ciid">
+                  <labels><label description="Linked CMDB CI" languagecode="1033" /></labels>
+                  <control id="wp_ciid" datafieldname="wp_ciid" />
+                </cell>
+              </row>
+              <row>
+                <cell id="wp_asset_wp_intunedeviceid">
+                  <labels><label description="Microsoft Intune Device ID" languagecode="1033" /></labels>
+                  <control id="wp_intunedeviceid" datafieldname="wp_intunedeviceid" />
+                </cell>
+              </row>
+                      </rows>
+                    </section>
+                  </sections>
+                </column>
+              </columns>
+            </tab>
+          </tabs>
+        </form>
+      </systemform>
+    </forms>
+  </FormXml>
+  <SavedQueries>
+    <savedqueries>
+      <savedquery>
+        <savedqueryid>{wp_asset-active-view}</savedqueryid>
+        <LocalizedNames>
+          <LocalizedName description="Active Assets" languagecode="1033" />
+        </LocalizedNames>
+        <layoutxml>
+          <grid name="resultset" jump="wp_assettag" select="1">
+            <row name="result" id="wp_assetid">
+            <cell name="wp_assettag" width="150" />
+            <cell name="wp_name" width="150" />
+            <cell name="wp_serialnumber" width="150" />
+            <cell name="wp_assettype" width="150" />
+            <cell name="wp_lifecycle" width="150" />
+            <cell name="wp_manufacturer" width="150" />
+            </row>
+          </grid>
+        </layoutxml>
+        <fetchxml>
+          <fetch version="1.0" mapping="logical">
+            <entity name="wp_asset">
+              <attribute name="wp_assettag" />
+              <filter type="and">
+                <condition attribute="statecode" operator="eq" value="0" />
+              </filter>
+            </entity>
+          </fetch>
+        </fetchxml>
+      </savedquery>
+    </savedqueries>
+  </SavedQueries>
+</Entity>

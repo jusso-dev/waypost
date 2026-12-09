@@ -178,5 +178,26 @@
     <RolePrivilege name="prvAppendTowp_surveyresponse" level="Deep" />
     <RolePrivilege name="prvAssignwp_surveyresponse" level="Deep" />
     <RolePrivilege name="prvSharewp_surveyresponse" level="Deep" />
+    <RolePrivilege name="prvCreatewp_asset" level="Deep" />
+    <RolePrivilege name="prvReadwp_asset" level="Deep" />
+    <RolePrivilege name="prvWritewp_asset" level="Deep" />
+    <RolePrivilege name="prvAppendwp_asset" level="Deep" />
+    <RolePrivilege name="prvAppendTowp_asset" level="Deep" />
+    <RolePrivilege name="prvAssignwp_asset" level="Deep" />
+    <RolePrivilege name="prvSharewp_asset" level="Deep" />
+    <RolePrivilege name="prvCreatewp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvReadwp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvWritewp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvAppendwp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvAppendTowp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvAssignwp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvSharewp_discoverysource" level="Deep" />
+    <RolePrivilege name="prvCreatewp_migrationjob" level="Deep" />
+    <RolePrivilege name="prvReadwp_migrationjob" level="Deep" />
+    <RolePrivilege name="prvWritewp_migrationjob" level="Deep" />
+    <RolePrivilege name="prvAppendwp_migrationjob" level="Deep" />
+    <RolePrivilege name="prvAppendTowp_migrationjob" level="Deep" />
+    <RolePrivilege name="prvAssignwp_migrationjob" level="Deep" />
+    <RolePrivilege name="prvSharewp_migrationjob" level="Deep" />
   </RolePrivileges>
 </Role>
